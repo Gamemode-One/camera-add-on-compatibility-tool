@@ -1,0 +1,54 @@
+export type PropertyValue = string | number | boolean;
+
+export interface Variant<E = BlockEntry> {
+    match: Record<string, PropertyValue>;
+    entry: E;
+}
+
+export interface BlockTypeEntry {
+    type: "unit";
+    textures: Record<string, string>;
+    preserveAlpha?: boolean;
+    variants?: Variant[];
+}
+
+export interface ModelTypeEntry {
+    type: "model";
+    texture: string;
+    geometry: string;
+    preserveAlpha?: boolean;
+    isUncentered?: boolean;
+    variants?: Variant<ModelTypeEntry>[];
+}
+
+export type BlockEntry = BlockTypeEntry | ModelTypeEntry;
+export type EntityEntry = ModelTypeEntry;
+
+export type Vec3 = [number, number, number];
+export type FaceUV = [u: number, v: number, w: number, h: number];
+
+export interface CubeEntry {
+    volume: [Vec3, Vec3];
+    faces: Partial<Record<"North" | "South" | "East" | "West" | "Up" | "Down", FaceUV>>;
+    pivot?: Vec3;
+    rotation?: Vec3;
+}
+
+export interface GeoEntry {
+    textureWidth: number;
+    textureHeight: number;
+    cubes: CubeEntry[];
+}
+
+export type Pixel = [number, number, number, number?];
+export type Pixels = Pixel[][];
+
+export type TextureFormat = "rgb" | "rgba" | "tga";
+
+export interface TextureEntry {
+    width: number;
+    height: number;
+    pixels: string;
+    format: TextureFormat;
+    uvScale: number;
+}

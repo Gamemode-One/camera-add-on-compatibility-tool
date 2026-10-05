@@ -1,0 +1,22 @@
+{
+    "name": "tl-silverpack",
+    "version": "1.0.0",
+    "type": "module",
+    "private": true,
+    "scripts": {
+        "create-from-resource-pack": "tsx src/Commands/CreateFromResourcePack.ts",
+        "convert-to-blobs": "tsx src/Commands/ConvertToBlobs.ts",
+        "convert-to-mcfunction": "tsx src/Commands/ConvertToMcfunction.ts"
+    },
+    "dependencies": {
+        "glob": "^11.0.0",
+        "pngjs": "^7.0.0",
+        "three": "^0.185.1"
+    },
+    "devDependencies": {
+        "@types/node": "^26.1.1",
+        "@types/pngjs": "^6.0.5",
+        "@types/three": "^0.185.4",
+        "tsx": "^4.7.0"
+    }
+}
