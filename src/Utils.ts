@@ -1,0 +1,59 @@
+import fs from "fs";
+import path from "path";
+import stripJsonComments from "strip-json-comments";
+import Data from "./Data.ts";
+
+export default class Utils {
+    /** Every file under `dir`, recursively, whose name passes `include` */
+    public static walkFiles(dir: string, include: (fileName: string) => boolean = () => true): string[] {
+        return fs
+            .readdirSync(dir, { recursive: true, withFileTypes: true })
+            .filter((entry) => entry.isFile() && include(entry.name))
+            .map((entry) => path.join(entry.parentPath, entry.name));
+    }
+
+    /** Parses a JSON file that may contain comments */
+    public static readJsonc<T>(filePath: string): T {
+        return JSON.parse(stripJsonComments(fs.readFileSync(filePath, "utf-8"))) as T;
+    }
+
+    /** Parses a JSON file that may contain comments; warns and returns undefined when it can't be read */
+    public static tryReadJsonc<T>(filePath: string, kind: string): T | undefined {
+        try {
+            return Utils.readJsonc<T>(filePath);
+        } catch (err) {
+            Utils.warnSkipped(kind, filePath, err);
+            return undefined;
+        }
+    }
+
+    /** Warns that a pack file was left out because it could not be read */
+    public static warnSkipped(kind: string, filePath: string, err: unknown): void {
+        const msg = err instanceof Error ? err.message : String(err);
+        console.warn(`  Warning: skipping unreadable ${kind} file ${Utils.displayPath(filePath)}: ${msg}`);
+    }
+
+    /** A path relative to the working directory, for logs */
+    public static displayPath(filePath: string): string {
+        return path.relative(process.cwd(), filePath) || ".";
+    }
+
+    /** Escapes a value for embedding in a JSON string, as a string literal */
+    public static escapeJson(value: unknown): string {
+        return JSON.stringify(JSON.stringify(value));
+    }
+
+    /** Every JSON file under `dir`; files that can't be read are warned about and left out, as are files holding just `null` */
+    public static readJsonFilesInDir<T>(dir: string, kind: string): T[] {
+        const files: T[] = [];
+        for (const filePath of Utils.walkFiles(dir, (name) => name.endsWith(Data.JsonExtension))) {
+            const file = Utils.tryReadJsonc<T | null>(filePath, kind);
+            if (file !== undefined && file !== null) files.push(file);
+        }
+        return files;
+    }
+
+    public static stripNamespace(id: string): string {
+        return id.replace(Data.VanillaNamespacePattern, "");
+    }
+}

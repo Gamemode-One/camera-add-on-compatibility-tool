@@ -1,0 +1,36 @@
+{
+    "name": "tl-silverpack",
+    "version": "1.0.0",
+    "type": "module",
+    "private": true,
+    "scripts": {
+        "convert-minecraft-pack": "tsx src/Commands/ConvertMinecraftPacks.ts",
+        "compile-to-blobs": "tsx src/Commands/CompileToBlobs.ts",
+        "compile-to-mcfunction": "tsx src/Commands/CompileToMcfunction.ts",
+        "debug-geometry": "tsx src/Commands/DebugGeometry.ts",
+        "lint": "npx tsc --noEmit && eslint \"src/**/*.ts\" && prettier --check \"src/**/*.+(ts)\""
+    },
+    "dependencies": {
+        "deepmerge": "^4.3.1",
+        "pngjs": "^7.0.0",
+        "sharp": "^0.35.5",
+        "strip-json-comments": "^5.0.3",
+        "tga": "^1.0.7",
+        "three": "^0.185.1",
+        "typescript": "6.0.3"
+    },
+    "devDependencies": {
+        "@eslint/js": "^9.39.5",
+        "@types/node": "^26.1.1",
+        "@types/pngjs": "^6.0.5",
+        "@types/three": "^0.185.4",
+        "@typescript-eslint/eslint-plugin": "^8.71.2",
+        "@typescript-eslint/parser": "^8.71.2",
+        "eslint": "^9.39.5",
+        "eslint-config-prettier": "^10.1.8",
+        "eslint-plugin-minecraft-linting": "^2.0.13",
+        "prettier": "^3.9.10",
+        "tsx": "^4.7.0",
+        "typescript-eslint": "^8.71.2"
+    }
+}

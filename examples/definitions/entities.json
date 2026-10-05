@@ -1,0 +1,14 @@
+{
+    "gm1_example:sheep": {
+        "geometry": "geometry.gm1_example.sheep",
+        "texture": "textures/gm1_example/entity/sheep_white"
+    },
+    "gm1_example:sheep[color=15]": {
+        "geometry": "geometry.gm1_example.sheep",
+        "texture": "textures/gm1_example/entity/sheep_black"
+    },
+    "gm1_example:sheep[color=15,is_sheared=true]": {
+        "geometry": "geometry.gm1_example.sheep.sheared",
+        "texture": "textures/gm1_example/entity/sheep_black"
+    }
+}
