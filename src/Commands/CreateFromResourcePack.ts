@@ -88,10 +88,12 @@ export default class CreateFromResourcePack {
             const blocks = buildBlocks(this.rpDir);
             const entities = buildEntities(this.rpDir);
 
-            // Write silver pack files
-            const blockDefPath = path.join(this.outputDir, "block.json");
-            const entityDefPath = path.join(this.outputDir, "entity.json");
+            // Write silverpack files
+            const defsDir = path.join(this.outputDir, "definitions");
+            const blockDefPath = path.join(defsDir, "blocks.json");
+            const entityDefPath = path.join(defsDir, "entities.json");
 
+            fs.mkdirSync(defsDir, { recursive: true });
             fs.writeFileSync(blockDefPath, JSON.stringify(blocks, null, 2));
             fs.writeFileSync(entityDefPath, JSON.stringify(entities, null, 2));
 

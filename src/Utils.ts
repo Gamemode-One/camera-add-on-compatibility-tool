@@ -8,6 +8,25 @@ export default class Utils {
         return new Date().toLocaleTimeString();
     }
 
+    private static deepMerge<T extends Record<string, any>>(base: T, override: T): T {
+        const result = { ...base };
+        for (const key of Object.keys(override)) {
+            const overrideValue = override[key];
+            const baseValue = result[key];
+
+            if (overrideValue !== null && typeof overrideValue === "object" && !Array.isArray(overrideValue)) {
+                if (baseValue !== null && typeof baseValue === "object" && !Array.isArray(baseValue)) {
+                    result[key] = Utils.deepMerge(baseValue, overrideValue) as any;
+                } else {
+                    result[key] = overrideValue;
+                }
+            } else {
+                result[key] = overrideValue;
+            }
+        }
+        return result;
+    }
+
     static collectAllowedModels(
         blocks: Record<string, BlockEntry>,
         entities: Record<string, EntityEntry>,
@@ -41,17 +60,21 @@ export default class Utils {
             const silverPackDir = silverPackPaths[i];
             console.log(`  [${i + 1}/${silverPackPaths.length}] ${silverPackDir}`);
 
-            const blockDefPath = path.join(silverPackDir, "block.json");
-            const entityDefPath = path.join(silverPackDir, "entity.json");
+            const blockDefPath = path.join(silverPackDir, "definitions", "blocks.json");
+            const entityDefPath = path.join(silverPackDir, "definitions", "entities.json");
 
             if (fs.existsSync(blockDefPath)) {
                 const loadedBlocks: Record<string, BlockEntry> = JSON.parse(fs.readFileSync(blockDefPath, "utf-8"));
-                Object.assign(blocks, loadedBlocks);
+                for (const [key, value] of Object.entries(loadedBlocks)) {
+                    blocks[key] = blocks[key] ? Utils.deepMerge(blocks[key], value) : value;
+                }
             }
 
             if (fs.existsSync(entityDefPath)) {
                 const loadedEntities: Record<string, EntityEntry> = JSON.parse(fs.readFileSync(entityDefPath, "utf-8"));
-                Object.assign(entities, loadedEntities);
+                for (const [key, value] of Object.entries(loadedEntities)) {
+                    entities[key] = entities[key] ? Utils.deepMerge(entities[key], value) : value;
+                }
             }
         }
 
