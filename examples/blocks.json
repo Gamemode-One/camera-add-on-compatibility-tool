@@ -1,0 +1,5133 @@
+{
+    "minecraft:acacia_door[upper_block_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/door_acacia_upper"
+    },
+    "minecraft:acacia_door": {
+        "type": "unit",
+        "textures": "textures/blocks/door_acacia_lower",
+        "complexity": 16
+    },
+    "minecraft:acacia_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.none"
+    },
+    "minecraft:acacia_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.N"
+    },
+    "minecraft:acacia_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.E"
+    },
+    "minecraft:acacia_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.S"
+    },
+    "minecraft:acacia_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.W"
+    },
+    "minecraft:acacia_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NE"
+    },
+    "minecraft:acacia_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NS"
+    },
+    "minecraft:acacia_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NW"
+    },
+    "minecraft:acacia_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.ES"
+    },
+    "minecraft:acacia_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.EW"
+    },
+    "minecraft:acacia_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.SW"
+    },
+    "minecraft:acacia_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NES"
+    },
+    "minecraft:acacia_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NEW"
+    },
+    "minecraft:acacia_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NSW"
+    },
+    "minecraft:acacia_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.ESW"
+    },
+    "minecraft:acacia_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NESW"
+    },
+    "minecraft:acacia_fence": {
+        "type": "model",
+        "geometry": "geometry.fence",
+        "complexity": 16
+    },
+    "minecraft:acacia_fence_gate[open_bit=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence_gate_open"
+    },
+    "minecraft:acacia_fence_gate": {
+        "type": "model",
+        "geometry": "geometry.fence_gate_closed",
+        "complexity": 16
+    },
+    "minecraft:acacia_hanging_sign[hanging=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.hanging_sign_supports"
+    },
+    "minecraft:acacia_hanging_sign": {
+        "type": "model",
+        "geometry": "geometry.hanging_sign",
+        "complexity": 16
+    },
+    "minecraft:acacia_leaves": {
+        "type": "unit",
+        "preserveAlpha": true,
+        "complexity": 16
+    },
+    "minecraft:acacia_sapling": {
+        "type": "model",
+        "geometry": "geometry.cross",
+        "complexity": 16
+    },
+    "minecraft:acacia_standing_sign": {
+        "type": "model",
+        "geometry": "geometry.standing_sign",
+        "complexity": 16
+    },
+    "minecraft:acacia_wall_sign": {
+        "type": "model",
+        "geometry": "geometry.wall_sign",
+        "complexity": 16
+    },
+    "minecraft:activator_rail[rail_direction=0,rail_data_bit=false]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_activator",
+        "geometry": "geometry.rail.NS"
+    },
+    "minecraft:activator_rail[rail_direction=0,rail_data_bit=true]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_activator_powered",
+        "geometry": "geometry.rail.NS"
+    },
+    "minecraft:activator_rail[rail_direction=1,rail_data_bit=false]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_activator",
+        "geometry": "geometry.rail.EW"
+    },
+    "minecraft:activator_rail[rail_direction=1,rail_data_bit=true]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_activator_powered",
+        "geometry": "geometry.rail.EW"
+    },
+    "minecraft:activator_rail[rail_direction=2,rail_data_bit=false]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_activator",
+        "geometry": "geometry.rail.EW"
+    },
+    "minecraft:activator_rail[rail_direction=2,rail_data_bit=true]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_activator_powered",
+        "geometry": "geometry.rail.EW"
+    },
+    "minecraft:activator_rail[rail_direction=3,rail_data_bit=false]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_activator",
+        "geometry": "geometry.rail.EW"
+    },
+    "minecraft:activator_rail[rail_direction=3,rail_data_bit=true]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_activator_powered",
+        "geometry": "geometry.rail.EW"
+    },
+    "minecraft:activator_rail[rail_direction=4,rail_data_bit=false]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_activator",
+        "geometry": "geometry.rail.NS"
+    },
+    "minecraft:activator_rail[rail_direction=4,rail_data_bit=true]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_activator_powered",
+        "geometry": "geometry.rail.NS"
+    },
+    "minecraft:activator_rail[rail_direction=5,rail_data_bit=false]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_activator",
+        "geometry": "geometry.rail.NS"
+    },
+    "minecraft:activator_rail[rail_direction=5,rail_data_bit=true]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_activator_powered",
+        "geometry": "geometry.rail.NS"
+    },
+    "minecraft:activator_rail": {
+        "type": "model",
+        "geometry": "geometry.rail",
+        "complexity": 16
+    },
+    "minecraft:allium": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/flower_allium",
+        "complexity": 16
+    },
+    "minecraft:amethyst_cluster": {
+        "type": "model",
+        "geometry": "geometry.large_amethyst_bud",
+        "texture": "textures/blocks/amethyst_cluster",
+        "complexity": 16
+    },
+    "minecraft:anvil": {
+        "type": "model",
+        "geometry": "geometry.anvil",
+        "texture": "textures/blocks/anvil",
+        "complexity": 16
+    },
+    "minecraft:azalea": {
+        "type": "model",
+        "geometry": "geometry.azalea",
+        "texture": "textures/blocks/azalea_atlas",
+        "complexity": 16
+    },
+    "minecraft:azalea_leaves": {
+        "type": "unit",
+        "preserveAlpha": true,
+        "complexity": 16
+    },
+    "minecraft:azalea_leaves_flowered": {
+        "type": "unit",
+        "preserveAlpha": true,
+        "complexity": 16
+    },
+    "minecraft:azure_bluet": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/flower_houstonia",
+        "complexity": 16
+    },
+    "minecraft:bamboo": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/bamboo_stem",
+        "complexity": 16
+    },
+    "minecraft:bamboo_door[upper_block_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/bamboo_door_top"
+    },
+    "minecraft:bamboo_door": {
+        "type": "unit",
+        "textures": "textures/blocks/bamboo_door_bottom",
+        "complexity": 16
+    },
+    "minecraft:bamboo_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.none"
+    },
+    "minecraft:bamboo_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.N"
+    },
+    "minecraft:bamboo_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.E"
+    },
+    "minecraft:bamboo_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.S"
+    },
+    "minecraft:bamboo_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.W"
+    },
+    "minecraft:bamboo_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NE"
+    },
+    "minecraft:bamboo_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NS"
+    },
+    "minecraft:bamboo_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NW"
+    },
+    "minecraft:bamboo_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.ES"
+    },
+    "minecraft:bamboo_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.EW"
+    },
+    "minecraft:bamboo_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.SW"
+    },
+    "minecraft:bamboo_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NES"
+    },
+    "minecraft:bamboo_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NEW"
+    },
+    "minecraft:bamboo_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NSW"
+    },
+    "minecraft:bamboo_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.ESW"
+    },
+    "minecraft:bamboo_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NESW"
+    },
+    "minecraft:bamboo_fence": {
+        "type": "model",
+        "geometry": "geometry.fence",
+        "complexity": 16
+    },
+    "minecraft:bamboo_fence_gate[open_bit=true]": {
+        "rendersShadows": false,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence_gate_open"
+    },
+    "minecraft:bamboo_fence_gate": {
+        "rendersShadows": false,
+        "type": "model",
+        "geometry": "geometry.fence_gate_closed",
+        "complexity": 16
+    },
+    "minecraft:bamboo_hanging_sign[hanging=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.hanging_sign_supports"
+    },
+    "minecraft:bamboo_hanging_sign": {
+        "type": "model",
+        "geometry": "geometry.hanging_sign",
+        "complexity": 16
+    },
+    "minecraft:bamboo_standing_sign": {
+        "type": "model",
+        "geometry": "geometry.standing_sign",
+        "complexity": 16
+    },
+    "minecraft:bamboo_wall_sign": {
+        "type": "model",
+        "geometry": "geometry.wall_sign",
+        "complexity": 16
+    },
+    "minecraft:barrier": {
+        "type": "unit",
+        "textures": "textures/blocks/empty",
+        "complexity": 16
+    },
+    "minecraft:beacon": {
+        "type": "model",
+        "geometry": "geometry.beacon",
+        "texture": "textures/blocks/beacon_atlas",
+        "complexity": 16
+    },
+    "minecraft:bed[head_piece_bit=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.bed_foot",
+        "texture": "textures/entity/bed/red"
+    },
+    "minecraft:bed[head_piece_bit=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.bed_head",
+        "texture": "textures/entity/bed/red"
+    },
+    "minecraft:bed": {
+        "type": "model",
+        "geometry": "geometry.bed_foot",
+        "texture": "textures/entity/bed/red",
+        "complexity": 16
+    },
+    "minecraft:beetroot[growth=0]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/beetroots_stage_0"
+    },
+    "minecraft:beetroot[growth=1]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/beetroots_stage_0"
+    },
+    "minecraft:beetroot[growth=2]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/beetroots_stage_1"
+    },
+    "minecraft:beetroot[growth=3]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/beetroots_stage_1"
+    },
+    "minecraft:beetroot[growth=4]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/beetroots_stage_2"
+    },
+    "minecraft:beetroot[growth=5]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/beetroots_stage_2"
+    },
+    "minecraft:beetroot[growth=6]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/beetroots_stage_2"
+    },
+    "minecraft:beetroot[growth=7]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/beetroots_stage_3"
+    },
+    "minecraft:beetroot": {
+        "type": "model",
+        "geometry": "geometry.crop",
+        "complexity": 16
+    },
+    "minecraft:big_dripleaf[big_dripleaf_head=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.big_dripleaf_stem",
+        "texture": "textures/blocks/big_dripleaf_atlas"
+    },
+    "minecraft:big_dripleaf[big_dripleaf_head=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.big_dripleaf_head",
+        "texture": "textures/blocks/big_dripleaf_atlas"
+    },
+    "minecraft:big_dripleaf": {
+        "type": "model",
+        "geometry": "geometry.big_dripleaf_head",
+        "texture": "textures/blocks/big_dripleaf_atlas",
+        "complexity": 16
+    },
+    "minecraft:birch_door[upper_block_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/door_birch_upper"
+    },
+    "minecraft:birch_door": {
+        "type": "unit",
+        "textures": "textures/blocks/door_birch_lower",
+        "complexity": 16
+    },
+    "minecraft:birch_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.none"
+    },
+    "minecraft:birch_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.N"
+    },
+    "minecraft:birch_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.E"
+    },
+    "minecraft:birch_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.S"
+    },
+    "minecraft:birch_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.W"
+    },
+    "minecraft:birch_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NE"
+    },
+    "minecraft:birch_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NS"
+    },
+    "minecraft:birch_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NW"
+    },
+    "minecraft:birch_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.ES"
+    },
+    "minecraft:birch_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.EW"
+    },
+    "minecraft:birch_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.SW"
+    },
+    "minecraft:birch_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NES"
+    },
+    "minecraft:birch_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NEW"
+    },
+    "minecraft:birch_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NSW"
+    },
+    "minecraft:birch_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.ESW"
+    },
+    "minecraft:birch_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NESW"
+    },
+    "minecraft:birch_fence": {
+        "type": "model",
+        "geometry": "geometry.fence",
+        "complexity": 16
+    },
+    "minecraft:birch_fence_gate[open_bit=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence_gate_open"
+    },
+    "minecraft:birch_fence_gate": {
+        "type": "model",
+        "geometry": "geometry.fence_gate_closed",
+        "complexity": 16
+    },
+    "minecraft:birch_hanging_sign[hanging=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.hanging_sign_supports"
+    },
+    "minecraft:birch_hanging_sign": {
+        "type": "model",
+        "geometry": "geometry.hanging_sign",
+        "complexity": 16
+    },
+    "minecraft:birch_leaves": {
+        "type": "unit",
+        "preserveAlpha": true,
+        "complexity": 16
+    },
+    "minecraft:birch_sapling": {
+        "type": "model",
+        "geometry": "geometry.cross",
+        "complexity": 16
+    },
+    "minecraft:birch_standing_sign": {
+        "type": "model",
+        "geometry": "geometry.standing_sign",
+        "complexity": 16
+    },
+    "minecraft:birch_wall_sign": {
+        "type": "model",
+        "geometry": "geometry.wall_sign",
+        "complexity": 16
+    },
+    "minecraft:black_candle[candles=0]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.1"
+    },
+    "minecraft:black_candle[candles=1]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.2"
+    },
+    "minecraft:black_candle[candles=2]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.3"
+    },
+    "minecraft:black_candle[candles=3]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.4"
+    },
+    "minecraft:black_candle": {
+        "type": "model",
+        "geometry": "geometry.candle.1",
+        "complexity": 16
+    },
+    "minecraft:blue_candle[candles=0]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.1"
+    },
+    "minecraft:blue_candle[candles=1]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.2"
+    },
+    "minecraft:blue_candle[candles=2]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.3"
+    },
+    "minecraft:blue_candle[candles=3]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.4"
+    },
+    "minecraft:blue_candle": {
+        "type": "model",
+        "geometry": "geometry.candle.1",
+        "complexity": 16
+    },
+    "minecraft:blue_orchid": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/flower_blue_orchid",
+        "complexity": 16
+    },
+    "minecraft:brain_coral": {
+        "type": "model",
+        "geometry": "geometry.cross",
+        "complexity": 16
+    },
+    "minecraft:brain_coral_fan": {
+        "type": "model",
+        "geometry": "geometry.coral_fan",
+        "complexity": 16
+    },
+    "minecraft:brain_coral_wall_fan": {
+        "type": "model",
+        "geometry": "geometry.coral_fan",
+        "complexity": 16
+    },
+    "minecraft:brewing_stand": {
+        "type": "model",
+        "geometry": "geometry.brewing_stand",
+        "texture": "textures/blocks/brewing_stand",
+        "complexity": 16
+    },
+    "minecraft:brown_candle[candles=0]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.1"
+    },
+    "minecraft:brown_candle[candles=1]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.2"
+    },
+    "minecraft:brown_candle[candles=2]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.3"
+    },
+    "minecraft:brown_candle[candles=3]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.4"
+    },
+    "minecraft:brown_candle": {
+        "type": "model",
+        "geometry": "geometry.candle.1",
+        "complexity": 16
+    },
+    "minecraft:brown_mushroom": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.cross",
+        "complexity": 16
+    },
+    "minecraft:brown_mushroom_block[huge_mushroom_bits=0]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/mushroom_block_inside"
+    },
+    "minecraft:brown_mushroom_block[huge_mushroom_bits=1]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": {
+            "Up": "textures/blocks/mushroom_block_skin_brown",
+            "North": "textures/blocks/mushroom_block_skin_brown",
+            "South": "textures/blocks/mushroom_block_inside",
+            "West": "textures/blocks/mushroom_block_skin_brown",
+            "East": "textures/blocks/mushroom_block_inside",
+            "Down": "textures/blocks/mushroom_block_inside"
+        }
+    },
+    "minecraft:brown_mushroom_block[huge_mushroom_bits=2]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": {
+            "Up": "textures/blocks/mushroom_block_skin_brown",
+            "North": "textures/blocks/mushroom_block_skin_brown",
+            "South": "textures/blocks/mushroom_block_inside",
+            "West": "textures/blocks/mushroom_block_inside",
+            "East": "textures/blocks/mushroom_block_inside",
+            "Down": "textures/blocks/mushroom_block_inside"
+        }
+    },
+    "minecraft:brown_mushroom_block[huge_mushroom_bits=3]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": {
+            "Up": "textures/blocks/mushroom_block_skin_brown",
+            "North": "textures/blocks/mushroom_block_skin_brown",
+            "South": "textures/blocks/mushroom_block_inside",
+            "West": "textures/blocks/mushroom_block_inside",
+            "East": "textures/blocks/mushroom_block_skin_brown",
+            "Down": "textures/blocks/mushroom_block_inside"
+        }
+    },
+    "minecraft:brown_mushroom_block[huge_mushroom_bits=4]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": {
+            "Up": "textures/blocks/mushroom_block_skin_brown",
+            "North": "textures/blocks/mushroom_block_inside",
+            "South": "textures/blocks/mushroom_block_inside",
+            "West": "textures/blocks/mushroom_block_skin_brown",
+            "East": "textures/blocks/mushroom_block_inside",
+            "Down": "textures/blocks/mushroom_block_inside"
+        }
+    },
+    "minecraft:brown_mushroom_block[huge_mushroom_bits=5]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": {
+            "Up": "textures/blocks/mushroom_block_skin_brown",
+            "North": "textures/blocks/mushroom_block_inside",
+            "South": "textures/blocks/mushroom_block_inside",
+            "West": "textures/blocks/mushroom_block_inside",
+            "East": "textures/blocks/mushroom_block_inside",
+            "Down": "textures/blocks/mushroom_block_inside"
+        }
+    },
+    "minecraft:brown_mushroom_block[huge_mushroom_bits=6]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": {
+            "Up": "textures/blocks/mushroom_block_skin_brown",
+            "North": "textures/blocks/mushroom_block_inside",
+            "South": "textures/blocks/mushroom_block_inside",
+            "West": "textures/blocks/mushroom_block_inside",
+            "East": "textures/blocks/mushroom_block_skin_brown",
+            "Down": "textures/blocks/mushroom_block_inside"
+        }
+    },
+    "minecraft:brown_mushroom_block[huge_mushroom_bits=7]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": {
+            "Up": "textures/blocks/mushroom_block_skin_brown",
+            "North": "textures/blocks/mushroom_block_inside",
+            "South": "textures/blocks/mushroom_block_skin_brown",
+            "West": "textures/blocks/mushroom_block_skin_brown",
+            "East": "textures/blocks/mushroom_block_inside",
+            "Down": "textures/blocks/mushroom_block_inside"
+        }
+    },
+    "minecraft:brown_mushroom_block[huge_mushroom_bits=8]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": {
+            "Up": "textures/blocks/mushroom_block_skin_brown",
+            "North": "textures/blocks/mushroom_block_inside",
+            "South": "textures/blocks/mushroom_block_skin_brown",
+            "West": "textures/blocks/mushroom_block_inside",
+            "East": "textures/blocks/mushroom_block_inside",
+            "Down": "textures/blocks/mushroom_block_inside"
+        }
+    },
+    "minecraft:brown_mushroom_block[huge_mushroom_bits=9]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": {
+            "Up": "textures/blocks/mushroom_block_skin_brown",
+            "North": "textures/blocks/mushroom_block_inside",
+            "South": "textures/blocks/mushroom_block_skin_brown",
+            "West": "textures/blocks/mushroom_block_inside",
+            "East": "textures/blocks/mushroom_block_skin_brown",
+            "Down": "textures/blocks/mushroom_block_inside"
+        }
+    },
+    "minecraft:brown_mushroom_block[huge_mushroom_bits=10]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": {
+            "Up": "textures/blocks/mushroom_block_inside",
+            "North": "textures/blocks/mushroom_block_skin_stem",
+            "South": "textures/blocks/mushroom_block_skin_stem",
+            "West": "textures/blocks/mushroom_block_skin_stem",
+            "East": "textures/blocks/mushroom_block_skin_stem",
+            "Down": "textures/blocks/mushroom_block_inside"
+        }
+    },
+    "minecraft:brown_mushroom_block[huge_mushroom_bits=11]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/mushroom_block_inside"
+    },
+    "minecraft:brown_mushroom_block[huge_mushroom_bits=12]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/mushroom_block_inside"
+    },
+    "minecraft:brown_mushroom_block[huge_mushroom_bits=13]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/mushroom_block_inside"
+    },
+    "minecraft:brown_mushroom_block[huge_mushroom_bits=14]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/mushroom_block_skin_brown"
+    },
+    "minecraft:brown_mushroom_block[huge_mushroom_bits=15]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/mushroom_block_skin_stem"
+    },
+    "minecraft:brown_mushroom_block": {
+        "type": "unit",
+        "complexity": 16
+    },
+    "minecraft:bubble_coral": {
+        "type": "model",
+        "geometry": "geometry.cross",
+        "complexity": 16
+    },
+    "minecraft:bubble_coral_fan": {
+        "type": "model",
+        "geometry": "geometry.coral_fan",
+        "complexity": 16
+    },
+    "minecraft:bubble_coral_wall_fan": {
+        "type": "model",
+        "geometry": "geometry.coral_fan",
+        "complexity": 16
+    },
+    "minecraft:bush": {
+        "isUncentered": true,
+        "type": "model",
+        "preserveAlpha": true,
+        "geometry": "geometry.big_cross",
+        "complexity": 16
+    },
+    "minecraft:cactus_flower": {
+        "type": "model",
+        "geometry": "geometry.cross",
+        "complexity": 16
+    },
+    "minecraft:campfire": {
+        "type": "model",
+        "geometry": "geometry.campfire",
+        "texture": "textures/blocks/campfire",
+        "complexity": 16
+    },
+    "minecraft:candle[candles=0]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.1"
+    },
+    "minecraft:candle[candles=1]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.2"
+    },
+    "minecraft:candle[candles=2]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.3"
+    },
+    "minecraft:candle[candles=3]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.4"
+    },
+    "minecraft:candle": {
+        "type": "model",
+        "geometry": "geometry.candle.1",
+        "complexity": 16
+    },
+    "minecraft:carrots[growth=0]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/carrots_stage_0"
+    },
+    "minecraft:carrots[growth=1]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/carrots_stage_0"
+    },
+    "minecraft:carrots[growth=2]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/carrots_stage_1"
+    },
+    "minecraft:carrots[growth=3]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/carrots_stage_1"
+    },
+    "minecraft:carrots[growth=4]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/carrots_stage_2"
+    },
+    "minecraft:carrots[growth=5]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/carrots_stage_2"
+    },
+    "minecraft:carrots[growth=6]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/carrots_stage_2"
+    },
+    "minecraft:carrots[growth=7]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/carrots_stage_3"
+    },
+    "minecraft:carrots": {
+        "type": "model",
+        "geometry": "geometry.crop",
+        "complexity": 16
+    },
+    "minecraft:cauldron": {
+        "type": "model",
+        "geometry": "geometry.cauldron",
+        "texture": "textures/blocks/cauldron_atlas",
+        "complexity": 16
+    },
+    "minecraft:cherry_door[upper_block_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/cherry_door_top"
+    },
+    "minecraft:cherry_door": {
+        "type": "unit",
+        "textures": "textures/blocks/cherry_door_bottom",
+        "complexity": 16
+    },
+    "minecraft:cherry_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.none"
+    },
+    "minecraft:cherry_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.N"
+    },
+    "minecraft:cherry_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.E"
+    },
+    "minecraft:cherry_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.S"
+    },
+    "minecraft:cherry_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.W"
+    },
+    "minecraft:cherry_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NE"
+    },
+    "minecraft:cherry_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NS"
+    },
+    "minecraft:cherry_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NW"
+    },
+    "minecraft:cherry_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.ES"
+    },
+    "minecraft:cherry_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.EW"
+    },
+    "minecraft:cherry_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.SW"
+    },
+    "minecraft:cherry_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NES"
+    },
+    "minecraft:cherry_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NEW"
+    },
+    "minecraft:cherry_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NSW"
+    },
+    "minecraft:cherry_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.ESW"
+    },
+    "minecraft:cherry_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NESW"
+    },
+    "minecraft:cherry_fence": {
+        "type": "model",
+        "geometry": "geometry.fence",
+        "complexity": 16
+    },
+    "minecraft:cherry_fence_gate[open_bit=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence_gate_open"
+    },
+    "minecraft:cherry_fence_gate": {
+        "type": "model",
+        "geometry": "geometry.fence_gate_closed",
+        "complexity": 16
+    },
+    "minecraft:cherry_hanging_sign[hanging=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.hanging_sign_supports"
+    },
+    "minecraft:cherry_hanging_sign": {
+        "type": "model",
+        "geometry": "geometry.hanging_sign",
+        "complexity": 16
+    },
+    "minecraft:cherry_sapling": {
+        "type": "model",
+        "geometry": "geometry.cross",
+        "complexity": 16
+    },
+    "minecraft:cherry_standing_sign": {
+        "type": "model",
+        "geometry": "geometry.standing_sign",
+        "complexity": 16
+    },
+    "minecraft:cherry_wall_sign": {
+        "type": "model",
+        "geometry": "geometry.wall_sign",
+        "complexity": 16
+    },
+    "minecraft:chipped_anvil": {
+        "type": "model",
+        "geometry": "geometry.anvil",
+        "texture": "textures/blocks/anvil_chipped",
+        "complexity": 16
+    },
+    "minecraft:cocoa[age=0]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.cocoa_stage_0",
+        "texture": "textures/blocks/cocoa_stage_0"
+    },
+    "minecraft:cocoa[age=1]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.cocoa_stage_1",
+        "texture": "textures/blocks/cocoa_stage_1"
+    },
+    "minecraft:cocoa[age=2]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.cocoa_stage_2",
+        "texture": "textures/blocks/cocoa_stage_2"
+    },
+    "minecraft:cocoa[age=3]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.cocoa_stage_2",
+        "texture": "textures/blocks/cocoa_stage_2"
+    },
+    "minecraft:cocoa[age=4]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.cocoa_stage_2",
+        "texture": "textures/blocks/cocoa_stage_2"
+    },
+    "minecraft:cocoa[age=5]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.cocoa_stage_2",
+        "texture": "textures/blocks/cocoa_stage_2"
+    },
+    "minecraft:cocoa[age=6]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.cocoa_stage_2",
+        "texture": "textures/blocks/cocoa_stage_2"
+    },
+    "minecraft:cocoa[age=7]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.cocoa_stage_2",
+        "texture": "textures/blocks/cocoa_stage_2"
+    },
+    "minecraft:cocoa[age=8]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.cocoa_stage_2",
+        "texture": "textures/blocks/cocoa_stage_2"
+    },
+    "minecraft:cocoa[age=9]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.cocoa_stage_2",
+        "texture": "textures/blocks/cocoa_stage_2"
+    },
+    "minecraft:cocoa[age=10]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.cocoa_stage_2",
+        "texture": "textures/blocks/cocoa_stage_2"
+    },
+    "minecraft:cocoa[age=11]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.cocoa_stage_2",
+        "texture": "textures/blocks/cocoa_stage_2"
+    },
+    "minecraft:cocoa[age=12]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.cocoa_stage_2",
+        "texture": "textures/blocks/cocoa_stage_2"
+    },
+    "minecraft:cocoa[age=13]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.cocoa_stage_2",
+        "texture": "textures/blocks/cocoa_stage_2"
+    },
+    "minecraft:cocoa[age=14]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.cocoa_stage_2",
+        "texture": "textures/blocks/cocoa_stage_2"
+    },
+    "minecraft:cocoa[age=15]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.cocoa_stage_2",
+        "texture": "textures/blocks/cocoa_stage_2"
+    },
+    "minecraft:cocoa": {
+        "type": "model",
+        "geometry": "geometry.cocoa_stage_0",
+        "texture": "textures/blocks/cocoa_stage_0",
+        "complexity": 16
+    },
+    "minecraft:copper_bulb[lit=true,powered_bit=false]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/copper_bulb_lit"
+    },
+    "minecraft:copper_bulb[lit=false,powered_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/copper_bulb_powered"
+    },
+    "minecraft:copper_bulb[lit=true,powered_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/copper_bulb_lit_powered"
+    },
+    "minecraft:copper_bulb": {
+        "type": "unit",
+        "complexity": 16
+    },
+    "minecraft:copper_chain": {
+        "type": "model",
+        "geometry": "geometry.chain",
+        "complexity": 16
+    },
+    "minecraft:copper_door[upper_block_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/copper_door_top"
+    },
+    "minecraft:copper_door": {
+        "type": "unit",
+        "textures": "textures/blocks/copper_door_bottom",
+        "complexity": 16
+    },
+    "minecraft:copper_lantern[hanging=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.lantern_hanging"
+    },
+    "minecraft:copper_lantern": {
+        "type": "model",
+        "geometry": "geometry.lantern",
+        "complexity": 16
+    },
+    "minecraft:copper_torch[torch_facing_direction=top]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.torch"
+    },
+    "minecraft:copper_torch[torch_facing_direction=unknown]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.torch"
+    },
+    "minecraft:copper_torch": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.torch_wall",
+        "complexity": 16
+    },
+    "minecraft:cornflower": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/flower_cornflower",
+        "complexity": 16
+    },
+    "minecraft:creeper_head": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.skull",
+        "texture": "textures/blocks/skull/creeper",
+        "complexity": 16
+    },
+    "minecraft:crimson_door[upper_block_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/huge_fungus/crimson_door_top"
+    },
+    "minecraft:crimson_door": {
+        "type": "unit",
+        "textures": "textures/blocks/huge_fungus/crimson_door_lower",
+        "complexity": 16
+    },
+    "minecraft:crimson_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.none"
+    },
+    "minecraft:crimson_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.N"
+    },
+    "minecraft:crimson_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.E"
+    },
+    "minecraft:crimson_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.S"
+    },
+    "minecraft:crimson_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.W"
+    },
+    "minecraft:crimson_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NE"
+    },
+    "minecraft:crimson_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NS"
+    },
+    "minecraft:crimson_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NW"
+    },
+    "minecraft:crimson_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.ES"
+    },
+    "minecraft:crimson_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.EW"
+    },
+    "minecraft:crimson_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.SW"
+    },
+    "minecraft:crimson_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NES"
+    },
+    "minecraft:crimson_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NEW"
+    },
+    "minecraft:crimson_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NSW"
+    },
+    "minecraft:crimson_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.ESW"
+    },
+    "minecraft:crimson_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NESW"
+    },
+    "minecraft:crimson_fence": {
+        "type": "model",
+        "geometry": "geometry.fence",
+        "complexity": 16
+    },
+    "minecraft:crimson_fence_gate[open_bit=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence_gate_open"
+    },
+    "minecraft:crimson_fence_gate": {
+        "type": "model",
+        "geometry": "geometry.fence_gate_closed",
+        "complexity": 16
+    },
+    "minecraft:crimson_fungus": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.cross",
+        "complexity": 16
+    },
+    "minecraft:crimson_hanging_sign[hanging=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.hanging_sign_supports"
+    },
+    "minecraft:crimson_hanging_sign": {
+        "type": "model",
+        "geometry": "geometry.hanging_sign",
+        "complexity": 16
+    },
+    "minecraft:crimson_roots": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/crimson_roots",
+        "complexity": 16
+    },
+    "minecraft:crimson_standing_sign": {
+        "type": "model",
+        "geometry": "geometry.standing_sign",
+        "complexity": 16
+    },
+    "minecraft:crimson_wall_sign": {
+        "type": "model",
+        "geometry": "geometry.wall_sign",
+        "complexity": 16
+    },
+    "minecraft:cyan_candle[candles=0]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.1"
+    },
+    "minecraft:cyan_candle[candles=1]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.2"
+    },
+    "minecraft:cyan_candle[candles=2]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.3"
+    },
+    "minecraft:cyan_candle[candles=3]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.4"
+    },
+    "minecraft:cyan_candle": {
+        "type": "model",
+        "geometry": "geometry.candle.1",
+        "complexity": 16
+    },
+    "minecraft:damaged_anvil": {
+        "type": "model",
+        "geometry": "geometry.anvil",
+        "texture": "textures/blocks/anvil_damaged",
+        "complexity": 16
+    },
+    "minecraft:dandelion": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/flower_dandelion",
+        "complexity": 16
+    },
+    "minecraft:dark_oak_door[upper_block_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/door_dark_oak_upper"
+    },
+    "minecraft:dark_oak_door": {
+        "type": "unit",
+        "textures": "textures/blocks/door_dark_oak_lower",
+        "complexity": 16
+    },
+    "minecraft:dark_oak_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.none"
+    },
+    "minecraft:dark_oak_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.N"
+    },
+    "minecraft:dark_oak_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.E"
+    },
+    "minecraft:dark_oak_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.S"
+    },
+    "minecraft:dark_oak_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.W"
+    },
+    "minecraft:dark_oak_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NE"
+    },
+    "minecraft:dark_oak_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NS"
+    },
+    "minecraft:dark_oak_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NW"
+    },
+    "minecraft:dark_oak_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.ES"
+    },
+    "minecraft:dark_oak_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.EW"
+    },
+    "minecraft:dark_oak_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.SW"
+    },
+    "minecraft:dark_oak_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NES"
+    },
+    "minecraft:dark_oak_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NEW"
+    },
+    "minecraft:dark_oak_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NSW"
+    },
+    "minecraft:dark_oak_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.ESW"
+    },
+    "minecraft:dark_oak_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NESW"
+    },
+    "minecraft:dark_oak_fence": {
+        "type": "model",
+        "geometry": "geometry.fence",
+        "complexity": 16
+    },
+    "minecraft:dark_oak_fence_gate[open_bit=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence_gate_open"
+    },
+    "minecraft:dark_oak_fence_gate": {
+        "type": "model",
+        "geometry": "geometry.fence_gate_closed",
+        "complexity": 16
+    },
+    "minecraft:dark_oak_hanging_sign[hanging=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.hanging_sign_supports"
+    },
+    "minecraft:dark_oak_hanging_sign": {
+        "type": "model",
+        "geometry": "geometry.hanging_sign",
+        "complexity": 16
+    },
+    "minecraft:dark_oak_leaves": {
+        "type": "unit",
+        "preserveAlpha": true,
+        "complexity": 16
+    },
+    "minecraft:dark_oak_sapling": {
+        "type": "model",
+        "geometry": "geometry.cross",
+        "complexity": 16
+    },
+    "minecraft:darkoak_standing_sign": {
+        "type": "model",
+        "geometry": "geometry.standing_sign",
+        "complexity": 16
+    },
+    "minecraft:darkoak_wall_sign": {
+        "type": "model",
+        "geometry": "geometry.wall_sign",
+        "complexity": 16
+    },
+    "minecraft:dead_brain_coral": {
+        "type": "model",
+        "geometry": "geometry.cross",
+        "complexity": 16
+    },
+    "minecraft:dead_brain_coral_fan": {
+        "type": "model",
+        "geometry": "geometry.coral_fan",
+        "complexity": 16
+    },
+    "minecraft:dead_brain_coral_wall_fan": {
+        "type": "model",
+        "geometry": "geometry.coral_fan",
+        "complexity": 16
+    },
+    "minecraft:dead_bubble_coral": {
+        "type": "model",
+        "geometry": "geometry.cross",
+        "complexity": 16
+    },
+    "minecraft:dead_bubble_coral_fan": {
+        "type": "model",
+        "geometry": "geometry.coral_fan",
+        "complexity": 16
+    },
+    "minecraft:dead_bubble_coral_wall_fan": {
+        "type": "model",
+        "geometry": "geometry.coral_fan",
+        "complexity": 16
+    },
+    "minecraft:dead_fire_coral": {
+        "type": "model",
+        "geometry": "geometry.cross",
+        "complexity": 16
+    },
+    "minecraft:dead_fire_coral_fan": {
+        "type": "model",
+        "geometry": "geometry.coral_fan",
+        "complexity": 16
+    },
+    "minecraft:dead_fire_coral_wall_fan": {
+        "type": "model",
+        "geometry": "geometry.coral_fan",
+        "complexity": 16
+    },
+    "minecraft:dead_horn_coral": {
+        "type": "model",
+        "geometry": "geometry.cross",
+        "complexity": 16
+    },
+    "minecraft:dead_horn_coral_fan": {
+        "type": "model",
+        "geometry": "geometry.coral_fan",
+        "complexity": 16
+    },
+    "minecraft:dead_horn_coral_wall_fan": {
+        "type": "model",
+        "geometry": "geometry.coral_fan",
+        "complexity": 16
+    },
+    "minecraft:dead_tube_coral": {
+        "type": "model",
+        "geometry": "geometry.cross",
+        "complexity": 16
+    },
+    "minecraft:dead_tube_coral_fan": {
+        "type": "model",
+        "geometry": "geometry.coral_fan",
+        "complexity": 16
+    },
+    "minecraft:dead_tube_coral_wall_fan": {
+        "type": "model",
+        "geometry": "geometry.coral_fan",
+        "complexity": 16
+    },
+    "minecraft:deadbush": {
+        "type": "model",
+        "geometry": "geometry.cross",
+        "complexity": 16
+    },
+    "minecraft:decorated_pot": {
+        "type": "model",
+        "geometry": "geometry.decorated_pot",
+        "texture": "textures/blocks/decorated_pot",
+        "complexity": 16
+    },
+    "minecraft:deprecated_anvil": {
+        "type": "model",
+        "geometry": "geometry.anvil",
+        "complexity": 16
+    },
+    "minecraft:detector_rail[rail_direction=0,rail_data_bit=false]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_detector",
+        "geometry": "geometry.rail.NS"
+    },
+    "minecraft:detector_rail[rail_direction=0,rail_data_bit=true]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_detector_powered",
+        "geometry": "geometry.rail.NS"
+    },
+    "minecraft:detector_rail[rail_direction=1,rail_data_bit=false]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_detector",
+        "geometry": "geometry.rail.EW"
+    },
+    "minecraft:detector_rail[rail_direction=1,rail_data_bit=true]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_detector_powered",
+        "geometry": "geometry.rail.EW"
+    },
+    "minecraft:detector_rail[rail_direction=2,rail_data_bit=false]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_detector",
+        "geometry": "geometry.rail.EW"
+    },
+    "minecraft:detector_rail[rail_direction=2,rail_data_bit=true]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_detector_powered",
+        "geometry": "geometry.rail.EW"
+    },
+    "minecraft:detector_rail[rail_direction=3,rail_data_bit=false]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_detector",
+        "geometry": "geometry.rail.EW"
+    },
+    "minecraft:detector_rail[rail_direction=3,rail_data_bit=true]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_detector_powered",
+        "geometry": "geometry.rail.EW"
+    },
+    "minecraft:detector_rail[rail_direction=4,rail_data_bit=false]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_detector",
+        "geometry": "geometry.rail.NS"
+    },
+    "minecraft:detector_rail[rail_direction=4,rail_data_bit=true]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_detector_powered",
+        "geometry": "geometry.rail.NS"
+    },
+    "minecraft:detector_rail[rail_direction=5,rail_data_bit=false]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_detector",
+        "geometry": "geometry.rail.NS"
+    },
+    "minecraft:detector_rail[rail_direction=5,rail_data_bit=true]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_detector_powered",
+        "geometry": "geometry.rail.NS"
+    },
+    "minecraft:detector_rail": {
+        "type": "model",
+        "geometry": "geometry.rail",
+        "complexity": 16
+    },
+    "minecraft:dragon_egg": {
+        "type": "model",
+        "geometry": "geometry.dragon_egg",
+        "texture": "textures/blocks/dragon_egg",
+        "complexity": 16
+    },
+    "minecraft:dragon_head": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.skull",
+        "complexity": 16
+    },
+    "minecraft:dried_ghast": {
+        "type": "model",
+        "geometry": "geometry.dried_ghast",
+        "texture": "textures/blocks/dried_ghast_atlas",
+        "complexity": 16
+    },
+    "minecraft:end_portal": {
+        "type": "model",
+        "geometry": "geometry.end_portal",
+        "texture": "textures/blocks/end_portal",
+        "complexity": 16
+    },
+    "minecraft:end_portal_frame[end_portal_eye_bit=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.end_portal_frame",
+        "texture": "textures/blocks/end_portal_frame_atlas"
+    },
+    "minecraft:end_portal_frame[end_portal_eye_bit=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.end_portal_frame_eye",
+        "texture": "textures/blocks/end_portal_frame_atlas"
+    },
+    "minecraft:end_portal_frame": {
+        "type": "model",
+        "geometry": "geometry.end_portal_frame",
+        "texture": "textures/blocks/end_portal_frame_atlas",
+        "complexity": 16
+    },
+    "minecraft:exposed_copper_bulb[lit=true,powered_bit=false]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/exposed_copper_bulb_lit"
+    },
+    "minecraft:exposed_copper_bulb[lit=false,powered_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/exposed_copper_bulb_powered"
+    },
+    "minecraft:exposed_copper_bulb[lit=true,powered_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/exposed_copper_bulb_lit_powered"
+    },
+    "minecraft:exposed_copper_bulb": {
+        "type": "unit",
+        "complexity": 16
+    },
+    "minecraft:exposed_copper_chain": {
+        "type": "model",
+        "geometry": "geometry.chain",
+        "complexity": 16
+    },
+    "minecraft:exposed_copper_door[upper_block_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/exposed_copper_door_top"
+    },
+    "minecraft:exposed_copper_door": {
+        "type": "unit",
+        "textures": "textures/blocks/exposed_copper_door_bottom",
+        "complexity": 16
+    },
+    "minecraft:exposed_copper_lantern[hanging=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.lantern_hanging"
+    },
+    "minecraft:exposed_copper_lantern": {
+        "type": "model",
+        "geometry": "geometry.lantern",
+        "complexity": 16
+    },
+    "minecraft:exposed_lightning_rod": {
+        "type": "model",
+        "geometry": "geometry.lightning_rod",
+        "complexity": 16
+    },
+    "minecraft:fence_gate[open_bit=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence_gate_open"
+    },
+    "minecraft:fence_gate": {
+        "type": "model",
+        "geometry": "geometry.fence_gate_closed",
+        "complexity": 16
+    },
+    "minecraft:fern": {
+        "isUncentered": true,
+        "type": "model",
+        "preserveAlpha": true,
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/fern",
+        "complexity": 16
+    },
+    "minecraft:fire_coral": {
+        "type": "model",
+        "geometry": "geometry.cross",
+        "complexity": 16
+    },
+    "minecraft:fire_coral_fan": {
+        "type": "model",
+        "geometry": "geometry.coral_fan",
+        "complexity": 16
+    },
+    "minecraft:fire_coral_wall_fan": {
+        "type": "model",
+        "geometry": "geometry.coral_fan",
+        "complexity": 16
+    },
+    "minecraft:firefly_bush": {
+        "type": "model",
+        "geometry": "geometry.big_cross",
+        "complexity": 16
+    },
+    "minecraft:flowering_azalea": {
+        "type": "model",
+        "geometry": "geometry.azalea",
+        "texture": "textures/blocks/flowering_azalea_atlas",
+        "complexity": 16
+    },
+    "minecraft:frog_spawn": {
+        "type": "unit",
+        "preserveAlpha": true,
+        "complexity": 16
+    },
+    "minecraft:golden_dandelion": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/golden_dandelion",
+        "complexity": 16
+    },
+    "minecraft:golden_rail[rail_direction=0,rail_data_bit=false]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_golden",
+        "geometry": "geometry.rail.NS"
+    },
+    "minecraft:golden_rail[rail_direction=0,rail_data_bit=true]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_golden_powered",
+        "geometry": "geometry.rail.NS"
+    },
+    "minecraft:golden_rail[rail_direction=1,rail_data_bit=false]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_golden",
+        "geometry": "geometry.rail.EW"
+    },
+    "minecraft:golden_rail[rail_direction=1,rail_data_bit=true]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_golden_powered",
+        "geometry": "geometry.rail.EW"
+    },
+    "minecraft:golden_rail[rail_direction=2,rail_data_bit=false]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_golden",
+        "geometry": "geometry.rail.EW"
+    },
+    "minecraft:golden_rail[rail_direction=2,rail_data_bit=true]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_golden_powered",
+        "geometry": "geometry.rail.EW"
+    },
+    "minecraft:golden_rail[rail_direction=3,rail_data_bit=false]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_golden",
+        "geometry": "geometry.rail.EW"
+    },
+    "minecraft:golden_rail[rail_direction=3,rail_data_bit=true]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_golden_powered",
+        "geometry": "geometry.rail.EW"
+    },
+    "minecraft:golden_rail[rail_direction=4,rail_data_bit=false]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_golden",
+        "geometry": "geometry.rail.NS"
+    },
+    "minecraft:golden_rail[rail_direction=4,rail_data_bit=true]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_golden_powered",
+        "geometry": "geometry.rail.NS"
+    },
+    "minecraft:golden_rail[rail_direction=5,rail_data_bit=false]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_golden",
+        "geometry": "geometry.rail.NS"
+    },
+    "minecraft:golden_rail[rail_direction=5,rail_data_bit=true]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_golden_powered",
+        "geometry": "geometry.rail.NS"
+    },
+    "minecraft:golden_rail": {
+        "type": "model",
+        "geometry": "geometry.rail",
+        "complexity": 16
+    },
+    "minecraft:grass_block": {
+        "type": "unit",
+        "textures": {
+            "Up": "textures/blocks/grass_top",
+            "North": "textures/blocks/grass_side",
+            "South": "textures/blocks/grass_side",
+            "West": "textures/blocks/grass_side",
+            "East": "textures/blocks/grass_side",
+            "Down": "textures/blocks/dirt"
+        },
+        "complexity": 16
+    },
+    "minecraft:gray_candle[candles=0]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.1"
+    },
+    "minecraft:gray_candle[candles=1]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.2"
+    },
+    "minecraft:gray_candle[candles=2]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.3"
+    },
+    "minecraft:gray_candle[candles=3]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.4"
+    },
+    "minecraft:gray_candle": {
+        "type": "model",
+        "geometry": "geometry.candle.1",
+        "complexity": 16
+    },
+    "minecraft:green_candle[candles=0]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.1"
+    },
+    "minecraft:green_candle[candles=1]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.2"
+    },
+    "minecraft:green_candle[candles=2]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.3"
+    },
+    "minecraft:green_candle[candles=3]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.4"
+    },
+    "minecraft:green_candle": {
+        "type": "model",
+        "geometry": "geometry.candle.1",
+        "complexity": 16
+    },
+    "minecraft:grindstone": {
+        "type": "model",
+        "geometry": "geometry.grindstone",
+        "texture": "textures/blocks/grindstone_atlas",
+        "complexity": 16
+    },
+    "minecraft:hanging_roots": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/hanging_roots",
+        "complexity": 16
+    },
+    "minecraft:hopper": {
+        "type": "model",
+        "geometry": "geometry.hopper",
+        "texture": "textures/blocks/hopper",
+        "complexity": 16
+    },
+    "minecraft:horn_coral": {
+        "type": "model",
+        "geometry": "geometry.cross",
+        "complexity": 16
+    },
+    "minecraft:horn_coral_fan": {
+        "type": "model",
+        "geometry": "geometry.coral_fan",
+        "complexity": 16
+    },
+    "minecraft:horn_coral_wall_fan": {
+        "type": "model",
+        "geometry": "geometry.coral_fan",
+        "complexity": 16
+    },
+    "minecraft:iron_chain": {
+        "type": "model",
+        "geometry": "geometry.chain",
+        "texture": "textures/blocks/chain1",
+        "complexity": 16
+    },
+    "minecraft:iron_door[upper_block_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/door_iron_upper"
+    },
+    "minecraft:iron_door": {
+        "type": "unit",
+        "textures": "textures/blocks/door_iron_lower",
+        "complexity": 16
+    },
+    "minecraft:jungle_door[upper_block_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/door_jungle_upper"
+    },
+    "minecraft:jungle_door": {
+        "type": "unit",
+        "textures": "textures/blocks/door_jungle_lower",
+        "complexity": 16
+    },
+    "minecraft:jungle_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.none"
+    },
+    "minecraft:jungle_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.N"
+    },
+    "minecraft:jungle_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.E"
+    },
+    "minecraft:jungle_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.S"
+    },
+    "minecraft:jungle_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.W"
+    },
+    "minecraft:jungle_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NE"
+    },
+    "minecraft:jungle_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NS"
+    },
+    "minecraft:jungle_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NW"
+    },
+    "minecraft:jungle_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.ES"
+    },
+    "minecraft:jungle_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.EW"
+    },
+    "minecraft:jungle_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.SW"
+    },
+    "minecraft:jungle_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NES"
+    },
+    "minecraft:jungle_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NEW"
+    },
+    "minecraft:jungle_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NSW"
+    },
+    "minecraft:jungle_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.ESW"
+    },
+    "minecraft:jungle_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NESW"
+    },
+    "minecraft:jungle_fence": {
+        "type": "model",
+        "geometry": "geometry.fence",
+        "complexity": 16
+    },
+    "minecraft:jungle_fence_gate[open_bit=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence_gate_open"
+    },
+    "minecraft:jungle_fence_gate": {
+        "type": "model",
+        "geometry": "geometry.fence_gate_closed",
+        "complexity": 16
+    },
+    "minecraft:jungle_hanging_sign[hanging=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.hanging_sign_supports"
+    },
+    "minecraft:jungle_hanging_sign": {
+        "type": "model",
+        "geometry": "geometry.hanging_sign",
+        "complexity": 16
+    },
+    "minecraft:jungle_leaves": {
+        "type": "unit",
+        "preserveAlpha": true,
+        "complexity": 16
+    },
+    "minecraft:jungle_sapling": {
+        "type": "model",
+        "geometry": "geometry.cross",
+        "complexity": 16
+    },
+    "minecraft:jungle_standing_sign": {
+        "type": "model",
+        "geometry": "geometry.standing_sign",
+        "complexity": 16
+    },
+    "minecraft:jungle_wall_sign": {
+        "type": "model",
+        "geometry": "geometry.wall_sign",
+        "complexity": 16
+    },
+    "minecraft:kelp": {
+        "type": "model",
+        "geometry": "geometry.kelp",
+        "texture": "textures/blocks/kelp_atlas",
+        "complexity": 16
+    },
+    "minecraft:lantern[hanging=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.lantern_hanging"
+    },
+    "minecraft:lantern": {
+        "type": "model",
+        "geometry": "geometry.lantern",
+        "complexity": 16
+    },
+    "minecraft:large_amethyst_bud": {
+        "type": "model",
+        "geometry": "geometry.large_amethyst_bud",
+        "texture": "textures/blocks/large_amethyst_bud",
+        "complexity": 16
+    },
+    "minecraft:large_fern[upper_block_bit=true]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/double_plant_fern_top"
+    },
+    "minecraft:large_fern": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/double_plant_fern_bottom",
+        "complexity": 16
+    },
+    "minecraft:flowing_lava": {
+        "type": "model",
+        "geometry": "geometry.flowing_liquid",
+        "complexity": 16
+    },
+    "minecraft:lava[liquid_depth=0]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.gm1_ape.flowing_liquid_0",
+        "texture": "textures/blocks/lava_still"
+    },
+    "minecraft:lava[liquid_depth=1]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.gm1_ape.flowing_liquid_1",
+        "texture": "textures/blocks/lava_still"
+    },
+    "minecraft:lava[liquid_depth=2]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.gm1_ape.flowing_liquid_2",
+        "texture": "textures/blocks/lava_still"
+    },
+    "minecraft:lava[liquid_depth=3]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.gm1_ape.flowing_liquid_3",
+        "texture": "textures/blocks/lava_still"
+    },
+    "minecraft:lava[liquid_depth=4]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.gm1_ape.flowing_liquid_4",
+        "texture": "textures/blocks/lava_still"
+    },
+    "minecraft:lava[liquid_depth=5]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.gm1_ape.flowing_liquid_5",
+        "texture": "textures/blocks/lava_still"
+    },
+    "minecraft:lava[liquid_depth=6]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.gm1_ape.flowing_liquid_6",
+        "texture": "textures/blocks/lava_still"
+    },
+    "minecraft:lava[liquid_depth=7]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.gm1_ape.flowing_liquid_7",
+        "texture": "textures/blocks/lava_still"
+    },
+    "minecraft:lava[liquid_depth=8]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.gm1_ape.flowing_liquid",
+        "texture": "textures/blocks/lava_still"
+    },
+    "minecraft:lava[liquid_depth=9]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.gm1_ape.flowing_liquid",
+        "texture": "textures/blocks/lava_still"
+    },
+    "minecraft:lava[liquid_depth=10]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.gm1_ape.flowing_liquid",
+        "texture": "textures/blocks/lava_still"
+    },
+    "minecraft:lava[liquid_depth=11]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.gm1_ape.flowing_liquid",
+        "texture": "textures/blocks/lava_still"
+    },
+    "minecraft:lava[liquid_depth=12]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.gm1_ape.flowing_liquid",
+        "texture": "textures/blocks/lava_still"
+    },
+    "minecraft:lava[liquid_depth=13]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.gm1_ape.flowing_liquid",
+        "texture": "textures/blocks/lava_still"
+    },
+    "minecraft:lava[liquid_depth=14]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.gm1_ape.flowing_liquid",
+        "texture": "textures/blocks/lava_still"
+    },
+    "minecraft:lava[liquid_depth=15]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.gm1_ape.flowing_liquid",
+        "texture": "textures/blocks/lava_still"
+    },
+    "minecraft:lava": {
+        "type": "model",
+        "geometry": "geometry.flowing_liquid",
+        "texture": "textures/blocks/lava_still",
+        "complexity": 16
+    },
+    "minecraft:lectern": {
+        "type": "model",
+        "geometry": "geometry.lectern",
+        "texture": "textures/blocks/lectern",
+        "complexity": 16
+    },
+    "minecraft:light_blue_candle[candles=0]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.1"
+    },
+    "minecraft:light_blue_candle[candles=1]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.2"
+    },
+    "minecraft:light_blue_candle[candles=2]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.3"
+    },
+    "minecraft:light_blue_candle[candles=3]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.4"
+    },
+    "minecraft:light_blue_candle": {
+        "type": "model",
+        "geometry": "geometry.candle.1",
+        "complexity": 16
+    },
+    "minecraft:light_gray_candle[candles=0]": {
+        "type": "model",
+        "preserveAlpha": true,
+        "complexity": 16,
+        "geometry": "geometry.candle.1"
+    },
+    "minecraft:light_gray_candle[candles=1]": {
+        "type": "model",
+        "preserveAlpha": true,
+        "complexity": 16,
+        "geometry": "geometry.candle.2"
+    },
+    "minecraft:light_gray_candle[candles=2]": {
+        "type": "model",
+        "preserveAlpha": true,
+        "complexity": 16,
+        "geometry": "geometry.candle.3"
+    },
+    "minecraft:light_gray_candle[candles=3]": {
+        "type": "model",
+        "preserveAlpha": true,
+        "complexity": 16,
+        "geometry": "geometry.candle.4"
+    },
+    "minecraft:light_gray_candle": {
+        "type": "model",
+        "preserveAlpha": true,
+        "geometry": "geometry.candle.1",
+        "complexity": 16
+    },
+    "minecraft:lightning_rod": {
+        "type": "model",
+        "geometry": "geometry.lightning_rod",
+        "complexity": 16
+    },
+    "minecraft:lilac[upper_block_bit=true]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/double_plant_syringa_top"
+    },
+    "minecraft:lilac": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/double_plant_syringa_bottom",
+        "complexity": 16
+    },
+    "minecraft:lily_of_the_valley": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/flower_lily_of_the_valley",
+        "complexity": 16
+    },
+    "minecraft:lime_candle[candles=0]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.1"
+    },
+    "minecraft:lime_candle[candles=1]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.2"
+    },
+    "minecraft:lime_candle[candles=2]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.3"
+    },
+    "minecraft:lime_candle[candles=3]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.4"
+    },
+    "minecraft:lime_candle": {
+        "type": "model",
+        "geometry": "geometry.candle.1",
+        "complexity": 16
+    },
+    "minecraft:lit_pumpkin[hanging=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.lantern_hanging"
+    },
+    "minecraft:lit_pumpkin": {
+        "type": "model",
+        "geometry": "geometry.lantern",
+        "complexity": 16
+    },
+    "minecraft:magenta_candle[candles=0]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.1"
+    },
+    "minecraft:magenta_candle[candles=1]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.2"
+    },
+    "minecraft:magenta_candle[candles=2]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.3"
+    },
+    "minecraft:magenta_candle[candles=3]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.4"
+    },
+    "minecraft:magenta_candle": {
+        "type": "model",
+        "geometry": "geometry.candle.1",
+        "complexity": 16
+    },
+    "minecraft:mangrove_door[upper_block_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/mangrove_door_top"
+    },
+    "minecraft:mangrove_door": {
+        "type": "unit",
+        "textures": "textures/blocks/mangrove_door_bottom",
+        "complexity": 16
+    },
+    "minecraft:mangrove_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.none"
+    },
+    "minecraft:mangrove_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.N"
+    },
+    "minecraft:mangrove_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.E"
+    },
+    "minecraft:mangrove_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.S"
+    },
+    "minecraft:mangrove_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.W"
+    },
+    "minecraft:mangrove_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NE"
+    },
+    "minecraft:mangrove_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NS"
+    },
+    "minecraft:mangrove_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NW"
+    },
+    "minecraft:mangrove_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.ES"
+    },
+    "minecraft:mangrove_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.EW"
+    },
+    "minecraft:mangrove_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.SW"
+    },
+    "minecraft:mangrove_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NES"
+    },
+    "minecraft:mangrove_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NEW"
+    },
+    "minecraft:mangrove_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NSW"
+    },
+    "minecraft:mangrove_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.ESW"
+    },
+    "minecraft:mangrove_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NESW"
+    },
+    "minecraft:mangrove_fence": {
+        "type": "model",
+        "geometry": "geometry.fence",
+        "complexity": 16
+    },
+    "minecraft:mangrove_fence_gate[open_bit=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence_gate_open"
+    },
+    "minecraft:mangrove_fence_gate": {
+        "type": "model",
+        "geometry": "geometry.fence_gate_closed",
+        "complexity": 16
+    },
+    "minecraft:mangrove_hanging_sign[hanging=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.hanging_sign_supports"
+    },
+    "minecraft:mangrove_hanging_sign": {
+        "type": "model",
+        "geometry": "geometry.hanging_sign",
+        "complexity": 16
+    },
+    "minecraft:mangrove_leaves": {
+        "type": "unit",
+        "preserveAlpha": true,
+        "complexity": 16
+    },
+    "minecraft:mangrove_propagule": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/mangrove_propagule",
+        "complexity": 16
+    },
+    "minecraft:mangrove_standing_sign": {
+        "type": "model",
+        "geometry": "geometry.standing_sign",
+        "complexity": 16
+    },
+    "minecraft:mangrove_wall_sign": {
+        "type": "model",
+        "geometry": "geometry.wall_sign",
+        "complexity": 16
+    },
+    "minecraft:medium_amethyst_bud": {
+        "type": "model",
+        "geometry": "geometry.large_amethyst_bud",
+        "texture": "textures/blocks/medium_amethyst_bud",
+        "complexity": 16
+    },
+    "minecraft:mushroom_stem[huge_mushroom_bits=10]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": {
+            "Up": "textures/blocks/mushroom_block_inside",
+            "North": "textures/blocks/mushroom_block_skin_stem",
+            "South": "textures/blocks/mushroom_block_skin_stem",
+            "West": "textures/blocks/mushroom_block_skin_stem",
+            "East": "textures/blocks/mushroom_block_skin_stem",
+            "Down": "textures/blocks/mushroom_block_inside"
+        }
+    },
+    "minecraft:mushroom_stem": {
+        "type": "unit",
+        "complexity": 16
+    },
+    "minecraft:nether_brick_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.none"
+    },
+    "minecraft:nether_brick_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.N"
+    },
+    "minecraft:nether_brick_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.E"
+    },
+    "minecraft:nether_brick_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.S"
+    },
+    "minecraft:nether_brick_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.W"
+    },
+    "minecraft:nether_brick_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NE"
+    },
+    "minecraft:nether_brick_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NS"
+    },
+    "minecraft:nether_brick_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NW"
+    },
+    "minecraft:nether_brick_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.ES"
+    },
+    "minecraft:nether_brick_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.EW"
+    },
+    "minecraft:nether_brick_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.SW"
+    },
+    "minecraft:nether_brick_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NES"
+    },
+    "minecraft:nether_brick_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NEW"
+    },
+    "minecraft:nether_brick_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NSW"
+    },
+    "minecraft:nether_brick_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.ESW"
+    },
+    "minecraft:nether_brick_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NESW"
+    },
+    "minecraft:nether_brick_fence": {
+        "type": "model",
+        "geometry": "geometry.fence",
+        "complexity": 16
+    },
+    "minecraft:nether_sprouts": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/nether_sprouts",
+        "complexity": 16
+    },
+    "minecraft:nether_wart[age=0]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/nether_wart_stage_0"
+    },
+    "minecraft:nether_wart[age=1]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/nether_wart_stage_1"
+    },
+    "minecraft:nether_wart[age=2]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/nether_wart_stage_1"
+    },
+    "minecraft:nether_wart[age=3]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/nether_wart_stage_2"
+    },
+    "minecraft:nether_wart": {
+        "type": "model",
+        "geometry": "geometry.crop",
+        "complexity": 16
+    },
+    "minecraft:oak_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.none"
+    },
+    "minecraft:oak_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.N"
+    },
+    "minecraft:oak_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.E"
+    },
+    "minecraft:oak_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.S"
+    },
+    "minecraft:oak_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.W"
+    },
+    "minecraft:oak_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NE"
+    },
+    "minecraft:oak_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NS"
+    },
+    "minecraft:oak_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NW"
+    },
+    "minecraft:oak_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.ES"
+    },
+    "minecraft:oak_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.EW"
+    },
+    "minecraft:oak_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.SW"
+    },
+    "minecraft:oak_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NES"
+    },
+    "minecraft:oak_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NEW"
+    },
+    "minecraft:oak_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NSW"
+    },
+    "minecraft:oak_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.ESW"
+    },
+    "minecraft:oak_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NESW"
+    },
+    "minecraft:oak_fence": {
+        "type": "model",
+        "geometry": "geometry.fence",
+        "complexity": 16
+    },
+    "minecraft:oak_hanging_sign[hanging=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.hanging_sign_supports"
+    },
+    "minecraft:oak_hanging_sign": {
+        "type": "model",
+        "geometry": "geometry.hanging_sign",
+        "complexity": 16
+    },
+    "minecraft:oak_leaves": {
+        "type": "unit",
+        "preserveAlpha": true,
+        "complexity": 16
+    },
+    "minecraft:oak_sapling": {
+        "type": "model",
+        "geometry": "geometry.cross",
+        "complexity": 16
+    },
+    "minecraft:orange_candle[candles=0]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.1"
+    },
+    "minecraft:orange_candle[candles=1]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.2"
+    },
+    "minecraft:orange_candle[candles=2]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.3"
+    },
+    "minecraft:orange_candle[candles=3]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.4"
+    },
+    "minecraft:orange_candle": {
+        "type": "model",
+        "geometry": "geometry.candle.1",
+        "complexity": 16
+    },
+    "minecraft:orange_tulip": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/flower_tulip_orange",
+        "complexity": 16
+    },
+    "minecraft:oxeye_daisy": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/flower_oxeye_daisy",
+        "complexity": 16
+    },
+    "minecraft:oxidized_copper_bulb[lit=true,powered_bit=false]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/oxidized_copper_bulb_lit"
+    },
+    "minecraft:oxidized_copper_bulb[lit=false,powered_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/oxidized_copper_bulb_powered"
+    },
+    "minecraft:oxidized_copper_bulb[lit=true,powered_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/oxidized_copper_bulb_lit_powered"
+    },
+    "minecraft:oxidized_copper_bulb": {
+        "type": "unit",
+        "complexity": 16
+    },
+    "minecraft:oxidized_copper_chain": {
+        "type": "model",
+        "geometry": "geometry.chain",
+        "complexity": 16
+    },
+    "minecraft:oxidized_copper_door[upper_block_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/oxidized_copper_door_top"
+    },
+    "minecraft:oxidized_copper_door": {
+        "type": "unit",
+        "textures": "textures/blocks/oxidized_copper_door_bottom",
+        "complexity": 16
+    },
+    "minecraft:oxidized_copper_lantern[hanging=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.lantern_hanging"
+    },
+    "minecraft:oxidized_copper_lantern": {
+        "type": "model",
+        "geometry": "geometry.lantern",
+        "complexity": 16
+    },
+    "minecraft:oxidized_lightning_rod": {
+        "type": "model",
+        "geometry": "geometry.lightning_rod",
+        "complexity": 16
+    },
+    "minecraft:pale_oak_door[upper_block_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/pale_oak_door_top"
+    },
+    "minecraft:pale_oak_door": {
+        "type": "unit",
+        "textures": "textures/blocks/pale_oak_door_bottom",
+        "complexity": 16
+    },
+    "minecraft:pale_oak_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.none"
+    },
+    "minecraft:pale_oak_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.N"
+    },
+    "minecraft:pale_oak_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.E"
+    },
+    "minecraft:pale_oak_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.S"
+    },
+    "minecraft:pale_oak_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.W"
+    },
+    "minecraft:pale_oak_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NE"
+    },
+    "minecraft:pale_oak_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NS"
+    },
+    "minecraft:pale_oak_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NW"
+    },
+    "minecraft:pale_oak_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.ES"
+    },
+    "minecraft:pale_oak_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.EW"
+    },
+    "minecraft:pale_oak_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.SW"
+    },
+    "minecraft:pale_oak_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NES"
+    },
+    "minecraft:pale_oak_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NEW"
+    },
+    "minecraft:pale_oak_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NSW"
+    },
+    "minecraft:pale_oak_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.ESW"
+    },
+    "minecraft:pale_oak_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NESW"
+    },
+    "minecraft:pale_oak_fence": {
+        "type": "model",
+        "geometry": "geometry.fence",
+        "complexity": 16
+    },
+    "minecraft:pale_oak_fence_gate[open_bit=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence_gate_open"
+    },
+    "minecraft:pale_oak_fence_gate": {
+        "type": "model",
+        "geometry": "geometry.fence_gate_closed",
+        "complexity": 16
+    },
+    "minecraft:pale_oak_hanging_sign[hanging=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.hanging_sign_supports"
+    },
+    "minecraft:pale_oak_hanging_sign": {
+        "type": "model",
+        "geometry": "geometry.hanging_sign",
+        "complexity": 16
+    },
+    "minecraft:pale_oak_sapling": {
+        "type": "model",
+        "geometry": "geometry.cross",
+        "complexity": 16
+    },
+    "minecraft:pale_oak_standing_sign": {
+        "type": "model",
+        "geometry": "geometry.standing_sign",
+        "complexity": 16
+    },
+    "minecraft:pale_oak_wall_sign": {
+        "type": "model",
+        "geometry": "geometry.wall_sign",
+        "complexity": 16
+    },
+    "minecraft:peony[upper_block_bit=true]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/double_plant_paeonia_top"
+    },
+    "minecraft:peony": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/double_plant_paeonia_bottom",
+        "complexity": 16
+    },
+    "minecraft:piglin_head": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.skull",
+        "complexity": 16
+    },
+    "minecraft:pink_candle[candles=0]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.1"
+    },
+    "minecraft:pink_candle[candles=1]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.2"
+    },
+    "minecraft:pink_candle[candles=2]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.3"
+    },
+    "minecraft:pink_candle[candles=3]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.4"
+    },
+    "minecraft:pink_candle": {
+        "type": "model",
+        "geometry": "geometry.candle.1",
+        "complexity": 16
+    },
+    "minecraft:pink_tulip": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/flower_tulip_pink",
+        "complexity": 16
+    },
+    "minecraft:piston_arm_collision": {
+        "type": "model",
+        "geometry": "geometry.piston_arm_collision",
+        "complexity": 16
+    },
+    "minecraft:player_head": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.skull",
+        "texture": "textures/blocks/skull/player",
+        "complexity": 16
+    },
+    "minecraft:pointed_dripstone[dripstone_thickness=tip,hanging=false]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.pointed_dripstone_up_tip",
+        "texture": "textures/blocks/pointed_dripstone_up_tip"
+    },
+    "minecraft:pointed_dripstone[dripstone_thickness=frustum,hanging=false]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.pointed_dripstone_up_tip",
+        "texture": "textures/blocks/pointed_dripstone_up_frustum"
+    },
+    "minecraft:pointed_dripstone[dripstone_thickness=middle,hanging=false]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.pointed_dripstone_up_tip",
+        "texture": "textures/blocks/pointed_dripstone_up_middle"
+    },
+    "minecraft:pointed_dripstone[dripstone_thickness=base,hanging=false]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.pointed_dripstone_up_tip",
+        "texture": "textures/blocks/pointed_dripstone_up_base"
+    },
+    "minecraft:pointed_dripstone[dripstone_thickness=merge,hanging=false]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.pointed_dripstone_up_tip",
+        "texture": "textures/blocks/pointed_dripstone_up_merge"
+    },
+    "minecraft:pointed_dripstone[dripstone_thickness=tip,hanging=true]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.pointed_dripstone_up_tip",
+        "texture": "textures/blocks/pointed_dripstone_down_tip"
+    },
+    "minecraft:pointed_dripstone[dripstone_thickness=frustum,hanging=true]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.pointed_dripstone_up_tip",
+        "texture": "textures/blocks/pointed_dripstone_down_frustum"
+    },
+    "minecraft:pointed_dripstone[dripstone_thickness=middle,hanging=true]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.pointed_dripstone_up_tip",
+        "texture": "textures/blocks/pointed_dripstone_down_middle"
+    },
+    "minecraft:pointed_dripstone[dripstone_thickness=base,hanging=true]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.pointed_dripstone_up_tip",
+        "texture": "textures/blocks/pointed_dripstone_down_base"
+    },
+    "minecraft:pointed_dripstone[dripstone_thickness=merge,hanging=true]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.pointed_dripstone_up_tip",
+        "texture": "textures/blocks/pointed_dripstone_down_merge"
+    },
+    "minecraft:pointed_dripstone": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.pointed_dripstone_up_tip",
+        "texture": "textures/blocks/pointed_dripstone_up_tip",
+        "complexity": 16
+    },
+    "minecraft:polished_blackstone_pressure_plate": {
+        "isUncentered": true,
+        "type": "unit",
+        "complexity": 16
+    },
+    "minecraft:polished_granite": {
+        "type": "unit",
+        "preserveAlpha": true,
+        "complexity": 16
+    },
+    "minecraft:poppy": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/flower_rose",
+        "complexity": 16
+    },
+    "minecraft:portal": {
+        "type": "model",
+        "geometry": "geometry.portal",
+        "complexity": 16
+    },
+    "minecraft:potatoes[growth=0]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/potatoes_stage_0"
+    },
+    "minecraft:potatoes[growth=1]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/potatoes_stage_0"
+    },
+    "minecraft:potatoes[growth=2]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/potatoes_stage_1"
+    },
+    "minecraft:potatoes[growth=3]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/potatoes_stage_1"
+    },
+    "minecraft:potatoes[growth=4]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/potatoes_stage_2"
+    },
+    "minecraft:potatoes[growth=5]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/potatoes_stage_2"
+    },
+    "minecraft:potatoes[growth=6]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/potatoes_stage_2"
+    },
+    "minecraft:potatoes[growth=7]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/potatoes_stage_3"
+    },
+    "minecraft:potatoes": {
+        "type": "model",
+        "geometry": "geometry.crop",
+        "complexity": 16
+    },
+    "minecraft:powder_snow": {
+        "type": "model",
+        "geometry": "geometry.flowing_liquid",
+        "complexity": 16
+    },
+    "minecraft:purple_candle[candles=0]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.1"
+    },
+    "minecraft:purple_candle[candles=1]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.2"
+    },
+    "minecraft:purple_candle[candles=2]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.3"
+    },
+    "minecraft:purple_candle[candles=3]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.4"
+    },
+    "minecraft:purple_candle": {
+        "type": "model",
+        "geometry": "geometry.candle.1",
+        "complexity": 16
+    },
+    "minecraft:rail[rail_direction=0]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_normal",
+        "geometry": "geometry.rail.NS"
+    },
+    "minecraft:rail[rail_direction=1]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_normal",
+        "geometry": "geometry.rail.EW"
+    },
+    "minecraft:rail[rail_direction=2]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_normal",
+        "geometry": "geometry.rail.EW"
+    },
+    "minecraft:rail[rail_direction=3]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_normal",
+        "geometry": "geometry.rail.EW"
+    },
+    "minecraft:rail[rail_direction=4]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_normal",
+        "geometry": "geometry.rail.NS"
+    },
+    "minecraft:rail[rail_direction=5]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_normal",
+        "geometry": "geometry.rail.NS"
+    },
+    "minecraft:rail[rail_direction=6]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_normal_turned",
+        "geometry": "geometry.rail.SE"
+    },
+    "minecraft:rail[rail_direction=7]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_normal_turned",
+        "geometry": "geometry.rail.SW"
+    },
+    "minecraft:rail[rail_direction=8]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_normal_turned",
+        "geometry": "geometry.rail.NW"
+    },
+    "minecraft:rail[rail_direction=9]": {
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/rail_normal_turned",
+        "geometry": "geometry.rail.NE"
+    },
+    "minecraft:rail": {
+        "type": "model",
+        "geometry": "geometry.rail",
+        "complexity": 16
+    },
+    "minecraft:red_candle[candles=0]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.1"
+    },
+    "minecraft:red_candle[candles=1]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.2"
+    },
+    "minecraft:red_candle[candles=2]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.3"
+    },
+    "minecraft:red_candle[candles=3]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.4"
+    },
+    "minecraft:red_candle": {
+        "type": "model",
+        "geometry": "geometry.candle.1",
+        "complexity": 16
+    },
+    "minecraft:red_mushroom": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.cross",
+        "complexity": 16
+    },
+    "minecraft:red_mushroom_block[huge_mushroom_bits=0]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/mushroom_block_inside"
+    },
+    "minecraft:red_mushroom_block[huge_mushroom_bits=1]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": {
+            "Up": "textures/blocks/mushroom_block_skin_red",
+            "North": "textures/blocks/mushroom_block_skin_red",
+            "South": "textures/blocks/mushroom_block_inside",
+            "West": "textures/blocks/mushroom_block_skin_red",
+            "East": "textures/blocks/mushroom_block_inside",
+            "Down": "textures/blocks/mushroom_block_inside"
+        }
+    },
+    "minecraft:red_mushroom_block[huge_mushroom_bits=2]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": {
+            "Up": "textures/blocks/mushroom_block_skin_red",
+            "North": "textures/blocks/mushroom_block_skin_red",
+            "South": "textures/blocks/mushroom_block_inside",
+            "West": "textures/blocks/mushroom_block_inside",
+            "East": "textures/blocks/mushroom_block_inside",
+            "Down": "textures/blocks/mushroom_block_inside"
+        }
+    },
+    "minecraft:red_mushroom_block[huge_mushroom_bits=3]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": {
+            "Up": "textures/blocks/mushroom_block_skin_red",
+            "North": "textures/blocks/mushroom_block_skin_red",
+            "South": "textures/blocks/mushroom_block_inside",
+            "West": "textures/blocks/mushroom_block_inside",
+            "East": "textures/blocks/mushroom_block_skin_red",
+            "Down": "textures/blocks/mushroom_block_inside"
+        }
+    },
+    "minecraft:red_mushroom_block[huge_mushroom_bits=4]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": {
+            "Up": "textures/blocks/mushroom_block_skin_red",
+            "North": "textures/blocks/mushroom_block_inside",
+            "South": "textures/blocks/mushroom_block_inside",
+            "West": "textures/blocks/mushroom_block_skin_red",
+            "East": "textures/blocks/mushroom_block_inside",
+            "Down": "textures/blocks/mushroom_block_inside"
+        }
+    },
+    "minecraft:red_mushroom_block[huge_mushroom_bits=5]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": {
+            "Up": "textures/blocks/mushroom_block_skin_red",
+            "North": "textures/blocks/mushroom_block_inside",
+            "South": "textures/blocks/mushroom_block_inside",
+            "West": "textures/blocks/mushroom_block_inside",
+            "East": "textures/blocks/mushroom_block_inside",
+            "Down": "textures/blocks/mushroom_block_inside"
+        }
+    },
+    "minecraft:red_mushroom_block[huge_mushroom_bits=6]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": {
+            "Up": "textures/blocks/mushroom_block_skin_red",
+            "North": "textures/blocks/mushroom_block_inside",
+            "South": "textures/blocks/mushroom_block_inside",
+            "West": "textures/blocks/mushroom_block_inside",
+            "East": "textures/blocks/mushroom_block_skin_red",
+            "Down": "textures/blocks/mushroom_block_inside"
+        }
+    },
+    "minecraft:red_mushroom_block[huge_mushroom_bits=7]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": {
+            "Up": "textures/blocks/mushroom_block_skin_red",
+            "North": "textures/blocks/mushroom_block_inside",
+            "South": "textures/blocks/mushroom_block_skin_red",
+            "West": "textures/blocks/mushroom_block_skin_red",
+            "East": "textures/blocks/mushroom_block_inside",
+            "Down": "textures/blocks/mushroom_block_inside"
+        }
+    },
+    "minecraft:red_mushroom_block[huge_mushroom_bits=8]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": {
+            "Up": "textures/blocks/mushroom_block_skin_red",
+            "North": "textures/blocks/mushroom_block_inside",
+            "South": "textures/blocks/mushroom_block_skin_red",
+            "West": "textures/blocks/mushroom_block_inside",
+            "East": "textures/blocks/mushroom_block_inside",
+            "Down": "textures/blocks/mushroom_block_inside"
+        }
+    },
+    "minecraft:red_mushroom_block[huge_mushroom_bits=9]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": {
+            "Up": "textures/blocks/mushroom_block_skin_red",
+            "North": "textures/blocks/mushroom_block_inside",
+            "South": "textures/blocks/mushroom_block_skin_red",
+            "West": "textures/blocks/mushroom_block_inside",
+            "East": "textures/blocks/mushroom_block_skin_red",
+            "Down": "textures/blocks/mushroom_block_inside"
+        }
+    },
+    "minecraft:red_mushroom_block[huge_mushroom_bits=10]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": {
+            "Up": "textures/blocks/mushroom_block_inside",
+            "North": "textures/blocks/mushroom_block_skin_stem",
+            "South": "textures/blocks/mushroom_block_skin_stem",
+            "West": "textures/blocks/mushroom_block_skin_stem",
+            "East": "textures/blocks/mushroom_block_skin_stem",
+            "Down": "textures/blocks/mushroom_block_inside"
+        }
+    },
+    "minecraft:red_mushroom_block[huge_mushroom_bits=11]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/mushroom_block_inside"
+    },
+    "minecraft:red_mushroom_block[huge_mushroom_bits=12]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/mushroom_block_inside"
+    },
+    "minecraft:red_mushroom_block[huge_mushroom_bits=13]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/mushroom_block_inside"
+    },
+    "minecraft:red_mushroom_block[huge_mushroom_bits=14]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/mushroom_block_skin_red"
+    },
+    "minecraft:red_mushroom_block[huge_mushroom_bits=15]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/mushroom_block_skin_stem"
+    },
+    "minecraft:red_mushroom_block": {
+        "type": "unit",
+        "complexity": 16
+    },
+    "minecraft:red_tulip": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/flower_tulip_red",
+        "complexity": 16
+    },
+    "minecraft:redstone_torch[torch_facing_direction=top]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.torch"
+    },
+    "minecraft:redstone_torch[torch_facing_direction=unknown]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.torch"
+    },
+    "minecraft:redstone_torch": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.torch_wall",
+        "complexity": 16
+    },
+    "minecraft:unlit_redstone_torch[torch_facing_direction=top]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.torch"
+    },
+    "minecraft:unlit_redstone_torch[torch_facing_direction=unknown]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.torch"
+    },
+    "minecraft:unlit_redstone_torch": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.torch_wall",
+        "complexity": 16
+    },
+    "minecraft:redstone_wire[redstone_signal=0]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.redstone_wire",
+        "texture": "textures/blocks/wire/redstone_wire_off"
+    },
+    "minecraft:redstone_wire[redstone_signal=1]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.redstone_wire",
+        "texture": "textures/blocks/wire/redstone_wire_low"
+    },
+    "minecraft:redstone_wire[redstone_signal=2]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.redstone_wire",
+        "texture": "textures/blocks/wire/redstone_wire_low"
+    },
+    "minecraft:redstone_wire[redstone_signal=3]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.redstone_wire",
+        "texture": "textures/blocks/wire/redstone_wire_low"
+    },
+    "minecraft:redstone_wire[redstone_signal=4]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.redstone_wire",
+        "texture": "textures/blocks/wire/redstone_wire_low"
+    },
+    "minecraft:redstone_wire[redstone_signal=5]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.redstone_wire",
+        "texture": "textures/blocks/wire/redstone_wire_low"
+    },
+    "minecraft:redstone_wire[redstone_signal=6]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.redstone_wire",
+        "texture": "textures/blocks/wire/redstone_wire_low"
+    },
+    "minecraft:redstone_wire[redstone_signal=7]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.redstone_wire",
+        "texture": "textures/blocks/wire/redstone_wire_low"
+    },
+    "minecraft:redstone_wire[redstone_signal=8]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.redstone_wire",
+        "texture": "textures/blocks/wire/redstone_wire_high"
+    },
+    "minecraft:redstone_wire[redstone_signal=9]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.redstone_wire",
+        "texture": "textures/blocks/wire/redstone_wire_high"
+    },
+    "minecraft:redstone_wire[redstone_signal=10]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.redstone_wire",
+        "texture": "textures/blocks/wire/redstone_wire_high"
+    },
+    "minecraft:redstone_wire[redstone_signal=11]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.redstone_wire",
+        "texture": "textures/blocks/wire/redstone_wire_high"
+    },
+    "minecraft:redstone_wire[redstone_signal=12]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.redstone_wire",
+        "texture": "textures/blocks/wire/redstone_wire_high"
+    },
+    "minecraft:redstone_wire[redstone_signal=13]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.redstone_wire",
+        "texture": "textures/blocks/wire/redstone_wire_high"
+    },
+    "minecraft:redstone_wire[redstone_signal=14]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.redstone_wire",
+        "texture": "textures/blocks/wire/redstone_wire_high"
+    },
+    "minecraft:redstone_wire[redstone_signal=15]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.redstone_wire",
+        "texture": "textures/blocks/wire/redstone_wire_high"
+    },
+    "minecraft:redstone_wire": {
+        "type": "model",
+        "geometry": "geometry.redstone_wire",
+        "complexity": 16
+    },
+    "minecraft:reeds": {
+        "type": "model",
+        "preserveAlpha": true,
+        "geometry": "geometry.big_cross",
+        "complexity": 16
+    },
+    "minecraft:rose_bush[upper_block_bit=true]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/double_plant_rose_top"
+    },
+    "minecraft:rose_bush": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/double_plant_rose_bottom",
+        "complexity": 16
+    },
+    "minecraft:sea_pickle[cluster_count=0]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.sea_pickle.1"
+    },
+    "minecraft:sea_pickle[cluster_count=1]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.sea_pickle.2"
+    },
+    "minecraft:sea_pickle[cluster_count=2]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.sea_pickle.3"
+    },
+    "minecraft:sea_pickle[cluster_count=3]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.sea_pickle.4"
+    },
+    "minecraft:sea_pickle": {
+        "type": "model",
+        "geometry": "geometry.sea_pickle.1",
+        "complexity": 16
+    },
+    "minecraft:seagrass[sea_grass_type=default]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.seagrass",
+        "texture": "textures/blocks/seagrass_atlas"
+    },
+    "minecraft:seagrass[sea_grass_type=double_bot]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.seagrass_bottom",
+        "texture": "textures/blocks/seagrass_atlas"
+    },
+    "minecraft:seagrass[sea_grass_type=double_top]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.seagrass_top",
+        "texture": "textures/blocks/seagrass_atlas"
+    },
+    "minecraft:seagrass": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.seagrass",
+        "texture": "textures/blocks/seagrass_atlas",
+        "complexity": 16
+    },
+    "minecraft:short_dry_grass": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/short_dry_grass",
+        "complexity": 16
+    },
+    "minecraft:short_grass": {
+        "isUncentered": true,
+        "type": "model",
+        "preserveAlpha": true,
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/tallgrass",
+        "complexity": 16
+    },
+    "minecraft:skeleton_skull": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.skull",
+        "texture": "textures/blocks/skull/skeleton",
+        "complexity": 16
+    },
+    "minecraft:small_amethyst_bud": {
+        "type": "model",
+        "geometry": "geometry.large_amethyst_bud",
+        "texture": "textures/blocks/small_amethyst_bud",
+        "complexity": 16
+    },
+    "minecraft:small_dripleaf_block[upper_block_bit=false]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.small_dripleaf_bottom",
+        "texture": "textures/blocks/small_dripleaf_atlas"
+    },
+    "minecraft:small_dripleaf_block[upper_block_bit=true]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.small_dripleaf_top",
+        "texture": "textures/blocks/small_dripleaf_atlas"
+    },
+    "minecraft:small_dripleaf_block": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.small_dripleaf_bottom",
+        "texture": "textures/blocks/small_dripleaf_atlas",
+        "complexity": 16
+    },
+    "minecraft:soul_campfire": {
+        "type": "model",
+        "geometry": "geometry.campfire",
+        "texture": "textures/blocks/campfire",
+        "complexity": 16
+    },
+    "minecraft:soul_lantern[hanging=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.lantern_hanging"
+    },
+    "minecraft:soul_lantern": {
+        "type": "model",
+        "geometry": "geometry.lantern",
+        "complexity": 16
+    },
+    "minecraft:soul_torch[torch_facing_direction=top]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.torch"
+    },
+    "minecraft:soul_torch[torch_facing_direction=unknown]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.torch"
+    },
+    "minecraft:soul_torch": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.torch_wall",
+        "complexity": 16
+    },
+    "minecraft:spore_blossom": {
+        "type": "model",
+        "geometry": "geometry.spore_blossom",
+        "texture": "textures/blocks/spore_blossom_atlas",
+        "complexity": 16
+    },
+    "minecraft:spruce_door[upper_block_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/door_spruce_upper"
+    },
+    "minecraft:spruce_door": {
+        "type": "unit",
+        "textures": "textures/blocks/door_spruce_lower",
+        "complexity": 16
+    },
+    "minecraft:spruce_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.none"
+    },
+    "minecraft:spruce_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.N"
+    },
+    "minecraft:spruce_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.E"
+    },
+    "minecraft:spruce_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.S"
+    },
+    "minecraft:spruce_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.W"
+    },
+    "minecraft:spruce_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NE"
+    },
+    "minecraft:spruce_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NS"
+    },
+    "minecraft:spruce_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NW"
+    },
+    "minecraft:spruce_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.ES"
+    },
+    "minecraft:spruce_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.EW"
+    },
+    "minecraft:spruce_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.SW"
+    },
+    "minecraft:spruce_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NES"
+    },
+    "minecraft:spruce_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NEW"
+    },
+    "minecraft:spruce_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NSW"
+    },
+    "minecraft:spruce_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.ESW"
+    },
+    "minecraft:spruce_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NESW"
+    },
+    "minecraft:spruce_fence": {
+        "type": "model",
+        "geometry": "geometry.fence",
+        "complexity": 16
+    },
+    "minecraft:spruce_fence_gate[open_bit=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence_gate_open"
+    },
+    "minecraft:spruce_fence_gate": {
+        "type": "model",
+        "geometry": "geometry.fence_gate_closed",
+        "complexity": 16
+    },
+    "minecraft:spruce_hanging_sign[hanging=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.hanging_sign_supports"
+    },
+    "minecraft:spruce_hanging_sign": {
+        "type": "model",
+        "geometry": "geometry.hanging_sign",
+        "complexity": 16
+    },
+    "minecraft:spruce_sapling": {
+        "type": "model",
+        "geometry": "geometry.cross",
+        "complexity": 16
+    },
+    "minecraft:spruce_standing_sign": {
+        "type": "model",
+        "geometry": "geometry.standing_sign",
+        "complexity": 16
+    },
+    "minecraft:spruce_wall_sign": {
+        "type": "model",
+        "geometry": "geometry.wall_sign",
+        "complexity": 16
+    },
+    "minecraft:standing_sign": {
+        "type": "model",
+        "geometry": "geometry.standing_sign",
+        "complexity": 16
+    },
+    "minecraft:stonecutter_block": {
+        "type": "model",
+        "geometry": "geometry.stonecutter",
+        "texture": "textures/blocks/stonecutter_atlas",
+        "complexity": 16
+    },
+    "minecraft:sulfur_spike[dripstone_thickness=tip,hanging=false]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.pointed_dripstone_up_tip",
+        "texture": "textures/blocks/sulfur_spike_up_tip"
+    },
+    "minecraft:sulfur_spike[dripstone_thickness=frustum,hanging=false]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.pointed_dripstone_up_tip",
+        "texture": "textures/blocks/sulfur_spike_up_frustum"
+    },
+    "minecraft:sulfur_spike[dripstone_thickness=middle,hanging=false]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.pointed_dripstone_up_tip",
+        "texture": "textures/blocks/sulfur_spike_up_middle"
+    },
+    "minecraft:sulfur_spike[dripstone_thickness=base,hanging=false]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.pointed_dripstone_up_tip",
+        "texture": "textures/blocks/sulfur_spike_up_base"
+    },
+    "minecraft:sulfur_spike[dripstone_thickness=merge,hanging=false]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.pointed_dripstone_up_tip",
+        "texture": "textures/blocks/sulfur_spike_up_tip_merge"
+    },
+    "minecraft:sulfur_spike[dripstone_thickness=tip,hanging=true]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.pointed_dripstone_up_tip",
+        "texture": "textures/blocks/sulfur_spike_down_tip"
+    },
+    "minecraft:sulfur_spike[dripstone_thickness=frustum,hanging=true]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.pointed_dripstone_up_tip",
+        "texture": "textures/blocks/sulfur_spike_down_frustum"
+    },
+    "minecraft:sulfur_spike[dripstone_thickness=middle,hanging=true]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.pointed_dripstone_up_tip",
+        "texture": "textures/blocks/sulfur_spike_down_middle"
+    },
+    "minecraft:sulfur_spike[dripstone_thickness=base,hanging=true]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.pointed_dripstone_up_tip",
+        "texture": "textures/blocks/sulfur_spike_down_base"
+    },
+    "minecraft:sulfur_spike[dripstone_thickness=merge,hanging=true]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.pointed_dripstone_up_tip",
+        "texture": "textures/blocks/sulfur_spike_down_tip_merge"
+    },
+    "minecraft:sulfur_spike": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.pointed_dripstone_up_tip",
+        "texture": "textures/blocks/sulfur_spike_up_tip",
+        "complexity": 16
+    },
+    "minecraft:sunflower[upper_block_bit=true]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "texture": "textures/blocks/double_plant_sunflower_top",
+        "geometry": "geometry.sunflower"
+    },
+    "minecraft:sunflower": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/double_plant_sunflower_bottom",
+        "complexity": 16
+    },
+    "minecraft:tall_dry_grass": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/tall_dry_grass",
+        "complexity": 16
+    },
+    "minecraft:tall_grass[upper_block_bit=true]": {
+        "isUncentered": true,
+        "type": "model",
+        "preserveAlpha": true,
+        "complexity": 16,
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/double_plant_grass_top"
+    },
+    "minecraft:tall_grass": {
+        "isUncentered": true,
+        "type": "model",
+        "preserveAlpha": true,
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/double_plant_grass_bottom",
+        "complexity": 16
+    },
+    "minecraft:torch[torch_facing_direction=top]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.torch"
+    },
+    "minecraft:torch[torch_facing_direction=unknown]": {
+        "isUncentered": true,
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.torch"
+    },
+    "minecraft:torch": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.torch_wall",
+        "complexity": 16
+    },
+    "minecraft:torchflower": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/torchflower",
+        "complexity": 16
+    },
+    "minecraft:torchflower_crop[growth=0]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/torchflower_crop_stage_0"
+    },
+    "minecraft:torchflower_crop[growth=1]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/torchflower_crop_stage_1"
+    },
+    "minecraft:torchflower_crop": {
+        "type": "model",
+        "geometry": "geometry.cross",
+        "complexity": 16
+    },
+    "minecraft:tripwire_hook": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.tripwire_hook",
+        "texture": "textures/blocks/tripwire_hook_atlas",
+        "complexity": 16
+    },
+    "minecraft:tube_coral": {
+        "type": "model",
+        "geometry": "geometry.cross",
+        "complexity": 16
+    },
+    "minecraft:tube_coral_fan": {
+        "type": "model",
+        "geometry": "geometry.coral_fan",
+        "complexity": 16
+    },
+    "minecraft:tube_coral_wall_fan": {
+        "type": "model",
+        "geometry": "geometry.coral_fan",
+        "complexity": 16
+    },
+    "minecraft:turtle_egg[turtle_egg_count=one_egg]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.turtle_egg.1"
+    },
+    "minecraft:turtle_egg[turtle_egg_count=two_egg]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.turtle_egg.2"
+    },
+    "minecraft:turtle_egg[turtle_egg_count=three_egg]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.turtle_egg.3"
+    },
+    "minecraft:turtle_egg[turtle_egg_count=four_egg]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.turtle_egg.4"
+    },
+    "minecraft:turtle_egg": {
+        "type": "model",
+        "geometry": "geometry.turtle_egg.1",
+        "complexity": 16
+    },
+    "minecraft:twisting_vines": {
+        "type": "model",
+        "geometry": "geometry.big_cross",
+        "texture": "textures/blocks/twisting_vines_base",
+        "complexity": 16
+    },
+    "minecraft:wall_sign": {
+        "type": "model",
+        "geometry": "geometry.wall_sign",
+        "complexity": 16
+    },
+    "minecraft:warped_door[upper_block_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/huge_fungus/warped_door_top"
+    },
+    "minecraft:warped_door": {
+        "type": "unit",
+        "textures": "textures/blocks/huge_fungus/warped_door_lower",
+        "complexity": 16
+    },
+    "minecraft:warped_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.none"
+    },
+    "minecraft:warped_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.N"
+    },
+    "minecraft:warped_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.E"
+    },
+    "minecraft:warped_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.S"
+    },
+    "minecraft:warped_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.W"
+    },
+    "minecraft:warped_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NE"
+    },
+    "minecraft:warped_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NS"
+    },
+    "minecraft:warped_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NW"
+    },
+    "minecraft:warped_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.ES"
+    },
+    "minecraft:warped_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.EW"
+    },
+    "minecraft:warped_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.SW"
+    },
+    "minecraft:warped_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NES"
+    },
+    "minecraft:warped_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NEW"
+    },
+    "minecraft:warped_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NSW"
+    },
+    "minecraft:warped_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.ESW"
+    },
+    "minecraft:warped_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NESW"
+    },
+    "minecraft:warped_fence": {
+        "type": "model",
+        "geometry": "geometry.fence",
+        "complexity": 16
+    },
+    "minecraft:warped_fence_gate[open_bit=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence_gate_open"
+    },
+    "minecraft:warped_fence_gate": {
+        "type": "model",
+        "geometry": "geometry.fence_gate_closed",
+        "complexity": 16
+    },
+    "minecraft:warped_fungus": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.cross",
+        "complexity": 16
+    },
+    "minecraft:warped_hanging_sign[hanging=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.hanging_sign_supports"
+    },
+    "minecraft:warped_hanging_sign": {
+        "type": "model",
+        "geometry": "geometry.hanging_sign",
+        "complexity": 16
+    },
+    "minecraft:warped_roots": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/warped_roots",
+        "complexity": 16
+    },
+    "minecraft:warped_standing_sign": {
+        "type": "model",
+        "geometry": "geometry.standing_sign",
+        "complexity": 16
+    },
+    "minecraft:warped_wall_sign": {
+        "type": "model",
+        "geometry": "geometry.wall_sign",
+        "complexity": 16
+    },
+    "minecraft:water[liquid_depth=0]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.gm1_ape.flowing_liquid_0",
+        "texture": "textures/blocks/water"
+    },
+    "minecraft:water[liquid_depth=1]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.gm1_ape.flowing_liquid_1",
+        "texture": "textures/blocks/water"
+    },
+    "minecraft:water[liquid_depth=2]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.gm1_ape.flowing_liquid_2",
+        "texture": "textures/blocks/water"
+    },
+    "minecraft:water[liquid_depth=3]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.gm1_ape.flowing_liquid_3",
+        "texture": "textures/blocks/water"
+    },
+    "minecraft:water[liquid_depth=4]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.gm1_ape.flowing_liquid_4",
+        "texture": "textures/blocks/water"
+    },
+    "minecraft:water[liquid_depth=5]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.gm1_ape.flowing_liquid_5",
+        "texture": "textures/blocks/water"
+    },
+    "minecraft:water[liquid_depth=6]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.gm1_ape.flowing_liquid_6",
+        "texture": "textures/blocks/water"
+    },
+    "minecraft:water[liquid_depth=7]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.gm1_ape.flowing_liquid_7",
+        "texture": "textures/blocks/water"
+    },
+    "minecraft:water[liquid_depth=8]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.gm1_ape.flowing_liquid",
+        "texture": "textures/blocks/water"
+    },
+    "minecraft:water[liquid_depth=9]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.gm1_ape.flowing_liquid",
+        "texture": "textures/blocks/water"
+    },
+    "minecraft:water[liquid_depth=10]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.gm1_ape.flowing_liquid",
+        "texture": "textures/blocks/water"
+    },
+    "minecraft:water[liquid_depth=11]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.gm1_ape.flowing_liquid",
+        "texture": "textures/blocks/water"
+    },
+    "minecraft:water[liquid_depth=12]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.gm1_ape.flowing_liquid",
+        "texture": "textures/blocks/water"
+    },
+    "minecraft:water[liquid_depth=13]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.gm1_ape.flowing_liquid",
+        "texture": "textures/blocks/water"
+    },
+    "minecraft:water[liquid_depth=14]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.gm1_ape.flowing_liquid",
+        "texture": "textures/blocks/water"
+    },
+    "minecraft:water[liquid_depth=15]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.gm1_ape.flowing_liquid",
+        "texture": "textures/blocks/water"
+    },
+    "minecraft:water": {
+        "type": "model",
+        "geometry": "geometry.flowing_liquid",
+        "texture": "textures/blocks/water",
+        "complexity": 16
+    },
+    "minecraft:flowing_water": {
+        "type": "model",
+        "geometry": "geometry.flowing_liquid",
+        "complexity": 16
+    },
+    "minecraft:waxed_copper_bulb[lit=true,powered_bit=false]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/copper_bulb_lit"
+    },
+    "minecraft:waxed_copper_bulb[lit=false,powered_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/copper_bulb_powered"
+    },
+    "minecraft:waxed_copper_bulb[lit=true,powered_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/copper_bulb_lit_powered"
+    },
+    "minecraft:waxed_copper_bulb": {
+        "type": "unit",
+        "complexity": 16
+    },
+    "minecraft:waxed_copper_chain": {
+        "type": "model",
+        "geometry": "geometry.chain",
+        "complexity": 16
+    },
+    "minecraft:waxed_copper_door[upper_block_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/copper_door_top"
+    },
+    "minecraft:waxed_copper_door": {
+        "type": "unit",
+        "textures": "textures/blocks/copper_door_bottom",
+        "complexity": 16
+    },
+    "minecraft:waxed_copper_lantern[hanging=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.lantern_hanging"
+    },
+    "minecraft:waxed_copper_lantern": {
+        "type": "model",
+        "geometry": "geometry.lantern",
+        "complexity": 16
+    },
+    "minecraft:waxed_exposed_copper_bulb[lit=true,powered_bit=false]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/exposed_copper_bulb_lit"
+    },
+    "minecraft:waxed_exposed_copper_bulb[lit=false,powered_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/exposed_copper_bulb_powered"
+    },
+    "minecraft:waxed_exposed_copper_bulb[lit=true,powered_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/exposed_copper_bulb_lit_powered"
+    },
+    "minecraft:waxed_exposed_copper_bulb": {
+        "type": "unit",
+        "complexity": 16
+    },
+    "minecraft:waxed_exposed_copper_chain": {
+        "type": "model",
+        "geometry": "geometry.chain",
+        "complexity": 16
+    },
+    "minecraft:waxed_exposed_copper_door[upper_block_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/exposed_copper_door_top"
+    },
+    "minecraft:waxed_exposed_copper_door": {
+        "type": "unit",
+        "textures": "textures/blocks/exposed_copper_door_bottom",
+        "complexity": 16
+    },
+    "minecraft:waxed_exposed_copper_lantern[hanging=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.lantern_hanging"
+    },
+    "minecraft:waxed_exposed_copper_lantern": {
+        "type": "model",
+        "geometry": "geometry.lantern",
+        "complexity": 16
+    },
+    "minecraft:waxed_exposed_lightning_rod": {
+        "type": "model",
+        "geometry": "geometry.lightning_rod",
+        "complexity": 16
+    },
+    "minecraft:waxed_lightning_rod": {
+        "type": "model",
+        "geometry": "geometry.lightning_rod",
+        "complexity": 16
+    },
+    "minecraft:waxed_oxidized_copper_bulb[lit=true,powered_bit=false]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/oxidized_copper_bulb_lit"
+    },
+    "minecraft:waxed_oxidized_copper_bulb[lit=false,powered_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/oxidized_copper_bulb_powered"
+    },
+    "minecraft:waxed_oxidized_copper_bulb[lit=true,powered_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/oxidized_copper_bulb_lit_powered"
+    },
+    "minecraft:waxed_oxidized_copper_bulb": {
+        "type": "unit",
+        "complexity": 16
+    },
+    "minecraft:waxed_oxidized_copper_chain": {
+        "type": "model",
+        "geometry": "geometry.chain",
+        "complexity": 16
+    },
+    "minecraft:waxed_oxidized_copper_door[upper_block_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/oxidized_copper_door_top"
+    },
+    "minecraft:waxed_oxidized_copper_door": {
+        "type": "unit",
+        "textures": "textures/blocks/oxidized_copper_door_bottom",
+        "complexity": 16
+    },
+    "minecraft:waxed_oxidized_copper_lantern[hanging=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.lantern_hanging"
+    },
+    "minecraft:waxed_oxidized_copper_lantern": {
+        "type": "model",
+        "geometry": "geometry.lantern",
+        "complexity": 16
+    },
+    "minecraft:waxed_oxidized_lightning_rod": {
+        "type": "model",
+        "geometry": "geometry.lightning_rod",
+        "complexity": 16
+    },
+    "minecraft:waxed_weathered_copper_bulb[lit=true,powered_bit=false]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/weathered_copper_bulb_lit"
+    },
+    "minecraft:waxed_weathered_copper_bulb[lit=false,powered_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/weathered_copper_bulb_powered"
+    },
+    "minecraft:waxed_weathered_copper_bulb[lit=true,powered_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/weathered_copper_bulb_lit_powered"
+    },
+    "minecraft:waxed_weathered_copper_bulb": {
+        "type": "unit",
+        "complexity": 16
+    },
+    "minecraft:waxed_weathered_copper_chain": {
+        "type": "model",
+        "geometry": "geometry.chain",
+        "complexity": 16
+    },
+    "minecraft:waxed_weathered_copper_door[upper_block_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/weathered_copper_door_top"
+    },
+    "minecraft:waxed_weathered_copper_door": {
+        "type": "unit",
+        "textures": "textures/blocks/weathered_copper_door_bottom",
+        "complexity": 16
+    },
+    "minecraft:waxed_weathered_copper_lantern[hanging=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.lantern_hanging"
+    },
+    "minecraft:waxed_weathered_copper_lantern": {
+        "type": "model",
+        "geometry": "geometry.lantern",
+        "complexity": 16
+    },
+    "minecraft:waxed_weathered_lightning_rod": {
+        "type": "model",
+        "geometry": "geometry.lightning_rod",
+        "complexity": 16
+    },
+    "minecraft:weathered_copper_bulb[lit=true,powered_bit=false]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/weathered_copper_bulb_lit"
+    },
+    "minecraft:weathered_copper_bulb[lit=false,powered_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/weathered_copper_bulb_powered"
+    },
+    "minecraft:weathered_copper_bulb[lit=true,powered_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/weathered_copper_bulb_lit_powered"
+    },
+    "minecraft:weathered_copper_bulb": {
+        "type": "unit",
+        "complexity": 16
+    },
+    "minecraft:weathered_copper_chain": {
+        "type": "model",
+        "geometry": "geometry.chain",
+        "complexity": 16
+    },
+    "minecraft:weathered_copper_door[upper_block_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/weathered_copper_door_top"
+    },
+    "minecraft:weathered_copper_door": {
+        "type": "unit",
+        "textures": "textures/blocks/weathered_copper_door_bottom",
+        "complexity": 16
+    },
+    "minecraft:weathered_copper_lantern[hanging=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.lantern_hanging"
+    },
+    "minecraft:weathered_copper_lantern": {
+        "type": "model",
+        "geometry": "geometry.lantern",
+        "complexity": 16
+    },
+    "minecraft:weathered_lightning_rod": {
+        "type": "model",
+        "geometry": "geometry.lightning_rod",
+        "complexity": 16
+    },
+    "minecraft:web": {
+        "type": "model",
+        "geometry": "geometry.big_cross",
+        "complexity": 16
+    },
+    "minecraft:weeping_vines": {
+        "type": "model",
+        "geometry": "geometry.big_cross",
+        "texture": "textures/blocks/weeping_vines_base",
+        "complexity": 16
+    },
+    "minecraft:wheat[growth=0]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/wheat_stage_0"
+    },
+    "minecraft:wheat[growth=1]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/wheat_stage_1"
+    },
+    "minecraft:wheat[growth=2]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/wheat_stage_2"
+    },
+    "minecraft:wheat[growth=3]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/wheat_stage_3"
+    },
+    "minecraft:wheat[growth=4]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/wheat_stage_4"
+    },
+    "minecraft:wheat[growth=5]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/wheat_stage_5"
+    },
+    "minecraft:wheat[growth=6]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/wheat_stage_6"
+    },
+    "minecraft:wheat[growth=7]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.crop",
+        "texture": "textures/blocks/wheat_stage_7"
+    },
+    "minecraft:wheat": {
+        "type": "model",
+        "geometry": "geometry.crop",
+        "complexity": 16
+    },
+    "minecraft:white_candle[candles=0]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.1"
+    },
+    "minecraft:white_candle[candles=1]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.2"
+    },
+    "minecraft:white_candle[candles=2]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.3"
+    },
+    "minecraft:white_candle[candles=3]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.4"
+    },
+    "minecraft:white_candle": {
+        "type": "model",
+        "geometry": "geometry.candle.1",
+        "complexity": 16
+    },
+    "minecraft:white_tulip": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/flower_tulip_white",
+        "complexity": 16
+    },
+    "minecraft:wither_rose": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/flower_wither_rose",
+        "complexity": 16
+    },
+    "minecraft:wither_skeleton_skull": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.skull",
+        "texture": "textures/blocks/skull/wither_skeleton",
+        "complexity": 16
+    },
+    "minecraft:wooden_door[upper_block_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/door_wood_upper"
+    },
+    "minecraft:wooden_door": {
+        "type": "unit",
+        "textures": "textures/blocks/door_wood_lower",
+        "complexity": 16
+    },
+    "minecraft:yellow_candle[candles=0]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.1"
+    },
+    "minecraft:yellow_candle[candles=1]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.2"
+    },
+    "minecraft:yellow_candle[candles=2]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.3"
+    },
+    "minecraft:yellow_candle[candles=3]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.candle.4"
+    },
+    "minecraft:yellow_candle": {
+        "type": "model",
+        "geometry": "geometry.candle.1",
+        "complexity": 16
+    },
+    "minecraft:zombie_head": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.skull",
+        "texture": "textures/blocks/skull/zombie",
+        "complexity": 16
+    },
+    "minecraft:poplar_door[upper_block_bit=true]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/poplar_door_top"
+    },
+    "minecraft:poplar_door": {
+        "type": "unit",
+        "textures": "textures/blocks/poplar_door_bottom",
+        "complexity": 16
+    },
+    "minecraft:poplar_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.none"
+    },
+    "minecraft:poplar_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.N"
+    },
+    "minecraft:poplar_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.E"
+    },
+    "minecraft:poplar_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.S"
+    },
+    "minecraft:poplar_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.W"
+    },
+    "minecraft:poplar_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NE"
+    },
+    "minecraft:poplar_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NS"
+    },
+    "minecraft:poplar_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NW"
+    },
+    "minecraft:poplar_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.ES"
+    },
+    "minecraft:poplar_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.EW"
+    },
+    "minecraft:poplar_fence[minecraft:connection_north=false,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.SW"
+    },
+    "minecraft:poplar_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NES"
+    },
+    "minecraft:poplar_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=false,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NEW"
+    },
+    "minecraft:poplar_fence[minecraft:connection_north=true,minecraft:connection_east=false,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NSW"
+    },
+    "minecraft:poplar_fence[minecraft:connection_north=false,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.ESW"
+    },
+    "minecraft:poplar_fence[minecraft:connection_north=true,minecraft:connection_east=true,minecraft:connection_south=true,minecraft:connection_west=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence.NESW"
+    },
+    "minecraft:poplar_fence": {
+        "type": "model",
+        "geometry": "geometry.fence",
+        "complexity": 16
+    },
+    "minecraft:poplar_fence_gate[open_bit=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.fence_gate_open"
+    },
+    "minecraft:poplar_fence_gate": {
+        "type": "model",
+        "geometry": "geometry.fence_gate_closed",
+        "complexity": 16
+    },
+    "minecraft:poplar_hanging_sign[hanging=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.hanging_sign_supports"
+    },
+    "minecraft:poplar_hanging_sign": {
+        "type": "model",
+        "geometry": "geometry.hanging_sign",
+        "complexity": 16
+    },
+    "minecraft:poplar_sapling": {
+        "type": "model",
+        "geometry": "geometry.cross",
+        "complexity": 16
+    },
+    "minecraft:poplar_standing_sign": {
+        "type": "model",
+        "geometry": "geometry.standing_sign",
+        "complexity": 16
+    },
+    "minecraft:poplar_wall_sign": {
+        "type": "model",
+        "geometry": "geometry.wall_sign",
+        "complexity": 16
+    },
+    "minecraft:red_shrub": {
+        "isUncentered": true,
+        "type": "model",
+        "geometry": "geometry.cross",
+        "texture": "textures/blocks/red_shrub",
+        "complexity": 16
+    },
+    "minecraft:shelf_mushroom[growth=1]": {
+        "type": "unit",
+        "complexity": 16,
+        "textures": "textures/blocks/shelf_mushroom_large",
+        "geometry": "geometry.shelf_mushroom_large"
+    },
+    "minecraft:shelf_mushroom": {
+        "type": "unit",
+        "textures": "textures/blocks/shelf_mushroom_small",
+        "complexity": 16
+    },
+    "minecraft:straw_bed[head_piece_bit=false]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.straw_bed_foot",
+        "texture": "textures/blocks/straw_bed"
+    },
+    "minecraft:straw_bed[head_piece_bit=true]": {
+        "type": "model",
+        "complexity": 16,
+        "geometry": "geometry.straw_bed_head",
+        "texture": "textures/blocks/straw_bed"
+    },
+    "minecraft:straw_bed": {
+        "type": "model",
+        "geometry": "geometry.straw_bed_foot",
+        "texture": "textures/blocks/straw_bed",
+        "complexity": 16
+    },
+    "gm1_ape:camera_workbench": {
+        "type": "model",
+        "geometry": "geometry.camera_workbench",
+        "texture": "textures/blocks/ape/camera_workbench",
+        "complexity": 16
+    }
+}
