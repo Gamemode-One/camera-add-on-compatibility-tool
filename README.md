@@ -41,7 +41,7 @@ npm install
 Convert your Minecraft resource pack into a Silverpack.
 
 ```bash
-npm run create-from-resource-pack <resource-pack-path> <output-path>
+npm run convert-resource-pack <resource-pack-path> <output-path>
 ```
 
 **Arguments:**
@@ -52,7 +52,7 @@ npm run create-from-resource-pack <resource-pack-path> <output-path>
 **Example:**
 
 ```bash
-npm run create-from-resource-pack "./my_resource_pack" "./output/silverpack"
+npm run convert-resource-pack "./my_resource_pack" "./output/silverpack"
 ```
 
 ### Step 2: Adjust Silverpack Definitions
@@ -63,27 +63,25 @@ npm run create-from-resource-pack "./my_resource_pack" "./output/silverpack"
 
 Compile a Silverpack into a single `.mcfunction` file that can be shipped with your Minecraft add-on.
 
-This command also lets you merge multiple Silverpacks into a single `.mcfunction` file. Most developers will not have a use for this feature. However, if you want multiple Silverpacks, you can specify them in order of precedence. Later packs will override earlier packs.
-
 ```bash
-npm run convert-to-mcfunction <silverpackPath> [silverpackPath2] ... [silverpackPathN] <outputPath>
+npm run compile-to-mcfunction <silverpackPath> <outputPath>
 ```
 
 **Arguments:**
 
-- `silverpackPath`: Path(s) to silverpack directory/directories
+- `silverpackPath`: Path to silverpack directory
 - `outputPath`: Output file path (`.mcfunction`) or directory (will create `output.mcfunction`)
 
 **Example:**
 
 ```bash
-npm run convert-to-mcfunction "./output/silverpack" "./output/blobs.mcfunction"
+npm run compile-to-mcfunction "./output/silverpack" "./output/blobs.mcfunction"
 ```
 
 Or specify a directory:
 
 ```bash
-npm run convert-to-mcfunction "./output/silverpack" "./output/"
+npm run compile-to-mcfunction "./output/silverpack" "./output/"
 ```
 
 ### Step 4: Add the `.mcfunction` to Your Add-on
@@ -94,10 +92,10 @@ This function needs to be called every time your behavior pack is loaded. It wil
 
 ## Internal Developers Only
 
-If you are working on the Camera Add-on itself, you should use `convert-to-blobs` rather than `convert-to-mcfunction`. This will generate JavaScript blob files that can be imported into the Camera Add-on's codebase.
+If you are working on the Camera Add-on itself, you should use `compile-to-blobs` rather than `compile-to-mcfunction`. This will generate JavaScript blob files that can be imported into the Camera Add-on's codebase.
 
 ```bash
-npm run convert-to-blobs <silverpackPath> [silverpackPath2] ... [silverpackPathN] <outputPath>
+npm run compile-to-blobs <silverpackPath> [silverpackPath2] ... [silverpackPathN] <outputPath>
 ```
 
 **Arguments:**
@@ -109,5 +107,5 @@ npm run convert-to-blobs <silverpackPath> [silverpackPath2] ... [silverpackPathN
 **Example:**
 
 ```bash
-npm run convert-to-blobs "./output/silverpack" "./output/blobs"
+npm run compile-to-blobs "./output/silverpack" "./output/blobs"
 ```

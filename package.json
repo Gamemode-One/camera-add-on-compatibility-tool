@@ -4,9 +4,9 @@
     "type": "module",
     "private": true,
     "scripts": {
-        "create-from-resource-pack": "tsx src/Commands/CreateFromResourcePack.ts",
-        "convert-to-blobs": "tsx src/Commands/ConvertToBlobs.ts",
-        "convert-to-mcfunction": "tsx src/Commands/ConvertToMcfunction.ts"
+        "convert-resource-pack": "tsx src/Commands/ConvertResourcePack.ts",
+        "compile-to-blobs": "tsx src/Commands/CompileToBlobs.ts",
+        "compile-to-mcfunction": "tsx src/Commands/CompileToMcfunction.ts"
     },
     "dependencies": {
         "glob": "^11.0.0",

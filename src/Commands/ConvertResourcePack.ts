@@ -5,7 +5,7 @@ import { buildEntities } from "../Steps/BuildEntitiesDef.ts";
 import { type BlockEntry, type EntityEntry } from "../Types.ts";
 import Utils from "../Utils.ts";
 
-export default class CreateFromResourcePack {
+export default class ConvertResourcePack {
     private rpDir: string;
     private outputDir: string;
 
@@ -102,7 +102,7 @@ export default class CreateFromResourcePack {
 
             // Copy referenced textures
             console.log(`\nCopying textures…`);
-            const textureReferences = CreateFromResourcePack.collectTextureReferences(blocks, entities);
+            const textureReferences = ConvertResourcePack.collectTextureReferences(blocks, entities);
             let texturesCopied = 0;
 
             for (const textureRef of textureReferences) {
@@ -110,11 +110,11 @@ export default class CreateFromResourcePack {
                 const tgaSrc = path.join(this.rpDir, textureRef + ".tga");
                 const jsonSrc = path.join(this.rpDir, textureRef + ".json");
 
-                if (CreateFromResourcePack.copyFile(pngSrc, path.join(this.outputDir, textureRef + ".png"))) {
+                if (ConvertResourcePack.copyFile(pngSrc, path.join(this.outputDir, textureRef + ".png"))) {
                     texturesCopied++;
-                } else if (CreateFromResourcePack.copyFile(tgaSrc, path.join(this.outputDir, textureRef + ".tga"))) {
+                } else if (ConvertResourcePack.copyFile(tgaSrc, path.join(this.outputDir, textureRef + ".tga"))) {
                     texturesCopied++;
-                } else if (CreateFromResourcePack.copyFile(jsonSrc, path.join(this.outputDir, textureRef + ".json"))) {
+                } else if (ConvertResourcePack.copyFile(jsonSrc, path.join(this.outputDir, textureRef + ".json"))) {
                     texturesCopied++;
                 }
             }
@@ -184,18 +184,18 @@ export default class CreateFromResourcePack {
         const args = process.argv.slice(2);
 
         if (args.length < 2) {
-            console.error("Usage: npm run create-from-resource-pack <resource-pack-path> <output-path>");
+            console.error("Usage: npm run convert-resource-pack <resource-pack-path> <output-path>");
             console.error("  resource-pack-path: Path to the resource pack");
-            console.error("  output-path:        Output directory for silver pack");
+            console.error("  output-path:        Output directory for silverpack");
             process.exit(1);
         }
 
         const rpPath = args[0];
         const outputPath = args[1];
 
-        const instance = new CreateFromResourcePack(rpPath, outputPath);
+        const instance = new ConvertResourcePack(rpPath, outputPath);
         await instance.run();
     }
 }
 
-CreateFromResourcePack.main();
+ConvertResourcePack.main();

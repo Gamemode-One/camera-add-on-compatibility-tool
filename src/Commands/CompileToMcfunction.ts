@@ -6,12 +6,12 @@ import { generateImages } from "../Steps/ConvertImages.ts";
 import { type BlockEntry, type EntityEntry } from "../Types.ts";
 import Utils from "../Utils.ts";
 
-export default class ConvertToMcfunction {
-    private silverPackPaths: string[];
+export default class CompileToMcfunction {
+    private silverPackPath: string;
     private outputFilePath: string;
 
-    constructor(silverPackPaths: string[], outputPathArg: string) {
-        this.silverPackPaths = silverPackPaths.map((p) => path.resolve(p));
+    constructor(silverPackPath: string, outputPathArg: string) {
+        this.silverPackPath = path.resolve(silverPackPath);
         const outputPath = path.resolve(outputPathArg);
         const isMcfunctionPath = outputPathArg.endsWith(".mcfunction");
         this.outputFilePath = isMcfunctionPath ? outputPath : path.join(outputPath, "output.mcfunction");
@@ -82,21 +82,19 @@ export default class ConvertToMcfunction {
     }
 
     async run(): Promise<void> {
-        // Validate paths
-        for (const silverPackDir of this.silverPackPaths) {
-            if (!fs.existsSync(silverPackDir)) {
-                console.error(`Error: Silver pack path does not exist: ${silverPackDir}`);
-                process.exit(1);
-            }
+        if (!fs.existsSync(this.silverPackPath)) {
+            console.error(`Error: Silverpack path does not exist: ${this.silverPackPath}`);
+            process.exit(1);
         }
 
         try {
-            console.log("\n[1/4] Loading silver pack…");
+            console.log("\n[1/4] Loading silverpack…");
+            console.log(`  ${this.silverPackPath}`);
 
-            const { blocks, entities } = await Utils.loadSilverPacks(this.silverPackPaths);
+            const { blocks, entities } = await Utils.loadSilverPacks([this.silverPackPath]);
 
             if (Object.keys(blocks).length === 0 && Object.keys(entities).length === 0) {
-                console.error("Error: No blocks or entities found in any silver pack path");
+                console.error("Error: No blocks or entities found in silverpack");
                 process.exit(1);
             }
 
@@ -105,9 +103,8 @@ export default class ConvertToMcfunction {
 
             // Phase 2: models
             console.log("\n[2/4] Building model data…");
-            const modelsDirs = this.silverPackPaths
-                .map((p: string) => path.join(p, "models"))
-                .filter((p: string) => fs.existsSync(p));
+            const modelsDir = path.join(this.silverPackPath, "models");
+            const modelsDirs = fs.existsSync(modelsDir) ? [modelsDir] : [];
             const allowedModels = Utils.collectAllowedModels(blocks, entities);
             const models = await Promise.resolve(generateModels(modelsDirs, allowedModels));
 
@@ -115,23 +112,19 @@ export default class ConvertToMcfunction {
 
             // Phase 3: textures
             console.log("\n[3/4] Generating texture data…");
-            const textures = await Promise.resolve(generateTextures(this.silverPackPaths));
+            const textures = await Promise.resolve(generateTextures([this.silverPackPath]));
 
             console.log(`  textures: ${Object.keys(textures).length}`);
 
             // Phase 4: images
             console.log("\n[4/4] Generating image data…");
-            const images: Record<string, any> = {};
-            for (const silverPackDir of this.silverPackPaths) {
-                const imagesDir = path.join(silverPackDir, "images");
-                const packImages = generateImages(imagesDir);
-                Object.assign(images, packImages);
-            }
+            const imagesDir = path.join(this.silverPackPath, "images");
+            const images = generateImages(imagesDir);
 
             console.log(`  images: ${Object.keys(images).length}`);
 
             // Generate mcfunction
-            const mcfunction = ConvertToMcfunction.generateMcfunction(blocks, entities, textures, models, images);
+            const mcfunction = CompileToMcfunction.generateMcfunction(blocks, entities, textures, models, images);
             fs.mkdirSync(path.dirname(this.outputFilePath), { recursive: true });
             fs.writeFileSync(this.outputFilePath, mcfunction);
 
@@ -148,20 +141,19 @@ export default class ConvertToMcfunction {
 
         if (args.length < 2) {
             console.error(
-                "Usage: npm run convert-to-mcfunction <silverPackPath> [silverPackPath2] ... [silverPackPathN] <outputPath>",
+                "Usage: npm run compile-to-mcfunction <silverpackPath> <outputPath>",
             );
-            console.error("  silverPackPath:  Path containing block.json, entity.json, models/, and textures/");
+            console.error("  silverpackPath:  Path to silverpack directory");
             console.error("  outputPath:      Output file (or directory for .mcfunction file)");
-            console.error("\nLater paths override earlier paths for matching identifiers.");
             process.exit(1);
         }
 
-        const outputPathArg = args[args.length - 1];
-        const silverPackPaths = args.slice(0, -1);
+        const silverPackPath = args[0];
+        const outputPath = args[1];
 
-        const instance = new ConvertToMcfunction(silverPackPaths, outputPathArg);
+        const instance = new CompileToMcfunction(silverPackPath, outputPath);
         await instance.run();
     }
 }
 
-ConvertToMcfunction.main();
+CompileToMcfunction.main();
