@@ -35,16 +35,16 @@ export default class Utils {
         const geometries = new Set<string>();
 
         for (const block of Object.values(blocks)) {
-            if (block.type === "model") geometries.add(stripNamespace(block.geometry));
+            if (block.type === "model" && block.geometry) geometries.add(stripNamespace(block.geometry));
             for (const variant of block.variants ?? []) {
-                if (variant.entry.type === "model") geometries.add(stripNamespace(variant.entry.geometry));
+                if (variant.entry.type === "model" && variant.entry.geometry) geometries.add(stripNamespace(variant.entry.geometry));
             }
         }
 
         for (const entity of Object.values(entities)) {
-            geometries.add(stripNamespace(entity.geometry));
+            if (entity.geometry) geometries.add(stripNamespace(entity.geometry));
             for (const variant of entity.variants ?? []) {
-                geometries.add(stripNamespace(variant.entry.geometry));
+                if (variant.entry.geometry) geometries.add(stripNamespace(variant.entry.geometry));
             }
         }
 
