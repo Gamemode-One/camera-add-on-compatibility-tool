@@ -7,8 +7,8 @@ import type { CubeEntry, FaceUV, GeoEntry, Vec3 } from "../Types.ts";
 const FACE_TO_BEDROCK: Record<keyof CubeEntry["faces"], string> = {
     South: "north",
     North: "south",
-    West: "east",
-    East: "west",
+    West: "west",
+    East: "east",
     Up: "up",
     Down: "down",
 };

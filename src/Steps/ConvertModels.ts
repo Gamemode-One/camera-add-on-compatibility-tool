@@ -85,17 +85,17 @@ function composeRotations(
 // Box UV layout for cube size [W, H, D] at UV offset [u0, v0]:
 //   Up:    (u0+D,       v0),     W×D
 //   Down:  (u0+D+W,     v0),     W×D
-//   West:  (u0,         v0+D),   D×H
+//   East:  (u0,         v0+D),   D×H
 //   North: (u0+D,       v0+D),   W×H
-//   East:  (u0+D+W,     v0+D),   D×H
+//   West:  (u0+D+W,     v0+D),   D×H
 //   South: (u0+D+W+D,   v0+D),   W×H
 function boxUVToFaces(u0: number, v0: number, W: number, H: number, D: number): CubeEntry["faces"] {
     return {
         Up: [u0 + D, v0, W, D],
         Down: [u0 + D + W, v0, W, D],
-        West: [u0, v0 + D, D, H],
+        East: [u0, v0 + D, D, H],
         North: [u0 + D, v0 + D, W, H],
-        East: [u0 + D + W, v0 + D, D, H],
+        West: [u0 + D + W, v0 + D, D, H],
         South: [u0 + D + W + D, v0 + D, W, H],
     };
 }
@@ -151,8 +151,8 @@ function flipXRotation(r: Vec3): Vec3 {
 const FACE_MAP: Record<string, keyof CubeEntry["faces"]> = {
     north: "South",
     south: "North",
-    east: "West",
-    west: "East",
+    east: "East",
+    west: "West",
     up: "Up",
     down: "Down",
 };
