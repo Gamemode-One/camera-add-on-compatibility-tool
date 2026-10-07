@@ -221,7 +221,8 @@ export default class ConvertMinecraftPacks {
                                     for (const geo of geometryList) {
                                         const identifier = geo.description?.identifier;
                                         if (identifier) {
-                                            fileGeometries.add(identifier);
+                                            const stripped = identifier.replace(/^(minecraft:|geometry\.)/, "");
+                                            fileGeometries.add(stripped);
                                         }
                                     }
                                 }
