@@ -50,10 +50,11 @@ function cubeToBedrock(cube: CubeEntry): Record<string, unknown> {
         out.uv = [box.u0, box.v0];
         if (box.mirror) out.mirror = true;
     } else {
-        const uv: Record<string, { uv: [number, number]; uv_size: [number, number] }> = {};
+        const uv: Record<string, { uv: [number, number]; uv_size: [number, number]; uv_rotation?: number }> = {};
         for (const [face, rect] of Object.entries(cube.faces) as [keyof CubeEntry["faces"], FaceUV][]) {
-            const [u, v, w, h] = rect;
+            const [u, v, w, h, rotation] = rect;
             uv[FACE_TO_BEDROCK[face]] = { uv: [u, v], uv_size: [w, h] };
+            if (rotation) uv[FACE_TO_BEDROCK[face]].uv_rotation = rotation;
         }
         out.uv = uv;
     }

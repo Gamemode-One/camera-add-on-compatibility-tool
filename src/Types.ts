@@ -25,7 +25,8 @@ export type BlockEntry = BlockTypeEntry | ModelTypeEntry;
 export type EntityEntry = ModelTypeEntry;
 
 export type Vec3 = [number, number, number];
-export type FaceUV = [u: number, v: number, w: number, h: number];
+/** `rotation` is clockwise degrees (90, 180 or 270); omitted when 0. */
+export type FaceUV = [u: number, v: number, w: number, h: number, rotation?: number];
 
 export interface CubeEntry {
     volume: [Vec3, Vec3];

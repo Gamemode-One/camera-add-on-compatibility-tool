@@ -158,7 +158,7 @@ const FACE_MAP: Record<string, keyof CubeEntry["faces"]> = {
 };
 
 function perFaceUVToFaces(
-    uvObj: Record<string, { uv: [number, number]; uv_size?: [number, number] }>,
+    uvObj: Record<string, { uv: [number, number]; uv_size?: [number, number]; uv_rotation?: number }>,
 ): CubeEntry["faces"] {
     const faces: CubeEntry["faces"] = {};
     for (const [key, label] of Object.entries(FACE_MAP)) {
@@ -166,7 +166,8 @@ function perFaceUVToFaces(
         if (!face) continue;
         const [u, v] = face.uv;
         const [w, h] = face.uv_size ?? [1, 1];
-        faces[label] = [u, v, w, h] as FaceUV;
+        const rotation = (((Math.round((face.uv_rotation ?? 0) / 90) * 90) % 360) + 360) % 360;
+        faces[label] = (rotation ? [u, v, w, h, rotation] : [u, v, w, h]) as FaceUV;
     }
     return faces;
 }
