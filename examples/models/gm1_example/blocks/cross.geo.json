@@ -1,0 +1,56 @@
+{
+    "format_version": "1.21.0",
+    "minecraft:geometry": [
+        {
+            "description": {
+                "identifier": "geometry.gm1_example.cross",
+                "texture_width": 16,
+                "texture_height": 16
+            },
+            "bones": [
+                {
+                    "name": "cube",
+                    "cubes": [
+                        {
+                            "origin": [-7.2, 0.0, 0.0],
+                            "size": [14.4, 16.0, 0.0],
+                            "rotation": [-0.0, -45.0, 0.0],
+                            "pivot": [-0.0, 8.0, 0.0],
+                            "uv": {
+                                "north": {
+                                    "uv": [0.0, 0.0],
+                                    "uv_size": [16.0, 16.0]
+                                },
+                                "south": {
+                                    "uv": [0.0, 0.0],
+                                    "uv_size": [16.0, 16.0]
+                                }
+                            }
+                        }
+                    ]
+                },
+                {
+                    "name": "cube2",
+                    "cubes": [
+                        {
+                            "origin": [0.0, 0.0, -7.2],
+                            "size": [0.0, 16.0, 14.4],
+                            "rotation": [-0.0, -45.0, 0.0],
+                            "pivot": [-0.0, 8.0, 0.0],
+                            "uv": {
+                                "west": {
+                                    "uv": [0.0, 0.0],
+                                    "uv_size": [16.0, 16.0]
+                                },
+                                "east": {
+                                    "uv": [0.0, 0.0],
+                                    "uv_size": [16.0, 16.0]
+                                }
+                            }
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

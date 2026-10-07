@@ -8,28 +8,37 @@ Before using the tool, install the dependencies:
 npm install
 ```
 
-## Step 1: Convert Your Resource Pack into a Silverpack
+## Step 1: Convert Your Minecraft Pack into a Silverpack
 
-To begin, you need to convert your Minecraft resource pack into a Silverpack. This can be done using extracts the relevant block and entity assets that are supported by the Camera Add-on.
+To begin, convert your Minecraft resource pack (and optionally a behavior pack) into a Silverpack. The `convert-minecraft-pack` script extracts the relevant block and entity assets that are supported by the Camera Add-on. If you provide a behavior pack, it will extract block definitions from it, otherwise block definitions will be extracted from the resource pack. This will not do all the work for you, but it will give you a good starting point.
 
 ```bash
-npm run convert-resource-pack <resource-pack-path> <output-path>
+npm run convert-minecraft-pack <resource-pack-path> [behavior-pack-path] <output-path>
 ```
 
 **Arguments:**
 
 - `resource-pack-path`: Path to your Minecraft resource pack
+- `behavior-pack-path`: (Optional) Path to your Minecraft behavior pack
 - `output-path`: Directory where the Silverpack will be created
 
-**Example:**
+**Examples:**
+
+With resource pack only:
 
 ```bash
-npm run convert-resource-pack "./my_resource_pack" "./output/silverpack"
+npm run convert-minecraft-pack "./my_resource_pack" "./output/silverpack"
+```
+
+With both resource pack and behavior pack:
+
+```bash
+npm run convert-minecraft-pack "./my_resource_pack" "./my_behavior_pack" "./output/silverpack"
 ```
 
 ## Step 2: Adjust Silverpack Definitions
 
-In the previous step, the tool generated a Silverpack based on your resource pack. However, manual adjustments may still be necessary. It generates the definitions based on the "default" texture and geometry of an entity or block. If your resource pack has multiple variants for a block or entity (changes based on the block state or entity properties), you will need to manually edit the `definitions/blocks.json` and `definitions/entities.json` files in your Silverpack.
+In the previous step, the tool generated a Silverpack based on your resource pack and behavior pack. However, manual adjustments may still be necessary. When converting from a resource pack, it generates definitions based on the "default" texture and geometry of an entity. When converting from a behavior pack, it extracts blocks from the `minecraft:geometry` and `minecraft:material_instances` components. If a block or entity has variants (visual changes based on state or properties), you will need to manually define them in `definitions/blocks.json` and `definitions/entities.json` files in your Silverpack. You will also need to manually copy the assets used by the variants into the Silverpack.
 
 You can reference the [Format Guide](docs/format.md) for detailed information on how to structure these definition files.
 

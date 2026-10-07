@@ -1,0 +1,25 @@
+{
+    "gm1_example:stone": {
+        "type": "unit",
+        "textures": "textures/gm1_example/blocks/stone"
+    },
+    "gm1_example:leaves": {
+        "type": "unit",
+        "textures": "textures/gm1_example/blocks/leaves",
+        "preserveAlpha": true
+    },
+    "gm1_example:grass": {
+        "type": "model",
+        "geometry": "geometry.gm1_example.cross",
+        "texture": "textures/gm1_example/blocks/grass",
+        "isUncentered": true
+    },
+    "gm1_example:door": {
+        "type": "unit",
+        "textures": "textures/gm1_example/blocks/door_lower"
+    },
+    "gm1_example:door[upper_block_bit=true]": {
+        "type": "unit ",
+        "textures": "textures/gm1_example/blocks/door_upper"
+    }
+}

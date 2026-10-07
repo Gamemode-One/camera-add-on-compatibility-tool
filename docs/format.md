@@ -18,6 +18,18 @@ silverpack/
 
 The blocks definition file contains all block entries with their rendering properties.
 
+### Supported Features
+
+- **Geometry**: Custom 3D models (`.geo.json`)
+- **Textures**: Single or per-face mapped textures
+- **Variants**: Different models and textures per variant
+
+### Unsupported Features
+
+- **Flipbooks**
+- **Materials**
+- **Particles**
+
 ### Structure
 
 ```json
@@ -113,6 +125,18 @@ Used for blocks with specific geometry models.
 
 The entities definition file contains all entity entries with their rendering properties.
 
+### Supported Features
+
+- **Geometry**: Entities can have a single geometry model
+- **Texture**: Entities can have a single texture
+- **Variants**: You can change the model / texture based on the entity state
+
+### Unsupported Features
+
+- **Animations**
+- **Materials**
+- **Particles**
+
 ### Structure
 
 ```json
@@ -129,7 +153,23 @@ The entities definition file contains all entity entries with their rendering pr
 Entity identifiers follow the Minecraft format:
 
 - Base entities: `minecraft:cow`, `minecraft:chicken`
-- With properties: `minecraft:cow[climate_variant=cold,is_baby=true]`
+- With custom properties: `gm1_ape:example[gm1_ape:type=custom_type]`
+- With hardcoded filters: `minecraft:cow[climate_variant=cold,is_baby=true]`
+    - `variant`
+    - `mark_variant`
+    - `climate_variant`
+    - `oxidation_level`
+    - `color`
+    - `color2`
+    - `skin_id`
+    - `is_baby`
+    - `is_chested`
+    - `is_charged`
+    - `is_ignited`
+    - `is_saddled`
+    - `is_shaking`
+    - `is_sheared`
+    - `is_tamed`
 
 ### Keys
 

@@ -5,6 +5,11 @@ import Utils from "../Utils.ts";
 import { type BlockEntry, type PropertyValue } from "../Types.ts";
 
 const FACE_PRIORITY = ["Up", "North", "South", "East", "West", "Down"] as const;
+interface SkippedItem {
+    id: string;
+    reason: string;
+}
+let skippedBlocks: SkippedItem[] = [];
 
 function normalizeGeometry(id: string | undefined): string | undefined {
     return id?.replace(/^geometry\./, "");
@@ -151,7 +156,8 @@ function completeModelEntry(base: BlockEntry | undefined, merged: BlockEntry, id
     return model as BlockEntry;
 }
 
-export function buildBlocks(rpDir: string): Record<string, BlockEntry> {
+export function buildBlocksFromResourcePack(rpDir: string): Record<string, BlockEntry> {
+    skippedBlocks = [];
     const blocksPath = path.join(rpDir, "blocks.json");
     const terrainPath = path.join(rpDir, "textures/terrain_texture.json");
 
@@ -172,11 +178,13 @@ export function buildBlocks(rpDir: string): Record<string, BlockEntry> {
         }
         const texField = (blockDef as any).textures ?? (blockDef as any).carried_textures;
         if (!texField) {
+            skippedBlocks.push({ id: `minecraft:${blockName}`, reason: "No textures or carried_textures field" });
             skipped++;
             continue;
         }
         const texture = resolveTexField(texField, terrainData);
         if (!texture) {
+            skippedBlocks.push({ id: `minecraft:${blockName}`, reason: "Could not resolve texture from terrain_texture.json" });
             skipped++;
             continue;
         }
@@ -231,9 +239,12 @@ export function buildBlocks(rpDir: string): Record<string, BlockEntry> {
         entry.variants?.sort((a, b) => Object.keys(b.match).length - Object.keys(a.match).length);
     }
 
-    const variantNote = variantsAdded ? `, ${variantsAdded} variant${variantsAdded !== 1 ? "s" : ""}` : "";
-    console.log(
-        `  [blocks] ${processed} resolved, ${skipped} skipped, ${Object.keys(output).length} total after overrides${variantNote}`,
-    );
+    const variantNote = variantsAdded ? ` (+ ${variantsAdded} variant${variantsAdded !== 1 ? "s" : ""})` : "";
+    const skippedNote = skipped > 0 ? ` (${skipped} skipped)` : "";
+    console.log(`  Resource pack blocks: ${Object.keys(output).length}${variantNote}${skippedNote}`);
     return output;
+}
+
+export function getSkippedBlocks(): SkippedItem[] {
+    return skippedBlocks;
 }

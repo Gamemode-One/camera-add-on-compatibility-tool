@@ -4,7 +4,7 @@
     "type": "module",
     "private": true,
     "scripts": {
-        "convert-resource-pack": "tsx src/Commands/ConvertResourcePack.ts",
+        "convert-minecraft-pack": "tsx src/Commands/ConvertMinecraftPacks.ts",
         "compile-to-blobs": "tsx src/Commands/CompileToBlobs.ts",
         "compile-to-mcfunction": "tsx src/Commands/CompileToMcfunction.ts"
     },
