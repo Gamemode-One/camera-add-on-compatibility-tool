@@ -112,11 +112,8 @@ export default class CompileToMcfunction {
 
             // Phase 3: textures
             console.log("\n[3/4] Generating texture data…");
-            const rawTextureKeys = Utils.collectTextureKeys(blocks, entities);
-            const textureKeys = rawTextureKeys.map((key) => key.replace(/^textures\//, ""));
-            const texturesDir = path.join(this.silverPackPath, "textures");
-            const texturesDirs = fs.existsSync(texturesDir) ? [texturesDir] : [];
-            const textures = await Promise.resolve(generateTextures(texturesDirs, textureKeys));
+            const textureKeys = Utils.collectTextureKeys(blocks, entities);
+            const textures = await Promise.resolve(generateTextures([this.silverPackPath], textureKeys));
 
             console.log(`  textures: ${Object.keys(textures).length}`);
 
