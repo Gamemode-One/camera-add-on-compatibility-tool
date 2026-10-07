@@ -31,23 +31,74 @@ export default class Utils {
         blocks: Record<string, BlockEntry>,
         entities: Record<string, EntityEntry>,
     ): Set<string> {
+        const stripNamespace = (id: string): string => id.replace(/^(minecraft:|geometry\.)/, "");
         const geometries = new Set<string>();
 
         for (const block of Object.values(blocks)) {
-            if (block.type === "model") geometries.add(block.geometry);
+            if (block.type === "model") geometries.add(stripNamespace(block.geometry));
             for (const variant of block.variants ?? []) {
-                if (variant.entry.type === "model") geometries.add(variant.entry.geometry);
+                if (variant.entry.type === "model") geometries.add(stripNamespace(variant.entry.geometry));
             }
         }
 
         for (const entity of Object.values(entities)) {
-            geometries.add(entity.geometry);
+            geometries.add(stripNamespace(entity.geometry));
             for (const variant of entity.variants ?? []) {
-                geometries.add(variant.entry.geometry);
+                geometries.add(stripNamespace(variant.entry.geometry));
             }
         }
 
         return geometries;
+    }
+
+    static collectTextureKeys(
+        blocks: Record<string, BlockEntry>,
+        entities: Record<string, EntityEntry>,
+    ): string[] {
+        const textures = new Set<string>();
+
+        const addTexture = (texture: string | undefined) => {
+            if (texture) textures.add(texture);
+        };
+
+        for (const block of Object.values(blocks)) {
+            if (block.type === "unit") {
+                const blockTextures = block.textures as any;
+                if (typeof blockTextures === "string") {
+                    addTexture(blockTextures);
+                } else if (typeof blockTextures === "object") {
+                    for (const texture of Object.values(blockTextures ?? {})) {
+                        addTexture(texture as string);
+                    }
+                }
+            } else if (block.type === "model") {
+                addTexture(block.texture);
+            }
+
+            for (const variant of block.variants ?? []) {
+                const entry = variant.entry as any;
+                if (entry.type === "unit") {
+                    if (typeof entry.textures === "string") {
+                        addTexture(entry.textures);
+                    } else if (typeof entry.textures === "object") {
+                        for (const texture of Object.values(entry.textures ?? {})) {
+                            addTexture(texture as string);
+                        }
+                    }
+                } else if (entry.type === "model") {
+                    addTexture(entry.texture);
+                }
+            }
+        }
+
+        for (const entity of Object.values(entities)) {
+            addTexture(entity.texture);
+            for (const variant of entity.variants ?? []) {
+                addTexture(variant.entry.texture);
+            }
+        }
+
+        return Array.from(textures);
     }
 
     static async loadSilverPacks(

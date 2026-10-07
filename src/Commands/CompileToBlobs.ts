@@ -72,7 +72,12 @@ export default class CompileToBlobs {
 
             // Phase 3: textures
             console.log("\n[3/4] Generating texture data…");
-            const textures = await Promise.resolve(generateTextures(this.silverPackPaths));
+            const rawTextureKeys = Utils.collectTextureKeys(blocks, entities);
+            const textureKeys = rawTextureKeys.map((key) => key.replace(/^textures\//, ""));
+            const texturesDirs = this.silverPackPaths
+                .map((p) => path.join(p, "textures"))
+                .filter((p) => fs.existsSync(p));
+            const textures = await Promise.resolve(generateTextures(texturesDirs, textureKeys));
             CompileToBlobs.writeBlob(this.outputDir, "Textures.js", textures);
 
             console.log(`  textures: ${Object.keys(textures).length}`);
