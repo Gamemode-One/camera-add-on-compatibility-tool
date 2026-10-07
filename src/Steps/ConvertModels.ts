@@ -14,10 +14,10 @@ const _mat4 = new THREE.Matrix4();
 const _vec = new THREE.Vector3();
 
 /** Minecraft Bedrock Euler angles (degrees) → THREE.Quaternion.
- *  Convention: ZYX intrinsic, matching Blockbench. */
+ *  Bedrock rotates in ZYX order, but its X and Z angles have the opposite sign to a standard right-handed rotation. */
 function degToQuat(deg: Vec3, target: THREE.Quaternion = _quat): THREE.Quaternion {
     const toRad = THREE.MathUtils.degToRad;
-    _euler.set(toRad(deg[0]), toRad(deg[1]), toRad(deg[2]), "ZYX");
+    _euler.set(-toRad(deg[0]), toRad(deg[1]), -toRad(deg[2]), "ZYX");
     return target.setFromEuler(_euler);
 }
 
@@ -26,9 +26,9 @@ function quatToEuler(q: THREE.Quaternion): Vec3 {
     const toDeg = THREE.MathUtils.radToDeg;
     _euler.setFromQuaternion(q, "ZYX");
     return [
-        parseFloat(toDeg(_euler.x).toFixed(4)),
+        parseFloat((-toDeg(_euler.x)).toFixed(4)),
         parseFloat(toDeg(_euler.y).toFixed(4)),
-        parseFloat(toDeg(_euler.z).toFixed(4)),
+        parseFloat((-toDeg(_euler.z)).toFixed(4)),
     ];
 }
 
@@ -199,8 +199,8 @@ function extractCubes(bones: any[]): CubeEntry[] {
         const chain = getHierarchyChain(bone);
         let bakedPivot = bonePivot;
 
-        // Transform pivot through each ancestor's rotation and pivot
-        for (let i = 0; i < chain.length - 1; i++) {
+        // Transform pivot through each ancestor's rotation and pivot, nearest parent first
+        for (let i = chain.length - 2; i >= 0; i--) {
             const ancestor = chain[i];
             const ancestorPivot: Vec3 = Array.isArray(ancestor.pivot) ? ancestor.pivot : [0, 0, 0];
             const rawRot: Vec3 = Array.isArray(ancestor.rotation) ? ancestor.rotation : [0, 0, 0];
@@ -420,6 +420,10 @@ function scanGeoFiles(dir: string): string[] {
 
 export function generateModels(modelsDirs: string[], allowedModels?: Set<string>): Record<string, GeoEntry> {
     const geoFiles = modelsDirs.filter((d) => fs.existsSync(d)).flatMap((d) => scanGeoFiles(d));
+    return generateModelsFromFiles(geoFiles, allowedModels);
+}
+
+export function generateModelsFromFiles(geoFiles: string[], allowedModels?: Set<string>): Record<string, GeoEntry> {
     const raw: Record<string, RawGeo> = {};
     for (const file of geoFiles) parseGeoFile(file, raw);
 
