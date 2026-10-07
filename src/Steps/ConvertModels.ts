@@ -100,6 +100,33 @@ function boxUVToFaces(u0: number, v0: number, W: number, H: number, D: number): 
     };
 }
 
+function flipFacesHorizontally(faces: CubeEntry["faces"]): void {
+    for (const key of Object.keys(faces) as (keyof typeof faces)[]) {
+        const faceUV = faces[key];
+        if (faceUV) {
+            faceUV[0] += faceUV[2];
+            faceUV[2] = -faceUV[2];
+        }
+    }
+}
+
+/** Box UV layout; a mirrored box swaps its East/West rects and flips every face horizontally. */
+export function boxUVFaces(
+    u0: number,
+    v0: number,
+    W: number,
+    H: number,
+    D: number,
+    mirror: boolean,
+): CubeEntry["faces"] {
+    const faces = boxUVToFaces(u0, v0, W, H, D);
+    if (mirror) {
+        [faces.East, faces.West] = [faces.West, faces.East];
+        flipFacesHorizontally(faces);
+    }
+    return faces;
+}
+
 // Minecraft's model format stores origin/pivot/rotation with the X axis flipped
 // relative to how the model actually renders in-game — Blockbench compensates for
 // this in its viewport, but the raw geo JSON does not. Mirror everything on X here
@@ -266,20 +293,13 @@ function extractCubes(bones: any[]): CubeEntry[] {
                 ],
             ];
 
-            const faces = Array.isArray(cube.uv)
-                ? boxUVToFaces(cube.uv[0], cube.uv[1], sx, sy, sz)
-                : cube.uv && typeof cube.uv === "object"
-                  ? perFaceUVToFaces(cube.uv)
-                  : {};
-
-            if (cube.mirror ?? bone.mirror) {
-                for (const key of Object.keys(faces) as (keyof typeof faces)[]) {
-                    const faceUV = faces[key];
-                    if (faceUV) {
-                        faceUV[0] += faceUV[2];
-                        faceUV[2] = -faceUV[2];
-                    }
-                }
+            const mirror = !!(cube.mirror ?? bone.mirror);
+            let faces: CubeEntry["faces"];
+            if (Array.isArray(cube.uv)) {
+                faces = boxUVFaces(cube.uv[0], cube.uv[1], sx, sy, sz, mirror);
+            } else {
+                faces = cube.uv && typeof cube.uv === "object" ? perFaceUVToFaces(cube.uv) : {};
+                if (mirror) flipFacesHorizontally(faces);
             }
 
             const entry: CubeEntry = { volume, faces };
