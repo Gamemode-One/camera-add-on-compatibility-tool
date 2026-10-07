@@ -227,6 +227,12 @@ export default class ConvertMinecraftPacks {
                                     }
                                 }
 
+                                // Old format: top-level "geometry.<id>" or "geometry.<id>:<parent>" keys
+                                for (const key of Object.keys(geoFile)) {
+                                    if (!key.startsWith("geometry.")) continue;
+                                    fileGeometries.add(key.split(":")[0]);
+                                }
+
                                 let shouldCopy = false;
                                 for (const ref of geometryReferences) {
                                     if (fileGeometries.has(ref)) {
