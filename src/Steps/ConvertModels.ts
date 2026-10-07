@@ -323,7 +323,7 @@ interface RawGeo {
 }
 
 function stripNamespace(id: string): string {
-    return id.replace(/^(minecraft:|geometry\.)/, "");
+    return id.replace(/^minecraft:/, "");
 }
 
 function parseGeoFile(filePath: string, raw: Record<string, RawGeo>): void {

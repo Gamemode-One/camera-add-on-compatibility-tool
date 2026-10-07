@@ -31,7 +31,7 @@ export default class Utils {
         blocks: Record<string, BlockEntry>,
         entities: Record<string, EntityEntry>,
     ): Set<string> {
-        const stripNamespace = (id: string): string => id.replace(/^(minecraft:|geometry\.)/, "");
+        const stripNamespace = (id: string): string => id.replace(/^minecraft:/, "");
         const geometries = new Set<string>();
 
         for (const block of Object.values(blocks)) {
