@@ -75,6 +75,15 @@ The compiled function needs to be called every time your behavior pack is loaded
 
 Test your add-on in Minecraft to ensure that all blocks and entities are rendered correctly. If you encounter any issues, refer back to the Silverpack format guide and adjust your assets and definitions as necessary. Repeat the compilation steps until your Silverpack is complete and your entities and blocks are rendered correctly in-game.
 
+### Debugging Commands
+
+Use these in-game commands to verify your silverpack:
+
+- `/gm1_ape:silverpack.log <type> <identifier>` — Log raw JSON of a silverpack element
+  - e.g. `/gm1_ape:silverpack.log blocks minecraft:stone`
+- `/gm1_ape:silverpack.debug <type> <identifier>` — Debug a block or entity registered in silverpack 
+  - e.g. `/gm1_ape:silverpack.debug block minecraft:stone`
+
 ---
 
 ## Alternative: Compile Your Silverpack to JavaScript Blob Files

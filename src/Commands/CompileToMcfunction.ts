@@ -35,7 +35,7 @@ export default class CompileToMcfunction {
             lines.push("# Register geometries");
             for (const id of Object.keys(geometries).sort()) {
                 const data = escapeJson(geometries[id]);
-                lines.push(`gm1_ape:blob.register geometries "${id}" ${data}`);
+                lines.push(`gm1_ape:silverpack.register geometries "${id}" ${data}`);
             }
             lines.push("");
         }
@@ -44,7 +44,7 @@ export default class CompileToMcfunction {
             lines.push("# Register textures");
             for (const id of Object.keys(textures).sort()) {
                 const data = escapeJson(textures[id]);
-                lines.push(`gm1_ape:blob.register textures "${id}" ${data}`);
+                lines.push(`gm1_ape:silverpack.register textures "${id}" ${data}`);
             }
             lines.push("");
         }
@@ -53,7 +53,7 @@ export default class CompileToMcfunction {
             lines.push("# Register images");
             for (const id of Object.keys(images).sort()) {
                 const data = escapeJson(images[id]);
-                lines.push(`gm1_ape:blob.register images "${id}" ${data}`);
+                lines.push(`gm1_ape:silverpack.register images "${id}" ${data}`);
             }
             lines.push("");
         }
@@ -62,7 +62,7 @@ export default class CompileToMcfunction {
             lines.push("# Register blocks");
             for (const id of Object.keys(blocks).sort()) {
                 const data = escapeJson(blocks[id]);
-                lines.push(`gm1_ape:blob.register blocks "${id}" ${data}`);
+                lines.push(`gm1_ape:silverpack.register blocks "${id}" ${data}`);
             }
             lines.push("");
         }
@@ -73,7 +73,7 @@ export default class CompileToMcfunction {
                 const entityData = { ...entities[id] };
                 delete (entityData as any).type;
                 const data = escapeJson(entityData);
-                lines.push(`gm1_ape:blob.register entities "${id}" ${data}`);
+                lines.push(`gm1_ape:silverpack.register entities "${id}" ${data}`);
             }
             lines.push("");
         }
