@@ -129,7 +129,38 @@ export default class Utils {
             }
         }
 
+        Utils.foldVariantKeys(blocks, "block");
+        Utils.foldVariantKeys(entities, "entity");
+
         return { blocks, entities };
+    }
+
+    /** Moves `base[prop=value]` entries into their base entry's `variants`, most-specific match first. */
+    private static foldVariantKeys(entries: Record<string, any>, kind: string): void {
+        for (const key of Object.keys(entries)) {
+            const parsed = Utils.parseVariantKey(key);
+            if (!parsed) continue;
+
+            const override = entries[key];
+            delete entries[key];
+
+            const base = entries[parsed.baseId];
+            if (!base) {
+                console.warn(`  [${kind}s] Variant "${key}" has no base ${kind} "${parsed.baseId}", skipping`);
+                continue;
+            }
+
+            const { variants: _baseVariants, ...baseWithoutVariants } = base;
+            const entry = Utils.mergeEntry(baseWithoutVariants, override);
+            if (!entry) continue;
+            (base.variants ??= []).push({ match: parsed.match, entry });
+        }
+
+        for (const entry of Object.values(entries)) {
+            entry.variants?.sort(
+                (a: { match: object }, b: { match: object }) => Object.keys(b.match).length - Object.keys(a.match).length,
+            );
+        }
     }
 
     static parsePropertyValue(raw: string): PropertyValue {
