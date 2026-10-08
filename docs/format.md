@@ -57,6 +57,18 @@ Block identifiers follow the Minecraft format:
 | `type`          | string  | Either `"unit"` or `"model"`                   |
 | `isUncentered`  | boolean | Whether block is not centered (e.g., flowers)  |
 | `preserveAlpha` | boolean | Whether to preserve transparency for TGA files |
+| `rotation`      | object  | Overrides how the block's states rotate it (see below) |
+
+##### Rotation override
+
+By default a block is rotated using the built-in state mapping. `rotation` replaces that mapping for this block: `key` is the block state to read, and `values` maps each state value to `[x, y, z]` degrees. If the state's value isn't listed, the block is not rotated.
+
+```json
+"rotation": {
+    "key": "minecraft:cardinal_direction",
+    "values": { "north": [0, 180, 0], "east": [0, 270, 0], "south": [0, 0, 0], "west": [0, 90, 0] }
+}
+```
 
 #### Type: "unit"
 

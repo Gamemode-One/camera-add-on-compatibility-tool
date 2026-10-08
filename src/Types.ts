@@ -5,10 +5,17 @@ export interface Variant<E = BlockEntry> {
     entry: E;
 }
 
+/** Overrides the default state-to-rotation mapping: the value of state `key` selects a [x, y, z] rotation in degrees. */
+export interface RotationOverride {
+    key: string;
+    values: Record<string | number, [number, number, number]>;
+}
+
 export interface BlockTypeEntry {
     type: "unit";
     textures: Record<string, string>;
     preserveAlpha?: boolean;
+    rotation?: RotationOverride;
     variants?: Variant[];
 }
 
@@ -18,6 +25,7 @@ export interface ModelTypeEntry {
     geometry: string;
     preserveAlpha?: boolean;
     isUncentered?: boolean;
+    rotation?: RotationOverride;
     variants?: Variant<ModelTypeEntry>[];
 }
 
