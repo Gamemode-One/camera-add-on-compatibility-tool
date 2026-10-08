@@ -10,8 +10,10 @@ export default class ConvertMinecraftPacks {
     private rpDir: string;
     private bpDir: string | null;
     private outputDir: string;
+    private copyAllAssets: boolean;
 
-    constructor(rpPath: string, outputPath: string, bpPath?: string) {
+    constructor(rpPath: string, outputPath: string, bpPath?: string, copyAllAssets = false) {
+        this.copyAllAssets = copyAllAssets;
         this.rpDir = path.resolve(rpPath);
         this.bpDir = bpPath ? path.resolve(bpPath) : null;
         this.outputDir = path.resolve(outputPath);
@@ -111,6 +113,27 @@ export default class ConvertMinecraftPacks {
         return true;
     }
 
+    /** Copies every file under `<rp>/<subdir>` matching `pattern`, preserving relative paths. Returns the number copied. */
+    private copyAllFiles(subdir: string, pattern: RegExp): number {
+        const srcRoot = path.join(this.rpDir, subdir);
+        if (!fs.existsSync(srcRoot)) return 0;
+
+        let copied = 0;
+        const walk = (dir: string) => {
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+                const srcPath = path.join(dir, entry.name);
+                if (entry.isDirectory()) {
+                    walk(srcPath);
+                } else if (pattern.test(entry.name)) {
+                    const dest = path.join(this.outputDir, path.relative(this.rpDir, srcPath));
+                    if (ConvertMinecraftPacks.copyFile(srcPath, dest)) copied++;
+                }
+            }
+        };
+        walk(srcRoot);
+        return copied;
+    }
+
     async run(): Promise<void> {
         if (!fs.existsSync(this.rpDir)) {
             console.error(`Error: Resource pack path does not exist: ${this.rpDir}`);
@@ -195,6 +218,11 @@ export default class ConvertMinecraftPacks {
             }
             console.log(`  textures: ${texturesCopied}/${textureReferences.size}`);
 
+            if (this.copyAllAssets) {
+                console.log(`\nCopying all textures…`);
+                console.log(`  textures: ${this.copyAllFiles("textures", /\.(png|tga)$/i)}`);
+            }
+
             // Copy referenced geometries
             console.log(`\nCopying geometries…`);
             const geometryReferences = ConvertMinecraftPacks.collectGeometryReferences(blocks, entities);
@@ -257,6 +285,12 @@ export default class ConvertMinecraftPacks {
             }
             console.log(`  geometries: ${geometriesCopied}`);
 
+            if (this.copyAllAssets) {
+                console.log(`
+Copying all models…`);
+                console.log(`  models: ${this.copyAllFiles("models", /\.json$/i)}`);
+            }
+
             console.log(`\nOutput: ${this.outputDir}`);
             console.log(`Done at ${Utils.now()}.`);
         } catch (err: any) {
@@ -266,15 +300,18 @@ export default class ConvertMinecraftPacks {
     }
 
     static async main() {
-        const args = process.argv.slice(2);
+        const rawArgs = process.argv.slice(2);
+        const copyAllAssets = rawArgs.includes("--all-assets");
+        const args = rawArgs.filter((arg) => arg !== "--all-assets");
 
         if (args.length < 2) {
             console.error(
-                "Usage: npm run convert-minecraft-pack <resource-pack-path> [behavior-pack-path] <output-path>",
+                "Usage: npm run convert-minecraft-pack <resource-pack-path> [behavior-pack-path] <output-path> [--all-assets]",
             );
             console.error("  resource-pack-path:  Path to the resource pack");
             console.error("  behavior-pack-path:  (Optional) Path to the behavior pack");
             console.error("  output-path:         Output directory for silverpack");
+            console.error("  --all-assets:      Copy every texture and model in the pack, not just those referenced");
             process.exit(1);
         }
 
@@ -289,7 +326,7 @@ export default class ConvertMinecraftPacks {
             outputPath = args[2];
         }
 
-        const instance = new ConvertMinecraftPacks(rpPath, outputPath, bpPath);
+        const instance = new ConvertMinecraftPacks(rpPath, outputPath, bpPath, copyAllAssets);
         await instance.run();
     }
 }
