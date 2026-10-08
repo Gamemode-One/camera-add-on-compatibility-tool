@@ -149,8 +149,8 @@ function flipXRotation(r: Vec3): Vec3 {
 }
 
 const FACE_MAP: Record<string, keyof CubeEntry["faces"]> = {
-    north: "South",
-    south: "North",
+    north: "North",
+    south: "South",
     east: "East",
     west: "West",
     up: "Up",
