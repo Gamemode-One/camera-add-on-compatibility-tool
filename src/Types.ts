@@ -7,8 +7,8 @@ export interface Variant<E = BlockEntry> {
 
 /** Overrides the default state-to-rotation mapping: the value of state `key` selects a [x, y, z] rotation in degrees. */
 export interface RotationOverride {
-    key: string;
-    values: Record<string | number, [number, number, number]>;
+    key?: string;
+    values?: Record<string | number, [number, number, number]>;
 }
 
 export interface BlockTypeEntry {
