@@ -31,34 +31,16 @@ export default class ConvertMinecraftPacks {
             }
         };
 
-        for (const block of Object.values(blocks)) {
-            if (block.type === "unit") {
-                const blockTextures = block.textures as any;
-                if (typeof blockTextures === "string") {
-                    addTexture(blockTextures);
-                } else if (typeof blockTextures === "object") {
-                    for (const texture of Object.values(blockTextures ?? {})) {
-                        addTexture(texture as string);
-                    }
-                }
-            } else if (block.type === "model") {
-                addTexture(block.texture);
-            }
+        const addEntry = (entry: BlockEntry) => {
+            if (entry.type === "model") return addTexture(entry.texture);
+            const texture = Utils.unitTexture(entry);
+            if (typeof texture === "string") addTexture(texture);
+            else for (const face of Object.values(texture ?? {})) addTexture(face);
+        };
 
-            for (const variant of block.variants ?? []) {
-                const entry = variant.entry as any;
-                if (entry.type === "unit") {
-                    if (typeof entry.textures === "string") {
-                        addTexture(entry.textures);
-                    } else if (typeof entry.textures === "object") {
-                        for (const texture of Object.values(entry.textures ?? {})) {
-                            addTexture(texture as string);
-                        }
-                    }
-                } else if (entry.type === "model") {
-                    addTexture(entry.texture);
-                }
-            }
+        for (const block of Object.values(blocks)) {
+            addEntry(block);
+            for (const variant of block.variants ?? []) addEntry(variant.entry);
         }
 
         for (const entity of Object.values(entities)) {
@@ -169,6 +151,8 @@ export default class ConvertMinecraftPacks {
             const entityDefPath = path.join(defsDir, "entities.json");
 
             fs.mkdirSync(defsDir, { recursive: true });
+            // Definitions use `texture` for units, collapsed to a single path where every face matches
+            Utils.normalizeUnitTextures(blocks);
             fs.writeFileSync(blockDefPath, JSON.stringify(blocks, null, 2));
             fs.writeFileSync(entityDefPath, JSON.stringify(entities, null, 2));
 

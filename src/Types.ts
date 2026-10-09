@@ -11,9 +11,15 @@ export interface RotationOverride {
     values?: Record<string | number, [number, number, number]>;
 }
 
+/** One texture for every face, or a per-face map keyed by Direction (Up, Down, North, South, East, West) */
+export type UnitTexture = string | Record<string, string>;
+
 export interface BlockTypeEntry {
     type: "unit";
-    textures: Record<string, string>;
+    /** Written to definitions and compiled blobs; see Utils.normalizeUnitTextures */
+    texture?: UnitTexture;
+    /** @deprecated Legacy key, still accepted when compiling and normalized to `texture`. Builders also use it internally. */
+    textures?: UnitTexture;
     preserveAlpha?: boolean;
     rotation?: RotationOverride;
     variants?: Variant[];

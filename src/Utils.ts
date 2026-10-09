@@ -1,9 +1,61 @@
 import fs from "fs";
 import path from "path";
-import { type BlockEntry, type EntityEntry, type PropertyValue } from "./Types.ts";
+import { type BlockEntry, type EntityEntry, type PropertyValue, type UnitTexture } from "./Types.ts";
 import { BP_BLOB_DIR, VANILLA_RP_DIR } from "./Data.ts";
 
+const UnitFaces = ["Up", "Down", "North", "South", "East", "West"] as const;
+
 export default class Utils {
+    /** A unit block's texture: `texture`, or the legacy `textures` key older silverpacks use */
+    static unitTexture(entry: BlockEntry): UnitTexture | undefined {
+        return entry.type === "unit" ? (entry.texture ?? entry.textures) : undefined;
+    }
+
+    /**
+     * Puts unit blocks into their output form: the texture under `texture` (accepting the legacy `textures` key),
+     * and a single path when all six faces share one texture, e.g. `"texture": "textures/blocks/concrete_orange"`.
+     * Applies to variants too.
+     */
+    static normalizeUnitTextures(blocks: Record<string, BlockEntry>): void {
+        const normalize = (entry: BlockEntry) => {
+            if (entry.type !== "unit") return;
+            const texture = Utils.unitTexture(entry);
+            delete entry.textures;
+            if (texture === undefined) return;
+
+            if (typeof texture === "object") {
+                const first = texture[UnitFaces[0]];
+                const uniform =
+                    first !== undefined && Object.keys(texture).length === UnitFaces.length && UnitFaces.every((face) => texture[face] === first);
+                entry.texture = uniform ? first : texture;
+            } else {
+                entry.texture = texture;
+            }
+        };
+
+        for (const block of Object.values(blocks)) {
+            normalize(block);
+            for (const variant of block.variants ?? []) normalize(variant.entry);
+        }
+    }
+
+    /** Renames a loaded entry's legacy `textures` (and its variants') to `texture`, so packs using either key merge */
+    private static renameLegacyTextures<T extends BlockEntry>(entry: T): T {
+        if (entry.type === "unit" && entry.textures !== undefined) {
+            entry.texture ??= entry.textures;
+            delete entry.textures;
+        }
+        for (const variant of entry.variants ?? []) Utils.renameLegacyTextures(variant.entry);
+        return entry;
+    }
+
+    /** Expands a single-path unit texture to all six faces, so a per-face override merges into it rather than replacing it */
+    private static expandTexture<T extends BlockEntry>(entry: T): T {
+        if (entry.type !== "unit" || typeof entry.texture !== "string") return entry;
+        const texture = entry.texture;
+        return { ...entry, texture: Object.fromEntries(UnitFaces.map((face) => [face, texture])) };
+    }
+
     static now(): string {
         return new Date().toLocaleTimeString();
     }
@@ -61,34 +113,16 @@ export default class Utils {
             if (texture) textures.add(texture);
         };
 
-        for (const block of Object.values(blocks)) {
-            if (block.type === "unit") {
-                const blockTextures = block.textures as any;
-                if (typeof blockTextures === "string") {
-                    addTexture(blockTextures);
-                } else if (typeof blockTextures === "object") {
-                    for (const texture of Object.values(blockTextures ?? {})) {
-                        addTexture(texture as string);
-                    }
-                }
-            } else if (block.type === "model") {
-                addTexture(block.texture);
-            }
+        const addEntry = (entry: BlockEntry) => {
+            if (entry.type === "model") return addTexture(entry.texture);
+            const texture = Utils.unitTexture(entry);
+            if (typeof texture === "string") addTexture(texture);
+            else for (const face of Object.values(texture ?? {})) addTexture(face);
+        };
 
-            for (const variant of block.variants ?? []) {
-                const entry = variant.entry as any;
-                if (entry.type === "unit") {
-                    if (typeof entry.textures === "string") {
-                        addTexture(entry.textures);
-                    } else if (typeof entry.textures === "object") {
-                        for (const texture of Object.values(entry.textures ?? {})) {
-                            addTexture(texture as string);
-                        }
-                    }
-                } else if (entry.type === "model") {
-                    addTexture(entry.texture);
-                }
-            }
+        for (const block of Object.values(blocks)) {
+            addEntry(block);
+            for (const variant of block.variants ?? []) addEntry(variant.entry);
         }
 
         for (const entity of Object.values(entities)) {
@@ -116,8 +150,11 @@ export default class Utils {
 
             if (fs.existsSync(blockDefPath)) {
                 const loadedBlocks: Record<string, BlockEntry> = JSON.parse(fs.readFileSync(blockDefPath, "utf-8"));
-                for (const [key, value] of Object.entries(loadedBlocks)) {
-                    blocks[key] = blocks[key] ? Utils.deepMerge(blocks[key], value) : value;
+                for (const [key, loaded] of Object.entries(loadedBlocks)) {
+                    const value = Utils.renameLegacyTextures(loaded);
+                    const base = blocks[key];
+                    const perFaceOverride = value.type === "unit" && typeof value.texture === "object";
+                    blocks[key] = base ? Utils.deepMerge(perFaceOverride ? Utils.expandTexture(base) : base, value) : value;
                 }
             }
 
@@ -131,6 +168,8 @@ export default class Utils {
 
         Utils.foldVariantKeys(blocks, "block");
         Utils.foldVariantKeys(entities, "entity");
+        // Compiled output always uses `texture`, collapsed to a single path where every face matches
+        Utils.normalizeUnitTextures(blocks);
 
         return { blocks, entities };
     }
