@@ -18,6 +18,31 @@ function encodePixel(pixel: Pixel, includeAlpha: boolean): string {
     return rgb + base64Chars[Math.round((pixel[3] ?? 1) * 63)];
 }
 
+/**
+ * Encodes pixels as a palette plus fixed-width indices (1 char for <=64 colors, 2 for <=4096),
+ * falling back to raw per-pixel encoding when the palette would not make the output smaller.
+ */
+function encodePalette(encoded: string[]): { pixels: string; palette?: string; colorCount: number } {
+    const raw = encoded.join("");
+    const indexOf = new Map<string, number>();
+    for (const e of encoded) if (!indexOf.has(e)) indexOf.set(e, indexOf.size);
+
+    const colorCount = indexOf.size;
+    if (colorCount > 4096) return { pixels: raw, colorCount };
+
+    const indexWidth = colorCount <= 64 ? 1 : 2;
+    const palette = [...indexOf.keys()].join("");
+    const indices = encoded
+        .map((e) => {
+            const i = indexOf.get(e)!;
+            return indexWidth === 1 ? base64Chars[i] : base64Chars[i >> 6] + base64Chars[i & 63];
+        })
+        .join("");
+
+    if (palette.length + indices.length >= raw.length) return { pixels: raw, colorCount };
+    return { pixels: indices, palette, colorCount };
+}
+
 // ── PNG parsing ───────────────────────────────────────────────────────────────
 
 function parsePng(filePath: string): { pixels: Pixels; width: number; height: number } {
@@ -188,6 +213,7 @@ export function generateTextures(texturesDirs: string[], textureKeys?: string[])
     const output: Record<string, TextureEntry> = {};
     let processed = 0,
         missing = 0;
+    const largePalettes: { key: string; colorCount: number; palette: boolean }[] = [];
 
     // If no specific keys provided, discover all textures in the directories
     let keysToProcess: string[] = textureKeys || [];
@@ -222,13 +248,13 @@ export function generateTextures(texturesDirs: string[], textureKeys?: string[])
         const { pixels, width, height } = parsed;
         const hasAlpha = format === "tga" || pixels.some((row) => row.some((p) => (p[3] ?? 1) < 1));
         const outFormat: TextureFormat = format === "tga" ? "tga" : hasAlpha ? "rgba" : "rgb";
+        const encoded = pixels.flat().map((p) => encodePixel(p, hasAlpha));
+        const { colorCount, ...encodedPixels } = encodePalette(encoded);
+        if (colorCount >= 64) largePalettes.push({ key, colorCount, palette: encodedPixels.palette !== undefined });
         output[key] = {
+            ...encodedPixels,
             width,
             height,
-            pixels: pixels
-                .flat()
-                .map((p) => encodePixel(p, hasAlpha))
-                .join(""),
             format: outFormat,
             uvScale: 1.0,
         };
@@ -237,5 +263,11 @@ export function generateTextures(texturesDirs: string[], textureKeys?: string[])
 
     if (missing > 0) console.warn(`  [textures] ${missing} file(s) not found in textures/`);
     console.log(`  [textures] ${processed} processed`);
+    if (largePalettes.length > 0) {
+        console.log(`  [textures] ${largePalettes.length} texture(s) with 64+ colors:`);
+        for (const { key, colorCount, palette } of largePalettes.sort((a, b) => b.colorCount - a.colorCount)) {
+            console.log(`    ${key}: ${colorCount} colors (${palette ? "palette" : "raw"})`);
+        }
+    }
     return output;
 }

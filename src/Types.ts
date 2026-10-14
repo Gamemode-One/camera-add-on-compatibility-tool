@@ -63,7 +63,10 @@ export type TextureFormat = "rgb" | "rgba" | "tga";
 export interface TextureEntry {
     width: number;
     height: number;
+    /** Raw per-pixel colors, or fixed-width palette indices when `palette` is set. */
     pixels: string;
+    /** Concatenated encoded colors that `pixels` indexes into. */
+    palette?: string;
     format: TextureFormat;
     uvScale: number;
 }
