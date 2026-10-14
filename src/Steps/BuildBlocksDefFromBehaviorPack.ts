@@ -153,12 +153,15 @@ export function buildBlocksFromBehaviorPack(bpDir: string, rpDir: string): Recor
             }
 
             const identifier = description.identifier;
-            const geometryId = components?.["minecraft:geometry"];
+            const rawGeometry = components?.["minecraft:geometry"];
             const materialInstances = components?.["minecraft:material_instances"];
 
-            if (!geometryId || !materialInstances) {
+            if (!rawGeometry || !materialInstances) {
                 return;
             }
+
+            const geometryId = typeof rawGeometry === "string" ? rawGeometry : rawGeometry.identifier;
+            if (!geometryId) return;
 
             const isFullBlock = geometryId === "minecraft:geometry.full_block";
 
