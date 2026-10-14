@@ -36,11 +36,15 @@ With both resource pack and behavior pack:
 npm run convert-minecraft-pack "./my_resource_pack" "./my_behavior_pack" "./output/silverpack"
 ```
 
-## Step 2: Adjust Silverpack Definitions
+## Step 2: Manually Adjust Silverpack 
 
-In the previous step, the tool generated a Silverpack based on your resource pack and behavior pack. However, manual adjustments may still be necessary. When converting from a resource pack, it generates definitions based on the "default" texture and geometry of an entity. When converting from a behavior pack, it extracts blocks from the `minecraft:geometry` and `minecraft:material_instances` components. If a block or entity has variants (visual changes based on state or properties), you will need to manually define them in `definitions/blocks.json` and `definitions/entities.json` files in your Silverpack. You will also need to manually copy the assets used by the variants into the Silverpack.
+In the previous step, the tool generated a Silverpack based on your resource pack and behavior pack. However, manual adjustments may still be necessary. When converting from a resource pack, it generates definitions based on the "default" texture and geometry of an entity. When converting from a behavior pack, it extracts blocks from the `minecraft:geometry` and `minecraft:material_instances` components. 
+
+If a block or entity has variants (visual changes based on state or properties), you will need to manually define them in `definitions/blocks.json` and `definitions/entities.json` files in your Silverpack. You will also need to manually copy the assets used by the variants into the Silverpack.
 
 You can reference the [Format Guide](docs/format.md) for detailed information on how to structure these definition files.
+
+You may also need to adjust the pose of your entity models. Because animations are not supported, entities will appear in their default pose, which may appear awkward
 
 ## Step 3: Compile Your Silverpack to an `.mcfunction` File
 

@@ -11,7 +11,7 @@ interface SkippedItem {
 let skippedEntities: SkippedItem[] = [];
 
 function normalizeGeometry(id: string): string {
-    return id.replace(/^(minecraft:|geometry\.)/, "");
+    return id.replace(/^minecraft:/, "");
 }
 
 function stripJsonComments(content: string): string {

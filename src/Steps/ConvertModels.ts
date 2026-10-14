@@ -14,10 +14,10 @@ const _mat4 = new THREE.Matrix4();
 const _vec = new THREE.Vector3();
 
 /** Minecraft Bedrock Euler angles (degrees) → THREE.Quaternion.
- *  Convention: ZYX intrinsic, matching Blockbench. */
+ *  Bedrock rotates in ZYX order, but its X and Z angles have the opposite sign to a standard right-handed rotation. */
 function degToQuat(deg: Vec3, target: THREE.Quaternion = _quat): THREE.Quaternion {
     const toRad = THREE.MathUtils.degToRad;
-    _euler.set(toRad(deg[0]), toRad(deg[1]), toRad(deg[2]), "ZYX");
+    _euler.set(-toRad(deg[0]), toRad(deg[1]), -toRad(deg[2]), "ZYX");
     return target.setFromEuler(_euler);
 }
 
@@ -26,9 +26,9 @@ function quatToEuler(q: THREE.Quaternion): Vec3 {
     const toDeg = THREE.MathUtils.radToDeg;
     _euler.setFromQuaternion(q, "ZYX");
     return [
-        parseFloat(toDeg(_euler.x).toFixed(4)),
+        parseFloat((-toDeg(_euler.x)).toFixed(4)),
         parseFloat(toDeg(_euler.y).toFixed(4)),
-        parseFloat(toDeg(_euler.z).toFixed(4)),
+        parseFloat((-toDeg(_euler.z)).toFixed(4)),
     ];
 }
 
@@ -85,19 +85,46 @@ function composeRotations(
 // Box UV layout for cube size [W, H, D] at UV offset [u0, v0]:
 //   Up:    (u0+D,       v0),     W×D
 //   Down:  (u0+D+W,     v0),     W×D
-//   West:  (u0,         v0+D),   D×H
+//   East:  (u0,         v0+D),   D×H
 //   North: (u0+D,       v0+D),   W×H
-//   East:  (u0+D+W,     v0+D),   D×H
+//   West:  (u0+D+W,     v0+D),   D×H
 //   South: (u0+D+W+D,   v0+D),   W×H
 function boxUVToFaces(u0: number, v0: number, W: number, H: number, D: number): CubeEntry["faces"] {
     return {
         Up: [u0 + D, v0, W, D],
         Down: [u0 + D + W, v0, W, D],
-        West: [u0, v0 + D, D, H],
+        East: [u0, v0 + D, D, H],
         North: [u0 + D, v0 + D, W, H],
-        East: [u0 + D + W, v0 + D, D, H],
+        West: [u0 + D + W, v0 + D, D, H],
         South: [u0 + D + W + D, v0 + D, W, H],
     };
+}
+
+function flipFacesHorizontally(faces: CubeEntry["faces"]): void {
+    for (const key of Object.keys(faces) as (keyof typeof faces)[]) {
+        const faceUV = faces[key];
+        if (faceUV) {
+            faceUV[0] += faceUV[2];
+            faceUV[2] = -faceUV[2];
+        }
+    }
+}
+
+/** Box UV layout; a mirrored box swaps its East/West rects and flips every face horizontally. */
+export function boxUVFaces(
+    u0: number,
+    v0: number,
+    W: number,
+    H: number,
+    D: number,
+    mirror: boolean,
+): CubeEntry["faces"] {
+    const faces = boxUVToFaces(u0, v0, W, H, D);
+    if (mirror) {
+        [faces.East, faces.West] = [faces.West, faces.East];
+        flipFacesHorizontally(faces);
+    }
+    return faces;
 }
 
 // Minecraft's model format stores origin/pivot/rotation with the X axis flipped
@@ -122,16 +149,16 @@ function flipXRotation(r: Vec3): Vec3 {
 }
 
 const FACE_MAP: Record<string, keyof CubeEntry["faces"]> = {
-    north: "South",
-    south: "North",
-    east: "West",
-    west: "East",
+    north: "North",
+    south: "South",
+    east: "East",
+    west: "West",
     up: "Up",
     down: "Down",
 };
 
 function perFaceUVToFaces(
-    uvObj: Record<string, { uv: [number, number]; uv_size?: [number, number] }>,
+    uvObj: Record<string, { uv: [number, number]; uv_size?: [number, number]; uv_rotation?: number }>,
 ): CubeEntry["faces"] {
     const faces: CubeEntry["faces"] = {};
     for (const [key, label] of Object.entries(FACE_MAP)) {
@@ -139,7 +166,8 @@ function perFaceUVToFaces(
         if (!face) continue;
         const [u, v] = face.uv;
         const [w, h] = face.uv_size ?? [1, 1];
-        faces[label] = [u, v, w, h] as FaceUV;
+        const rotation = (((Math.round((face.uv_rotation ?? 0) / 90) * 90) % 360) + 360) % 360;
+        faces[label] = (rotation ? [u, v, w, h, rotation] : [u, v, w, h]) as FaceUV;
     }
     return faces;
 }
@@ -199,8 +227,8 @@ function extractCubes(bones: any[]): CubeEntry[] {
         const chain = getHierarchyChain(bone);
         let bakedPivot = bonePivot;
 
-        // Transform pivot through each ancestor's rotation and pivot
-        for (let i = 0; i < chain.length - 1; i++) {
+        // Transform pivot through each ancestor's rotation and pivot, nearest parent first
+        for (let i = chain.length - 2; i >= 0; i--) {
             const ancestor = chain[i];
             const ancestorPivot: Vec3 = Array.isArray(ancestor.pivot) ? ancestor.pivot : [0, 0, 0];
             const rawRot: Vec3 = Array.isArray(ancestor.rotation) ? ancestor.rotation : [0, 0, 0];
@@ -266,20 +294,13 @@ function extractCubes(bones: any[]): CubeEntry[] {
                 ],
             ];
 
-            const faces = Array.isArray(cube.uv)
-                ? boxUVToFaces(cube.uv[0], cube.uv[1], sx, sy, sz)
-                : cube.uv && typeof cube.uv === "object"
-                  ? perFaceUVToFaces(cube.uv)
-                  : {};
-
-            if (cube.mirror ?? bone.mirror) {
-                for (const key of Object.keys(faces) as (keyof typeof faces)[]) {
-                    const faceUV = faces[key];
-                    if (faceUV) {
-                        faceUV[0] += faceUV[2];
-                        faceUV[2] = -faceUV[2];
-                    }
-                }
+            const mirror = !!(cube.mirror ?? bone.mirror);
+            let faces: CubeEntry["faces"];
+            if (Array.isArray(cube.uv)) {
+                faces = boxUVFaces(cube.uv[0], cube.uv[1], sx, sy, sz, mirror);
+            } else {
+                faces = cube.uv && typeof cube.uv === "object" ? perFaceUVToFaces(cube.uv) : {};
+                if (mirror) flipFacesHorizontally(faces);
             }
 
             const entry: CubeEntry = { volume, faces };
@@ -323,7 +344,7 @@ interface RawGeo {
 }
 
 function stripNamespace(id: string): string {
-    return id.replace(/^(minecraft:|geometry\.)/, "");
+    return id.replace(/^minecraft:/, "");
 }
 
 function parseGeoFile(filePath: string, raw: Record<string, RawGeo>): void {
@@ -420,6 +441,10 @@ function scanGeoFiles(dir: string): string[] {
 
 export function generateModels(modelsDirs: string[], allowedModels?: Set<string>): Record<string, GeoEntry> {
     const geoFiles = modelsDirs.filter((d) => fs.existsSync(d)).flatMap((d) => scanGeoFiles(d));
+    return generateModelsFromFiles(geoFiles, allowedModels);
+}
+
+export function generateModelsFromFiles(geoFiles: string[], allowedModels?: Set<string>): Record<string, GeoEntry> {
     const raw: Record<string, RawGeo> = {};
     for (const file of geoFiles) parseGeoFile(file, raw);
 

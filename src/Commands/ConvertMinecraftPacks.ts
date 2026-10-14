@@ -10,8 +10,10 @@ export default class ConvertMinecraftPacks {
     private rpDir: string;
     private bpDir: string | null;
     private outputDir: string;
+    private copyAllAssets: boolean;
 
-    constructor(rpPath: string, outputPath: string, bpPath?: string) {
+    constructor(rpPath: string, outputPath: string, bpPath?: string, copyAllAssets = false) {
+        this.copyAllAssets = copyAllAssets;
         this.rpDir = path.resolve(rpPath);
         this.bpDir = bpPath ? path.resolve(bpPath) : null;
         this.outputDir = path.resolve(outputPath);
@@ -29,34 +31,16 @@ export default class ConvertMinecraftPacks {
             }
         };
 
-        for (const block of Object.values(blocks)) {
-            if (block.type === "unit") {
-                const blockTextures = block.textures as any;
-                if (typeof blockTextures === "string") {
-                    addTexture(blockTextures);
-                } else if (typeof blockTextures === "object") {
-                    for (const texture of Object.values(blockTextures ?? {})) {
-                        addTexture(texture as string);
-                    }
-                }
-            } else if (block.type === "model") {
-                addTexture(block.texture);
-            }
+        const addEntry = (entry: BlockEntry) => {
+            if (entry.type === "model") return addTexture(entry.texture);
+            const texture = Utils.unitTexture(entry);
+            if (typeof texture === "string") addTexture(texture);
+            else for (const face of Object.values(texture ?? {})) addTexture(face);
+        };
 
-            for (const variant of block.variants ?? []) {
-                const entry = variant.entry as any;
-                if (entry.type === "unit") {
-                    if (typeof entry.textures === "string") {
-                        addTexture(entry.textures);
-                    } else if (typeof entry.textures === "object") {
-                        for (const texture of Object.values(entry.textures ?? {})) {
-                            addTexture(texture as string);
-                        }
-                    }
-                } else if (entry.type === "model") {
-                    addTexture(entry.texture);
-                }
-            }
+        for (const block of Object.values(blocks)) {
+            addEntry(block);
+            for (const variant of block.variants ?? []) addEntry(variant.entry);
         }
 
         for (const entity of Object.values(entities)) {
@@ -111,6 +95,27 @@ export default class ConvertMinecraftPacks {
         return true;
     }
 
+    /** Copies every file under `<rp>/<subdir>` matching `pattern`, preserving relative paths. Returns the number copied. */
+    private copyAllFiles(subdir: string, pattern: RegExp): number {
+        const srcRoot = path.join(this.rpDir, subdir);
+        if (!fs.existsSync(srcRoot)) return 0;
+
+        let copied = 0;
+        const walk = (dir: string) => {
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+                const srcPath = path.join(dir, entry.name);
+                if (entry.isDirectory()) {
+                    walk(srcPath);
+                } else if (pattern.test(entry.name)) {
+                    const dest = path.join(this.outputDir, path.relative(this.rpDir, srcPath));
+                    if (ConvertMinecraftPacks.copyFile(srcPath, dest)) copied++;
+                }
+            }
+        };
+        walk(srcRoot);
+        return copied;
+    }
+
     async run(): Promise<void> {
         if (!fs.existsSync(this.rpDir)) {
             console.error(`Error: Resource pack path does not exist: ${this.rpDir}`);
@@ -146,6 +151,8 @@ export default class ConvertMinecraftPacks {
             const entityDefPath = path.join(defsDir, "entities.json");
 
             fs.mkdirSync(defsDir, { recursive: true });
+            // Definitions use `texture` for units, collapsed to a single path where every face matches
+            Utils.normalizeUnitTextures(blocks);
             fs.writeFileSync(blockDefPath, JSON.stringify(blocks, null, 2));
             fs.writeFileSync(entityDefPath, JSON.stringify(entities, null, 2));
 
@@ -195,6 +202,11 @@ export default class ConvertMinecraftPacks {
             }
             console.log(`  textures: ${texturesCopied}/${textureReferences.size}`);
 
+            if (this.copyAllAssets) {
+                console.log(`\nCopying all textures…`);
+                console.log(`  textures: ${this.copyAllFiles("textures", /\.(png|tga)$/i)}`);
+            }
+
             // Copy referenced geometries
             console.log(`\nCopying geometries…`);
             const geometryReferences = ConvertMinecraftPacks.collectGeometryReferences(blocks, entities);
@@ -221,10 +233,16 @@ export default class ConvertMinecraftPacks {
                                     for (const geo of geometryList) {
                                         const identifier = geo.description?.identifier;
                                         if (identifier) {
-                                            const stripped = identifier.replace(/^(minecraft:|geometry\.)/, "");
+                                            const stripped = identifier.replace(/^minecraft:/, "");
                                             fileGeometries.add(stripped);
                                         }
                                     }
+                                }
+
+                                // Old format: top-level "geometry.<id>" or "geometry.<id>:<parent>" keys
+                                for (const key of Object.keys(geoFile)) {
+                                    if (!key.startsWith("geometry.")) continue;
+                                    fileGeometries.add(key.split(":")[0]);
                                 }
 
                                 let shouldCopy = false;
@@ -251,6 +269,12 @@ export default class ConvertMinecraftPacks {
             }
             console.log(`  geometries: ${geometriesCopied}`);
 
+            if (this.copyAllAssets) {
+                console.log(`
+Copying all models…`);
+                console.log(`  models: ${this.copyAllFiles("models", /\.json$/i)}`);
+            }
+
             console.log(`\nOutput: ${this.outputDir}`);
             console.log(`Done at ${Utils.now()}.`);
         } catch (err: any) {
@@ -260,15 +284,18 @@ export default class ConvertMinecraftPacks {
     }
 
     static async main() {
-        const args = process.argv.slice(2);
+        const rawArgs = process.argv.slice(2);
+        const copyAllAssets = rawArgs.includes("--all-assets");
+        const args = rawArgs.filter((arg) => arg !== "--all-assets");
 
         if (args.length < 2) {
             console.error(
-                "Usage: npm run convert-minecraft-pack <resource-pack-path> [behavior-pack-path] <output-path>",
+                "Usage: npm run convert-minecraft-pack <resource-pack-path> [behavior-pack-path] <output-path> [--all-assets]",
             );
             console.error("  resource-pack-path:  Path to the resource pack");
             console.error("  behavior-pack-path:  (Optional) Path to the behavior pack");
             console.error("  output-path:         Output directory for silverpack");
+            console.error("  --all-assets:      Copy every texture and model in the pack, not just those referenced");
             process.exit(1);
         }
 
@@ -283,7 +310,7 @@ export default class ConvertMinecraftPacks {
             outputPath = args[2];
         }
 
-        const instance = new ConvertMinecraftPacks(rpPath, outputPath, bpPath);
+        const instance = new ConvertMinecraftPacks(rpPath, outputPath, bpPath, copyAllAssets);
         await instance.run();
     }
 }

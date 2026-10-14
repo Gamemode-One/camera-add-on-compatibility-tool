@@ -109,7 +109,8 @@ function parseVariantKey(key: string): { baseId: string; match: Record<string, P
     return { baseId, match: properties };
 }
 
-function inferTextureFromUnitFaces(textures: Record<string, string>): string | undefined {
+function inferTextureFromUnitFaces(textures: string | Record<string, string>): string | undefined {
+    if (typeof textures === "string") return textures;
     for (const face of FACE_PRIORITY) {
         const tex = textures[face];
         if (typeof tex === "string" && tex.length > 0) return tex;
@@ -130,7 +131,8 @@ function completeModelEntry(base: BlockEntry | undefined, merged: BlockEntry, id
         if (base?.type === "model") {
             model.texture = base.texture;
         } else if (base?.type === "unit") {
-            const inherited = inferTextureFromUnitFaces(base.textures);
+            const unitTexture = Utils.unitTexture(base);
+            const inherited = unitTexture && inferTextureFromUnitFaces(unitTexture);
             if (inherited) model.texture = inherited;
         }
     }
@@ -211,7 +213,7 @@ export function buildBlocksFromResourcePack(rpDir: string): Record<string, Block
     for (const key of new Set([...Object.keys(generated), ...Object.keys(plainOverrides)])) {
         const merged = Utils.mergeEntry(generated[key], plainOverrides[key]);
         if (merged === undefined) continue;
-        if (merged.type === "unit" && !merged.textures) {
+        if (merged.type === "unit" && !Utils.unitTexture(merged)) {
             console.warn(
                 `  [blocks] Override for "${key}" is type "unit" but has no base or textures to inherit from, skipping`,
             );

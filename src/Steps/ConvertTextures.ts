@@ -173,9 +173,9 @@ function downscale(src: Pixels, srcW: number, srcH: number, outW: number, outH: 
 
 // ── main export ───────────────────────────────────────────────────────────────
 
-/** Find the first matching texture file across multiple directories (injections first). */
+/** Find a matching texture file across multiple directories; later directories override earlier ones. */
 function findTexture(dirs: string[], key: string): { path: string; format: TextureFormat } | null {
-    for (const dir of dirs) {
+    for (const dir of [...dirs].reverse()) {
         const pngPath = path.join(dir, key + ".png");
         if (fs.existsSync(pngPath)) return { path: pngPath, format: "png" };
         const tgaPath = path.join(dir, key + ".tga");
