@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import type { TextureEntry, TextureFormat } from "../Types.ts";
-import PixelCodec from "../PixelCodec.ts";
+import PixelCodec from "../Helpers/PixelCodec.ts";
 
 export default class ConvertTextures {
     /** Find a matching texture file across multiple directories; later directories override earlier ones. */

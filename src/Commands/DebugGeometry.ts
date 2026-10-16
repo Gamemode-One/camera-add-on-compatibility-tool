@@ -10,8 +10,88 @@ const round = (n: number): number => Math.round(n * 10000) / 10000;
 const scale = (v: Vec3): Vec3 => [round(v[0] * 16), round(v[1] * 16), round(v[2] * 16)];
 
 export default class DebugGeometry extends Command {
+    private readonly inputPath: string;
+    private readonly outputPath: string | undefined;
+
+    public constructor() {
+        super({
+            usage: [
+                "Usage: npm run debug-geometry <geometryFile> [outputFile]",
+                "  geometryFile: Path to a .geo.json file",
+                "  outputFile:   Defaults to <geometryFile name>.compiled.geo.json next to the input",
+            ],
+            minPositional: 1,
+        });
+        this.inputPath = path.resolve(this.positional[0]);
+        this.outputPath = this.positional[1] ? path.resolve(this.positional[1]) : undefined;
+    }
+
+    public async run(): Promise<void> {
+        this.requirePath(this.inputPath, "Geometry file", "file");
+
+        const models = ConvertModels.generateModelsFromFiles([this.inputPath]);
+        const ids = Object.keys(models);
+        if (ids.length === 0) this.fail("Error: No geometries found in file");
+
+        const output = {
+            format_version: "1.12.0",
+            "minecraft:geometry": ids.map((id) => this.geoToBedrock(id, models[id])),
+        };
+
+        const outputPath = this.outputPath ?? `${this.inputPath.replace(/(\.geo)?\.json$/, "")}.compiled.geo.json`;
+        fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+        fs.writeFileSync(outputPath, JSON.stringify(output, null, 2));
+
+        console.log(`Done at ${Utils.now()}.`);
+    }
+
+    private geoToBedrock(id: string, geo: GeoEntry) {
+        return {
+            description: {
+                identifier: `geometry.${id}`,
+                texture_width: geo.textureWidth,
+                texture_height: geo.textureHeight,
+            },
+            bones: [{ name: "compiled", pivot: [0, 0, 0], cubes: geo.cubes.map((cube) => this.cubeToBedrock(cube)) }],
+        };
+    }
+
+    private cubeToBedrock(cube: CubeEntry): Record<string, unknown> {
+        const [lo, hi] = cube.volume;
+        const origin = scale([-hi[0], lo[1], lo[2]]);
+        const max = scale([-lo[0], hi[1], hi[2]]);
+        const size: Vec3 = [round(max[0] - origin[0]), round(max[1] - origin[1]), round(max[2] - origin[2])];
+
+        const out: Record<string, unknown> = { origin, size };
+        const box = this.detectBoxUV(cube.faces, size);
+        if (box) {
+            out.uv = [box.u0, box.v0];
+            if (box.mirror) out.mirror = true;
+        } else {
+            out.uv = this.perFaceUV(cube.faces);
+        }
+        if (cube.pivot && cube.rotation) {
+            out.pivot = scale([-cube.pivot[0], cube.pivot[1], cube.pivot[2]]);
+            out.rotation = [cube.rotation[0], round(-cube.rotation[1]), round(-cube.rotation[2])];
+        }
+        return out;
+    }
+
+    private perFaceUV(
+        faces: CubeEntry["faces"]
+    ): Record<string, { uv: [number, number]; uv_size: [number, number]; uv_rotation?: number }> {
+        const uv: Record<string, { uv: [number, number]; uv_size: [number, number]; uv_rotation?: number }> = {};
+        for (const [face, rect] of Object.entries(faces) as [keyof CubeEntry["faces"], FaceUV][]) {
+            const [u, v, w, h, rotation] = rect;
+            const bedrockFace = Utils.directionToBedrock[face];
+            uv[bedrockFace] = { uv: [u, v], uv_size: [w, h] };
+            if (rotation) uv[bedrockFace].uv_rotation = rotation;
+        }
+        return uv;
+    }
+
     /** Recovers `[u0, v0]` (and mirror) if the faces are exactly what ConvertModels.boxUVFaces would produce for this size. */
-    private static detectBoxUV(faces: CubeEntry["faces"], [W, H, D]: Vec3): { u0: number; v0: number; mirror: boolean } | null {
+    private detectBoxUV(faces: CubeEntry["faces"], [W, H, D]: Vec3): { u0: number; v0: number; mirror: boolean } | null {
         const up = faces.Up;
         if (!up) return null;
 
@@ -30,78 +110,6 @@ export default class DebugGeometry extends Command {
             });
         return matches ? { u0, v0, mirror } : null;
     }
-
-    /** Reverses the X mirroring (flipXVolume/flipXPoint/flipXRotation) and block-unit scaling applied by the converter. */
-    private static cubeToBedrock(cube: CubeEntry): Record<string, unknown> {
-        const [lo, hi] = cube.volume;
-        const origin = scale([-hi[0], lo[1], lo[2]]);
-        const max = scale([-lo[0], hi[1], hi[2]]);
-        const size: Vec3 = [round(max[0] - origin[0]), round(max[1] - origin[1]), round(max[2] - origin[2])];
-
-        const out: Record<string, unknown> = { origin, size };
-        const box = DebugGeometry.detectBoxUV(cube.faces, size);
-        if (box) {
-            out.uv = [box.u0, box.v0];
-            if (box.mirror) out.mirror = true;
-        } else {
-            const uv: Record<string, { uv: [number, number]; uv_size: [number, number]; uv_rotation?: number }> = {};
-            for (const [face, rect] of Object.entries(cube.faces) as [keyof CubeEntry["faces"], FaceUV][]) {
-                const [u, v, w, h, rotation] = rect;
-                uv[Utils.directionToBedrock[face]] = { uv: [u, v], uv_size: [w, h] };
-                if (rotation) uv[Utils.directionToBedrock[face]].uv_rotation = rotation;
-            }
-            out.uv = uv;
-        }
-        if (cube.pivot && cube.rotation) {
-            out.pivot = scale([-cube.pivot[0], cube.pivot[1], cube.pivot[2]]);
-            out.rotation = [cube.rotation[0], round(-cube.rotation[1]), round(-cube.rotation[2])];
-        }
-        return out;
-    }
-
-    private static geoToBedrock(id: string, geo: GeoEntry) {
-        return {
-            description: {
-                identifier: `geometry.${id}`,
-                texture_width: geo.textureWidth,
-                texture_height: geo.textureHeight,
-            },
-            bones: [{ name: "compiled", pivot: [0, 0, 0], cubes: geo.cubes.map(DebugGeometry.cubeToBedrock) }],
-        };
-    }
-
-    public static async main() {
-        const [inputArg, outputArg] = Command.parseArgs(
-            [
-                "Usage: npm run debug-geometry <geometryFile> [outputFile]",
-                "  geometryFile: Path to a .geo.json file",
-                "  outputFile:   Defaults to <geometryFile name>.compiled.geo.json next to the input",
-            ],
-            1
-        ).positional;
-
-        const inputPath = path.resolve(inputArg);
-        Command.requirePath(inputPath, "Geometry file", "file");
-
-        await DebugGeometry.guard(async () => {
-            const outputPath = outputArg ? path.resolve(outputArg) : `${inputPath.replace(/(\.geo)?\.json$/, "")}.compiled.geo.json`;
-
-            const models = ConvertModels.generateModelsFromFiles([inputPath]);
-            const ids = Object.keys(models);
-            if (ids.length === 0) {
-                DebugGeometry.fail("Error: No geometries found in file");
-            }
-
-            const output = {
-                format_version: "1.12.0",
-                "minecraft:geometry": ids.map((id) => DebugGeometry.geoToBedrock(id, models[id])),
-            };
-
-            fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-            fs.writeFileSync(outputPath, JSON.stringify(output, null, 2));
-            console.log(`Wrote ${ids.length} geometr${ids.length === 1 ? "y" : "ies"} to ${outputPath}`);
-        });
-    }
 }
 
-DebugGeometry.main();
+await new DebugGeometry().run();

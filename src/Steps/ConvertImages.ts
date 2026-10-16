@@ -1,13 +1,13 @@
 import fs from "fs";
 import path from "path";
 import { PNG } from "pngjs";
-import PixelCodec from "../PixelCodec.ts";
+import PixelCodec from "../Helpers/PixelCodec.ts";
+import { type ImageEntry } from "../Types.ts";
 
 const gridSize = 32;
 
 export default class ConvertImages {
-    /** Resamples an image to a `size` × `size` grid of nearest-neighbour samples, and encodes it */
-    private static toPixelGrid(png: PNG, size: number): { size: number; pixels: string; hasAlpha: boolean } {
+    private static toPixelGrid(png: PNG, size: number): ImageEntry {
         const { width: srcWidth, height: srcHeight, data } = png;
         const raw: [number, number, number, number][] = [];
         let hasAlpha = false;
@@ -26,8 +26,8 @@ export default class ConvertImages {
         return { size, pixels: raw.map((pixel) => PixelCodec.encodePixel(pixel, hasAlpha)).join(""), hasAlpha };
     }
 
-    public static generateImages(imagesDir: string): Record<string, { size: number; pixels: string; hasAlpha: boolean }> {
-        const output: Record<string, { size: number; pixels: string; hasAlpha: boolean }> = {};
+    public static generateImages(imagesDir: string): Record<string, ImageEntry> {
+        const output: Record<string, ImageEntry> = {};
 
         if (!fs.existsSync(imagesDir)) return output;
 

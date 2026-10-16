@@ -3,8 +3,10 @@ import path from "path";
 import {
     type BlockEntry,
     type Direction,
+    type EntityDefinitions,
     type EntityEntry,
     type PropertyValue,
+    type SilverPack,
     type TerrainTextureEntry,
     type UnitTexture,
     type Variant,
@@ -113,6 +115,13 @@ export default class Utils {
         return new Date().toLocaleTimeString();
     }
 
+    /** Entity definitions without `type`, which the compiled output leaves out */
+    public static withoutType(entities: EntityDefinitions): Record<string, object> {
+        return Object.fromEntries(
+            Object.entries(entities).map(([id, entry]) => [id, Object.fromEntries(Object.entries(entry).filter(([key]) => key !== "type"))])
+        );
+    }
+
     /** The message of a thrown value, whether or not it is an Error */
     public static errorMessage(err: unknown): string {
         return err instanceof Error ? err.message : String(err);
@@ -193,9 +202,7 @@ export default class Utils {
         return Array.from(textures);
     }
 
-    public static async loadSilverPacks(
-        silverPackPaths: string[]
-    ): Promise<{ blocks: Record<string, BlockEntry>; entities: Record<string, EntityEntry> }> {
+    public static async loadSilverPacks(silverPackPaths: string[]): Promise<SilverPack> {
         const blocks: Record<string, BlockEntry> = {};
         const entities: Record<string, EntityEntry> = {};
 

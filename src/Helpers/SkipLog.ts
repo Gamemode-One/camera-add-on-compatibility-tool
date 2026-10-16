@@ -1,4 +1,4 @@
-import { type SkipEntry } from "./Types.ts";
+import { type SkipEntry } from "../Types.ts";
 
 /** Records the items a builder left out of its output, with the reason, so they can be listed in the report */
 export default class SkipLog {

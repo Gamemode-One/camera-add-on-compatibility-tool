@@ -1,5 +1,14 @@
 export type PropertyValue = string | number | boolean;
 
+/** What a command accepts from the command line */
+export interface CommandSpec {
+    /** Printed when too few positional arguments are given */
+    usage: string[];
+    minPositional: number;
+    /** Flags to recognise, e.g. `--all-assets`; they are kept out of the positional arguments */
+    flags?: string[];
+}
+
 /** An item a builder left out of the output, and why */
 export interface SkipEntry {
     id: string;
@@ -50,6 +59,23 @@ export interface ModelTypeEntry {
 
 export type BlockEntry = BlockTypeEntry | ModelTypeEntry;
 export type EntityEntry = ModelTypeEntry;
+
+export type BlockDefinitions = Record<string, BlockEntry>;
+export type EntityDefinitions = Record<string, EntityEntry>;
+
+export interface SilverPack {
+    blocks: BlockDefinitions;
+    entities: EntityDefinitions;
+}
+
+export interface ImageEntry {
+    size: number;
+    pixels: string;
+    hasAlpha: boolean;
+}
+
+/** One `gm1_ape:silverpack.register <kind>` group in a generated mcfunction */
+export type RegisterSection = [kind: string, entries: Record<string, unknown>];
 
 export type Vec3 = [number, number, number];
 /** `rotation` is clockwise degrees (90, 180 or 270); omitted when 0. */

@@ -1,6 +1,6 @@
 import fs from "fs";
 import { PNG } from "pngjs";
-import type { Pixel, Pixels } from "./Types.ts";
+import type { Pixel, Pixels } from "../Types.ts";
 
 /** Converts between image files and the pixel data that the blob files store */
 export default class PixelCodec {

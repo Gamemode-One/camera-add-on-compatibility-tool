@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import Data from "../Data.ts";
-import SkipLog from "../SkipLog.ts";
+import SkipLog from "../Helpers/SkipLog.ts";
 import { type EntityEntry } from "../Types.ts";
 import Utils from "../Utils.ts";
 
