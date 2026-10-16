@@ -1,8 +1,8 @@
 import fs from "fs";
 import path from "path";
-import { generateModels } from "../Steps/ConvertModels.ts";
-import { generateTextures } from "../Steps/ConvertTextures.ts";
-import { generateImages } from "../Steps/ConvertImages.ts";
+import ConvertModels from "../Steps/ConvertModels.ts";
+import ConvertTextures from "../Steps/ConvertTextures.ts";
+import ConvertImages from "../Steps/ConvertImages.ts";
 import { type BlockEntry, type EntityEntry } from "../Types.ts";
 import Utils from "../Utils.ts";
 
@@ -104,21 +104,21 @@ export default class CompileToMcfunction {
             const modelsDir = path.join(this.silverPackPath, "models");
             const modelsDirs = fs.existsSync(modelsDir) ? [modelsDir] : [];
             const allowedModels = Utils.collectAllowedModels(blocks, entities);
-            const models = await Promise.resolve(generateModels(modelsDirs, allowedModels));
+            const models = await Promise.resolve(ConvertModels.generateModels(modelsDirs, allowedModels));
 
             console.log(`  geometries: ${Object.keys(models).length}`);
 
             // Phase 3: textures
             console.log("\n[3/4] Generating texture data…");
             const textureKeys = Utils.collectTextureKeys(blocks, entities);
-            const textures = await Promise.resolve(generateTextures([this.silverPackPath], textureKeys));
+            const textures = await Promise.resolve(ConvertTextures.generateTextures([this.silverPackPath], textureKeys));
 
             console.log(`  textures: ${Object.keys(textures).length}`);
 
             // Phase 4: images
             console.log("\n[4/4] Generating image data…");
             const imagesDir = path.join(this.silverPackPath, "images");
-            const images = generateImages(imagesDir);
+            const images = ConvertImages.generateImages(imagesDir);
 
             console.log(`  images: ${Object.keys(images).length}`);
 

@@ -1,8 +1,8 @@
 import fs from "fs";
 import path from "path";
-import { buildBlocksFromResourcePack, getSkippedBlocks } from "../Steps/BuildBlocksDefFromResourcePack.ts";
-import { buildEntitiesFromResourcePack, getSkippedEntities } from "../Steps/BuildEntitiesDefFromResourcePack.ts";
-import { buildBlocksFromBehaviorPack } from "../Steps/BuildBlocksDefFromBehaviorPack.ts";
+import BuildBlocksDefFromResourcePack from "../Steps/BuildBlocksDefFromResourcePack.ts";
+import BuildEntitiesDefFromResourcePack from "../Steps/BuildEntitiesDefFromResourcePack.ts";
+import BuildBlocksDefFromBehaviorPack from "../Steps/BuildBlocksDefFromBehaviorPack.ts";
 import { type BlockEntry, type EntityEntry } from "../Types.ts";
 import Utils from "../Utils.ts";
 
@@ -124,8 +124,8 @@ export default class ConvertMinecraftPacks {
 
     /** Writes report.md listing the blocks and entities that were skipped, if there are any */
     private writeReport(): void {
-        const skippedBlocks = getSkippedBlocks();
-        const skippedEntities = getSkippedEntities();
+        const skippedBlocks = BuildBlocksDefFromResourcePack.getSkippedBlocks();
+        const skippedEntities = BuildEntitiesDefFromResourcePack.getSkippedEntities();
         if (skippedBlocks.length === 0 && skippedEntities.length === 0) return;
 
         let reportContent = "# Extraction Report\n\n";
@@ -229,12 +229,12 @@ export default class ConvertMinecraftPacks {
             // Build blocks and entities
             let blocks: Record<string, BlockEntry>;
             if (this.bpDir) {
-                blocks = buildBlocksFromBehaviorPack(this.bpDir, this.rpDir);
+                blocks = BuildBlocksDefFromBehaviorPack.buildBlocksFromBehaviorPack(this.bpDir, this.rpDir);
                 console.log(`  Behavior pack blocks: ${Object.keys(blocks).length}`);
             } else {
-                blocks = buildBlocksFromResourcePack(this.rpDir);
+                blocks = BuildBlocksDefFromResourcePack.buildBlocksFromResourcePack(this.rpDir);
             }
-            const entities = buildEntitiesFromResourcePack(this.rpDir);
+            const entities = BuildEntitiesDefFromResourcePack.buildEntitiesFromResourcePack(this.rpDir);
 
             this.writeDefinitions(blocks, entities);
             console.log(`\nTotal blocks: ${Object.keys(blocks).length}`);

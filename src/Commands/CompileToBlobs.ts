@@ -1,8 +1,8 @@
 import fs from "fs";
 import path from "path";
-import { generateModels } from "../Steps/ConvertModels.ts";
-import { generateTextures } from "../Steps/ConvertTextures.ts";
-import { generateImages } from "../Steps/ConvertImages.ts";
+import ConvertModels from "../Steps/ConvertModels.ts";
+import ConvertTextures from "../Steps/ConvertTextures.ts";
+import ConvertImages from "../Steps/ConvertImages.ts";
 import { type BlockEntry, type EntityEntry } from "../Types.ts";
 import Utils from "../Utils.ts";
 
@@ -65,7 +65,7 @@ export default class CompileToBlobs {
             console.log("\n[2/4] Building model data…");
             const modelsDirs = this.silverPackPaths.map((p) => path.join(p, "models")).filter((p) => fs.existsSync(p));
             const allowedModels = Utils.collectAllowedModels(blocks, entities);
-            const models = await Promise.resolve(generateModels(modelsDirs, allowedModels));
+            const models = await Promise.resolve(ConvertModels.generateModels(modelsDirs, allowedModels));
             CompileToBlobs.writeBlob(this.outputDir, "Geometries.js", models);
 
             console.log(`  geometries: ${Object.keys(models).length}`);
@@ -73,7 +73,7 @@ export default class CompileToBlobs {
             // Phase 3: textures
             console.log("\n[3/4] Generating texture data…");
             const textureKeys = Utils.collectTextureKeys(blocks, entities);
-            const textures = await Promise.resolve(generateTextures(this.silverPackPaths, textureKeys));
+            const textures = await Promise.resolve(ConvertTextures.generateTextures(this.silverPackPaths, textureKeys));
             CompileToBlobs.writeBlob(this.outputDir, "Textures.js", textures);
 
             console.log(`  textures: ${Object.keys(textures).length}`);
@@ -83,7 +83,7 @@ export default class CompileToBlobs {
             const images: Record<string, unknown> = {};
             for (const silverPackDir of this.silverPackPaths) {
                 const imagesDir = path.join(silverPackDir, "images");
-                const packImages = generateImages(imagesDir);
+                const packImages = ConvertImages.generateImages(imagesDir);
                 Object.assign(images, packImages);
             }
             CompileToBlobs.writeBlob(this.outputDir, "Images.js", images);
