@@ -1,6 +1,7 @@
 import fs from "fs";
 import path from "path";
-import { type BlockEntry } from "../Types.ts";
+import { type BlockEntry, type TerrainData } from "../Types.ts";
+import Utils from "../Utils.ts";
 
 function stripJsonComments(content: string): string {
     return content
@@ -14,7 +15,7 @@ interface MaterialInstance {
 }
 
 interface BlockComponents {
-    "minecraft:geometry"?: string;
+    "minecraft:geometry"?: string | { identifier?: string };
     "minecraft:material_instances"?: MaterialInstance[] | Record<string, MaterialInstance>;
 }
 
@@ -31,7 +32,7 @@ interface BlockDefinition {
 }
 
 function extractPerFaceTextures(
-    instances: MaterialInstance[] | Record<string, MaterialInstance> | undefined,
+    instances: MaterialInstance[] | Record<string, MaterialInstance> | undefined
 ): Record<string, string> | null {
     if (!instances || Array.isArray(instances)) return null;
 
@@ -60,39 +61,35 @@ function extractPerFaceTextures(
 }
 
 function extractTextureNameFromMaterialInstances(
-    instances: MaterialInstance[] | Record<string, MaterialInstance> | undefined,
+    instances: MaterialInstance[] | Record<string, MaterialInstance> | undefined
 ): string | undefined {
     if (!instances) return undefined;
 
     if (Array.isArray(instances)) {
         return instances[0]?.texture;
-    } else {
-        const faceMap = instances as Record<string, MaterialInstance>;
-        const wildcard = faceMap["*"]?.texture;
-        if (wildcard) return wildcard;
-
-        const faceOrder = ["up", "down", "north", "south", "east", "west"];
-        for (const face of faceOrder) {
-            const texture = faceMap[face]?.texture;
-            if (texture) return texture;
-        }
-
-        for (const instance of Object.values(faceMap)) {
-            if (instance.texture) return instance.texture;
-        }
     }
+
+    const faceMap = instances as Record<string, MaterialInstance>;
+    const wildcard = faceMap["*"]?.texture;
+    if (wildcard) return wildcard;
+
+    const faceOrder = ["up", "down", "north", "south", "east", "west"];
+    for (const face of faceOrder) {
+        const texture = faceMap[face]?.texture;
+        if (texture) return texture;
+    }
+
+    for (const instance of Object.values(faceMap)) {
+        if (instance.texture) return instance.texture;
+    }
+
     return undefined;
 }
 
-function resolveTextureToPath(textureName: string, terrainData: Record<string, any>): string {
+function resolveTextureToPath(textureName: string, terrainData: TerrainData): string {
     const entry = terrainData[textureName];
     if (entry) {
-        let tex = entry.textures;
-        if (Array.isArray(tex)) tex = tex[0];
-
-        const texPath: string | undefined =
-            typeof tex === "string" ? tex : typeof tex?.path === "string" ? tex.path : undefined;
-
+        const texPath = Utils.terrainTexturePath(entry);
         if (texPath) {
             return texPath.replace(/\.(png|tga)$/i, "");
         }
@@ -101,10 +98,7 @@ function resolveTextureToPath(textureName: string, terrainData: Record<string, a
     return `textures/${textureName}`;
 }
 
-function resolvePerFaceTextures(
-    faceTextures: Record<string, string>,
-    terrainData: Record<string, any>,
-): Record<string, string> {
+function resolvePerFaceTextures(faceTextures: Record<string, string>, terrainData: TerrainData): Record<string, string> {
     const result: Record<string, string> = {};
     for (const [face, textureName] of Object.entries(faceTextures)) {
         result[face] = resolveTextureToPath(textureName, terrainData);
@@ -134,10 +128,10 @@ export function buildBlocksFromBehaviorPack(bpDir: string, rpDir: string): Recor
         return blocks;
     }
 
-    let terrainData: Record<string, any> = {};
+    let terrainData: TerrainData = {};
     if (fs.existsSync(terrainPath)) {
-        const fullTerrainFile = JSON.parse(fs.readFileSync(terrainPath, "utf-8"));
-        terrainData = fullTerrainFile.texture_data || {};
+        const fullTerrainFile: { texture_data?: TerrainData } = JSON.parse(fs.readFileSync(terrainPath, "utf-8"));
+        terrainData = fullTerrainFile.texture_data ?? {};
     }
 
     walkBlockFiles(blocksPath, (filePath) => {
@@ -148,7 +142,7 @@ export function buildBlocksFromBehaviorPack(bpDir: string, rpDir: string): Recor
             const description = blockDef["minecraft:block"]?.description;
             const components = blockDef["minecraft:block"]?.components;
 
-            if (!description || !description.identifier) {
+            if (!description?.identifier) {
                 return;
             }
 
@@ -186,7 +180,7 @@ export function buildBlocksFromBehaviorPack(bpDir: string, rpDir: string): Recor
                 }
             }
         } catch (err) {
-            console.warn(`Warning: Failed to parse block file ${filePath}: ${(err as any).message}`);
+            console.warn(`Warning: Failed to parse block file ${filePath}: ${err instanceof Error ? err.message : String(err)}`);
         }
     });
 

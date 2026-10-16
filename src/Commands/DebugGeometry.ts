@@ -3,8 +3,8 @@ import path from "path";
 import { boxUVFaces, generateModelsFromFiles } from "../Steps/ConvertModels.ts";
 import type { CubeEntry, FaceUV, GeoEntry, Vec3 } from "../Types.ts";
 
-// Inverse of FACE_MAP in ConvertModels.ts
-const FACE_TO_BEDROCK: Record<keyof CubeEntry["faces"], string> = {
+// Inverse of faceMap in ConvertModels.ts
+const faceToBedrock: Record<keyof CubeEntry["faces"], string> = {
     South: "north",
     North: "south",
     West: "west",
@@ -31,7 +31,7 @@ function detectBoxUV(faces: CubeEntry["faces"], [W, H, D]: Vec3): { u0: number; 
         keys.every((k) => {
             const a = expected[k];
             const b = faces[k];
-            return !!a && !!b && a.every((n, i) => Math.abs(n - b[i]) < 1e-3);
+            return !!a && !!b && a.every((n, i) => Math.abs((n ?? 0) - (b[i] ?? 0)) < 1e-3);
         });
     return matches ? { u0, v0, mirror } : null;
 }
@@ -53,8 +53,8 @@ function cubeToBedrock(cube: CubeEntry): Record<string, unknown> {
         const uv: Record<string, { uv: [number, number]; uv_size: [number, number]; uv_rotation?: number }> = {};
         for (const [face, rect] of Object.entries(cube.faces) as [keyof CubeEntry["faces"], FaceUV][]) {
             const [u, v, w, h, rotation] = rect;
-            uv[FACE_TO_BEDROCK[face]] = { uv: [u, v], uv_size: [w, h] };
-            if (rotation) uv[FACE_TO_BEDROCK[face]].uv_rotation = rotation;
+            uv[faceToBedrock[face]] = { uv: [u, v], uv_size: [w, h] };
+            if (rotation) uv[faceToBedrock[face]].uv_rotation = rotation;
         }
         out.uv = uv;
     }
@@ -91,9 +91,7 @@ function main() {
         process.exit(1);
     }
 
-    const outputPath = outputArg
-        ? path.resolve(outputArg)
-        : inputPath.replace(/(\.geo)?\.json$/, "") + ".compiled.geo.json";
+    const outputPath = outputArg ? path.resolve(outputArg) : `${inputPath.replace(/(\.geo)?\.json$/, "")}.compiled.geo.json`;
 
     const models = generateModelsFromFiles([inputPath]);
     const ids = Object.keys(models);

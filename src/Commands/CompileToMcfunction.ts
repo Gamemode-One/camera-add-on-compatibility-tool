@@ -7,10 +7,10 @@ import { type BlockEntry, type EntityEntry } from "../Types.ts";
 import Utils from "../Utils.ts";
 
 export default class CompileToMcfunction {
-    private silverPackPath: string;
-    private outputFilePath: string;
+    private readonly silverPackPath: string;
+    private readonly outputFilePath: string;
 
-    constructor(silverPackPath: string, outputPathArg: string) {
+    public constructor(silverPackPath: string, outputPathArg: string) {
         this.silverPackPath = path.resolve(silverPackPath);
         const outputPath = path.resolve(outputPathArg);
         const isMcfunctionPath = outputPathArg.endsWith(".mcfunction");
@@ -20,14 +20,14 @@ export default class CompileToMcfunction {
     private static generateMcfunction(
         blocks: Record<string, BlockEntry>,
         entities: Record<string, EntityEntry>,
-        textures: Record<string, any>,
-        geometries: Record<string, any>,
-        images: Record<string, any>,
+        textures: Record<string, unknown>,
+        geometries: Record<string, unknown>,
+        images: Record<string, unknown>
     ): string {
         const lines: string[] = ["# Generated blob register commands"];
         lines.push("");
 
-        const escapeJson = (obj: any): string => {
+        const escapeJson = (obj: unknown): string => {
             return JSON.stringify(JSON.stringify(obj));
         };
 
@@ -70,9 +70,7 @@ export default class CompileToMcfunction {
         if (Object.keys(entities).length > 0) {
             lines.push("# Register entities");
             for (const id of Object.keys(entities).sort()) {
-                const entityData = { ...entities[id] };
-                delete (entityData as any).type;
-                const data = escapeJson(entityData);
+                const data = escapeJson(Object.fromEntries(Object.entries(entities[id]).filter(([key]) => key !== "type")));
                 lines.push(`gm1_ape:silverpack.register entities "${id}" ${data}`);
             }
             lines.push("");
@@ -81,7 +79,7 @@ export default class CompileToMcfunction {
         return lines.join("\n");
     }
 
-    async run(): Promise<void> {
+    public async run(): Promise<void> {
         if (!fs.existsSync(this.silverPackPath)) {
             console.error(`Error: Silverpack path does not exist: ${this.silverPackPath}`);
             process.exit(1);
@@ -131,19 +129,17 @@ export default class CompileToMcfunction {
 
             console.log(`\nGenerated: ${this.outputFilePath}`);
             console.log(`Done at ${Utils.now()}.`);
-        } catch (err: any) {
-            console.error(`\nError: ${err.message}`);
+        } catch (err) {
+            console.error(`\nError: ${err instanceof Error ? err.message : String(err)}`);
             process.exit(1);
         }
     }
 
-    static async main() {
+    public static async main() {
         const args = process.argv.slice(2);
 
         if (args.length < 2) {
-            console.error(
-                "Usage: npm run compile-to-mcfunction <silverpackPath> <outputPath>",
-            );
+            console.error("Usage: npm run compile-to-mcfunction <silverpackPath> <outputPath>");
             console.error("  silverpackPath:  Path to silverpack directory");
             console.error("  outputPath:      Output file (or directory for .mcfunction file)");
             process.exit(1);

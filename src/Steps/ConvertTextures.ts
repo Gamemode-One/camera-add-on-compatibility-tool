@@ -10,10 +10,7 @@ function encodePixel(pixel: Pixel, includeAlpha: boolean): string {
     const g = Math.round(pixel[1] * 255);
     const b = Math.round(pixel[2] * 255);
     const rgb =
-        base64Chars[r >> 2] +
-        base64Chars[((r & 3) << 4) | (g >> 4)] +
-        base64Chars[((g & 15) << 2) | (b >> 6)] +
-        base64Chars[b & 63];
+        base64Chars[r >> 2] + base64Chars[((r & 3) << 4) | (g >> 4)] + base64Chars[((g & 15) << 2) | (b >> 6)] + base64Chars[b & 63];
     if (!includeAlpha) return rgb;
     return rgb + base64Chars[Math.round((pixel[3] ?? 1) * 63)];
 }
@@ -142,71 +139,23 @@ function parseTga(filePath: string): { pixels: Pixels; width: number; height: nu
     return { pixels: rows, width, height };
 }
 
-// ── downscaling ───────────────────────────────────────────────────────────────
-
-function downscale(src: Pixels, srcW: number, srcH: number, outW: number, outH: number, format: TextureFormat): Pixels {
-    const scaleX = srcW / outW,
-        scaleY = srcH / outH;
-    const result: Pixels = [];
-    for (let ty = 0; ty < outH; ty++) {
-        const row: Pixel[] = [];
-        for (let tx = 0; tx < outW; tx++) {
-            const x0 = tx * scaleX,
-                x1 = (tx + 1) * scaleX;
-            const y0 = ty * scaleY,
-                y1 = (ty + 1) * scaleY;
-            let r = 0,
-                g = 0,
-                b = 0,
-                a = 0,
-                maxA = 0,
-                total = 0;
-            let rFlat = 0,
-                gFlat = 0,
-                bFlat = 0;
-            for (let sy = Math.floor(y0); sy < Math.ceil(y1); sy++) {
-                for (let sx = Math.floor(x0); sx < Math.ceil(x1); sx++) {
-                    const wx = Math.min(sx + 1, x1) - Math.max(sx, x0);
-                    const wy = Math.min(sy + 1, y1) - Math.max(sy, y0);
-                    const w = wx * wy;
-                    const p = src[sy][sx];
-                    const alpha = p[3] ?? 1;
-                    r += p[0] * alpha * w;
-                    g += p[1] * alpha * w;
-                    b += p[2] * alpha * w;
-                    rFlat += p[0] * w;
-                    gFlat += p[1] * w;
-                    bFlat += p[2] * w;
-                    a += alpha * w;
-                    maxA = Math.max(maxA, alpha);
-                    total += w;
-                }
-            }
-            const avgA = a / total;
-            const alpha = format === "tga" ? avgA : avgA >= 0.5 ? maxA : 0;
-            const norm = (v: number) => Math.round(v * 100000) / 100000;
-            const [fr, fg, fb] =
-                format === "tga"
-                    ? [rFlat / total, gFlat / total, bFlat / total]
-                    : [avgA > 0 ? r / a : 0, avgA > 0 ? g / a : 0, avgA > 0 ? b / a : 0];
-            row.push([norm(fr), norm(fg), norm(fb), norm(alpha)]);
-        }
-        result.push(row);
-    }
-    return result;
-}
-
 // ── main export ───────────────────────────────────────────────────────────────
 
 /** Find a matching texture file across multiple directories; later directories override earlier ones. */
-function findTexture(dirs: string[], key: string): { path: string; format: TextureFormat } | null {
+function findTexture(dirs: string[], key: string): { path: string; format: "png" | "tga" } | null {
     for (const dir of [...dirs].reverse()) {
-        const pngPath = path.join(dir, key + ".png");
+        const pngPath = path.join(dir, `${key}.png`);
         if (fs.existsSync(pngPath)) return { path: pngPath, format: "png" };
-        const tgaPath = path.join(dir, key + ".tga");
+        const tgaPath = path.join(dir, `${key}.tga`);
         if (fs.existsSync(tgaPath)) return { path: tgaPath, format: "tga" };
     }
     return null;
+}
+
+/** Keeps TGA as-is (it stores alpha); PNG is stored as RGBA only when some pixel is not fully opaque */
+function outputFormat(format: "png" | "tga", hasAlpha: boolean): TextureFormat {
+    if (format === "tga") return "tga";
+    return hasAlpha ? "rgba" : "rgb";
 }
 
 export function generateTextures(texturesDirs: string[], textureKeys?: string[]): Record<string, TextureEntry> {
@@ -216,7 +165,7 @@ export function generateTextures(texturesDirs: string[], textureKeys?: string[])
     const largePalettes: { key: string; colorCount: number; palette: boolean }[] = [];
 
     // If no specific keys provided, discover all textures in the directories
-    let keysToProcess: string[] = textureKeys || [];
+    let keysToProcess: string[] = textureKeys ?? [];
     if (!textureKeys) {
         const keySet = new Set<string>();
         for (const dir of texturesDirs) {
@@ -240,14 +189,14 @@ export function generateTextures(texturesDirs: string[], textureKeys?: string[])
         const { format } = found;
         const parsed = format === "png" ? parsePng(found.path) : parseTga(found.path);
 
-        if (!format || !parsed) {
+        if (!parsed) {
             missing++;
             continue;
         }
 
         const { pixels, width, height } = parsed;
         const hasAlpha = format === "tga" || pixels.some((row) => row.some((p) => (p[3] ?? 1) < 1));
-        const outFormat: TextureFormat = format === "tga" ? "tga" : hasAlpha ? "rgba" : "rgb";
+        const outFormat = outputFormat(format, hasAlpha);
         const encoded = pixels.flat().map((p) => encodePixel(p, hasAlpha));
         const { colorCount, ...encodedPixels } = encodePalette(encoded);
         if (colorCount >= 64) largePalettes.push({ key, colorCount, palette: encodedPixels.palette !== undefined });

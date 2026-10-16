@@ -1,30 +1,32 @@
 import fs from "fs";
 import path from "path";
-import { BLOB_BUILDER_DIR } from "../Data.ts";
+import { blobBuilderDir } from "../Data.ts";
 import Utils from "../Utils.ts";
-import { type BlockEntry, type PropertyValue } from "../Types.ts";
+import { type BlockEntry, type PropertyValue, type TerrainData } from "../Types.ts";
 
-const FACE_PRIORITY = ["Up", "North", "South", "East", "West", "Down"] as const;
+const facePriority = ["Up", "North", "South", "East", "West", "Down"] as const;
 interface SkippedItem {
     id: string;
     reason: string;
 }
+type TextureField = string | Record<string, string>;
+interface RPBlockDefinition {
+    textures?: TextureField;
+    carried_textures?: TextureField;
+}
+/** An override from injections/block.json; `false` removes the block */
+type BlockOverride = Partial<BlockEntry> | false;
 let skippedBlocks: SkippedItem[] = [];
 
 function normalizeGeometry(id: string | undefined): string | undefined {
     return id?.replace(/^geometry\./, "");
 }
 
-function resolveTerrainEntry(textureName: string, terrainData: Record<string, any>): string | null {
+function resolveTerrainEntry(textureName: string, terrainData: TerrainData): string | null {
     const entry = terrainData[textureName];
     if (!entry) return null;
 
-    let tex = entry.textures;
-    if (Array.isArray(tex)) tex = tex[0];
-
-    const texPath: string | undefined =
-        typeof tex === "string" ? tex : typeof tex?.path === "string" ? tex.path : undefined;
-
+    const texPath = Utils.terrainTexturePath(entry);
     if (!texPath) return null;
 
     const prefix = "textures/blocks/";
@@ -34,7 +36,7 @@ function resolveTerrainEntry(textureName: string, terrainData: Record<string, an
 }
 
 // Maps RP face keys → Direction names (capitalized). "all" and "side" expand to multiple faces.
-const FACE_EXPANSION: Record<string, string[]> = {
+const faceExpansion: Record<string, string[]> = {
     all: ["Up", "Down", "North", "South", "East", "West"],
     side: ["North", "South", "East", "West"],
     up: ["Up"],
@@ -45,21 +47,18 @@ const FACE_EXPANSION: Record<string, string[]> = {
     west: ["West"],
 };
 
-function resolveTexField(
-    texField: string | Record<string, string>,
-    terrainData: Record<string, any>,
-): Record<string, string> | null {
+function resolveTexField(texField: TextureField, terrainData: TerrainData): Record<string, string> | null {
     const faces: Record<string, string> = {};
 
     if (typeof texField === "string") {
         const resolved = resolveTerrainEntry(texField, terrainData);
         if (!resolved) return null;
-        for (const dir of FACE_EXPANSION.all) faces[dir] = resolved;
+        for (const dir of faceExpansion.all) faces[dir] = resolved;
     } else {
         for (const [key, texName] of Object.entries(texField)) {
             const resolved = resolveTerrainEntry(texName, terrainData);
             if (!resolved) continue;
-            for (const dir of FACE_EXPANSION[key] ?? [key]) faces[dir] = resolved;
+            for (const dir of faceExpansion[key] ?? [key]) faces[dir] = resolved;
         }
     }
 
@@ -77,10 +76,10 @@ function normalizeOverride(override: Record<string, unknown>): Record<string, un
 
     const faces: Record<string, string> = {};
     if (typeof textures === "string") {
-        for (const dir of FACE_EXPANSION.all) faces[dir] = textures;
+        for (const dir of faceExpansion.all) faces[dir] = textures;
     } else if (typeof textures === "object") {
         for (const [key, val] of Object.entries(textures as Record<string, string>)) {
-            for (const dir of FACE_EXPANSION[key] ?? [key]) faces[dir] = val;
+            for (const dir of faceExpansion[key] ?? [key]) faces[dir] = val;
         }
     }
 
@@ -111,7 +110,7 @@ function parseVariantKey(key: string): { baseId: string; match: Record<string, P
 
 function inferTextureFromUnitFaces(textures: string | Record<string, string>): string | undefined {
     if (typeof textures === "string") return textures;
-    for (const face of FACE_PRIORITY) {
+    for (const face of facePriority) {
         const tex = textures[face];
         if (typeof tex === "string" && tex.length > 0) return tex;
     }
@@ -158,27 +157,28 @@ function completeModelEntry(base: BlockEntry | undefined, merged: BlockEntry, id
     return model as BlockEntry;
 }
 
-export function buildBlocksFromResourcePack(rpDir: string): Record<string, BlockEntry> {
-    skippedBlocks = [];
-    const blocksPath = path.join(rpDir, "blocks.json");
-    const terrainPath = path.join(rpDir, "textures/terrain_texture.json");
+/** A block override that matches one property state, e.g. `minecraft:wooden_door[upper_block_bit=1]` */
+interface VariantOverride {
+    baseId: string;
+    match: Record<string, PropertyValue>;
+    override: BlockOverride;
+}
 
-    if (!fs.existsSync(blocksPath)) throw new Error(`Not found: ${blocksPath}`);
-    if (!fs.existsSync(terrainPath)) throw new Error(`Not found: ${terrainPath}`);
-
-    const blocks: Record<string, any> = JSON.parse(fs.readFileSync(blocksPath, "utf-8"));
-    const terrainData = Utils.readJsonc(terrainPath).texture_data;
-
+/** Builds a unit block for each entry of blocks.json that resolves to a terrain texture */
+function collectGeneratedBlocks(
+    blocks: Record<string, unknown>,
+    terrainData: TerrainData
+): { generated: Record<string, BlockEntry>; skipped: number } {
     const generated: Record<string, BlockEntry> = {};
-    let processed = 0,
-        skipped = 0;
+    let skipped = 0;
 
     for (const [blockName, blockDef] of Object.entries(blocks)) {
         if (blockName === "format_version" || !blockDef) {
             skipped++;
             continue;
         }
-        const texField = (blockDef as any).textures ?? (blockDef as any).carried_textures;
+        const { textures, carried_textures: carriedTextures } = blockDef as RPBlockDefinition;
+        const texField = textures ?? carriedTextures;
         if (!texField) {
             skippedBlocks.push({ id: `minecraft:${blockName}`, reason: "No textures or carried_textures field" });
             skipped++;
@@ -191,37 +191,47 @@ export function buildBlocksFromResourcePack(rpDir: string): Record<string, Block
             continue;
         }
         generated[`minecraft:${blockName}`] = { type: "unit", textures: texture };
-        processed++;
     }
 
-    const overridesPath = path.join(BLOB_BUILDER_DIR, "injections/block.json");
-    const rawOverrides: Record<string, any> = fs.existsSync(overridesPath)
-        ? JSON.parse(fs.readFileSync(overridesPath, "utf-8"))
-        : {};
+    return { generated, skipped };
+}
 
-    const plainOverrides: Record<string, any> = {};
-    const variantOverrides: { baseId: string; match: Record<string, PropertyValue>; override: any }[] = [];
+/** Splits block.json overrides into plain ones (keyed by block id) and variant ones (keyed by property state) */
+function collectOverrides(rawOverrides: Record<string, unknown>): {
+    plainOverrides: Record<string, BlockOverride>;
+    variantOverrides: VariantOverride[];
+} {
+    const plainOverrides: Record<string, BlockOverride> = {};
+    const variantOverrides: VariantOverride[] = [];
     for (const [key, value] of Object.entries(rawOverrides)) {
-        const normalized =
-            value && typeof value === "object" ? normalizeOverride(value as Record<string, unknown>) : value;
+        const normalized = (
+            value && typeof value === "object" ? normalizeOverride(value as Record<string, unknown>) : value
+        ) as BlockOverride;
         const parsed = parseVariantKey(key);
         if (parsed) variantOverrides.push({ ...parsed, override: normalized });
         else plainOverrides[key] = normalized;
     }
+    return { plainOverrides, variantOverrides };
+}
 
-    const output: Record<string, BlockEntry> = {};
+function applyPlainOverrides(
+    generated: Record<string, BlockEntry>,
+    plainOverrides: Record<string, BlockOverride>,
+    output: Record<string, BlockEntry>
+): void {
     for (const key of new Set([...Object.keys(generated), ...Object.keys(plainOverrides)])) {
         const merged = Utils.mergeEntry(generated[key], plainOverrides[key]);
         if (merged === undefined) continue;
         if (merged.type === "unit" && !Utils.unitTexture(merged)) {
-            console.warn(
-                `  [blocks] Override for "${key}" is type "unit" but has no base or textures to inherit from, skipping`,
-            );
+            console.warn(`  [blocks] Override for "${key}" is type "unit" but has no base or textures to inherit from, skipping`);
             continue;
         }
         output[key] = completeModelEntry(generated[key], merged, key);
     }
+}
 
+/** Adds each variant to its base block's `variants`; returns how many were added */
+function applyVariantOverrides(output: Record<string, BlockEntry>, variantOverrides: VariantOverride[]): number {
     let variantsAdded = 0;
     for (const { baseId, match, override } of variantOverrides) {
         if (!output[baseId]) {
@@ -236,6 +246,29 @@ export function buildBlocksFromResourcePack(rpDir: string): Record<string, Block
         (output[baseId].variants ??= []).push(variant);
         variantsAdded++;
     }
+    return variantsAdded;
+}
+
+export function buildBlocksFromResourcePack(rpDir: string): Record<string, BlockEntry> {
+    skippedBlocks = [];
+    const blocksPath = path.join(rpDir, "blocks.json");
+    const terrainPath = path.join(rpDir, "textures/terrain_texture.json");
+
+    if (!fs.existsSync(blocksPath)) throw new Error(`Not found: ${blocksPath}`);
+    if (!fs.existsSync(terrainPath)) throw new Error(`Not found: ${terrainPath}`);
+
+    const blocks: Record<string, unknown> = JSON.parse(fs.readFileSync(blocksPath, "utf-8"));
+    const terrainData = Utils.readJsonc<{ texture_data: TerrainData }>(terrainPath).texture_data;
+    const { generated, skipped } = collectGeneratedBlocks(blocks, terrainData);
+
+    const overridesPath = path.join(blobBuilderDir, "injections/block.json");
+    const rawOverrides: Record<string, unknown> = fs.existsSync(overridesPath) ? JSON.parse(fs.readFileSync(overridesPath, "utf-8")) : {};
+    const { plainOverrides, variantOverrides } = collectOverrides(rawOverrides);
+
+    const output: Record<string, BlockEntry> = {};
+    applyPlainOverrides(generated, plainOverrides, output);
+    const variantsAdded = applyVariantOverrides(output, variantOverrides);
+
     // Most-specific (most matched properties) first, so the runtime picks the tightest match.
     for (const entry of Object.values(output)) {
         entry.variants?.sort((a, b) => Object.keys(b.match).length - Object.keys(a.match).length);

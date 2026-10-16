@@ -2,7 +2,7 @@ import fs from "fs";
 import path from "path";
 import { PNG } from "pngjs";
 
-const GRID_SIZE = 32;
+const gridSize = 32;
 
 const base64Chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
 
@@ -10,7 +10,8 @@ function encodePixel(r: number, g: number, b: number, a: number, includeAlpha: b
     const r8 = Math.round(r * 255);
     const g8 = Math.round(g * 255);
     const b8 = Math.round(b * 255);
-    const rgb = base64Chars[r8 >> 2] + base64Chars[((r8 & 3) << 4) | (g8 >> 4)] + base64Chars[((g8 & 15) << 2) | (b8 >> 6)] + base64Chars[b8 & 63];
+    const rgb =
+        base64Chars[r8 >> 2] + base64Chars[((r8 & 3) << 4) | (g8 >> 4)] + base64Chars[((g8 & 15) << 2) | (b8 >> 6)] + base64Chars[b8 & 63];
     if (!includeAlpha) return rgb;
     return rgb + base64Chars[Math.round(a * 63)];
 }
@@ -46,7 +47,7 @@ export function generateImages(imagesDir: string): Record<string, { size: number
         if (!rel.endsWith(".png")) continue;
         const key = rel.replace(/\\/g, "/").replace(/\.png$/, "");
         const png = PNG.sync.read(fs.readFileSync(path.join(imagesDir, rel)));
-        output[key] = toPixelGrid(png, GRID_SIZE);
+        output[key] = toPixelGrid(png, gridSize);
         count++;
     }
 

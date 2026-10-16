@@ -1,13 +1,23 @@
 import fs from "fs";
 import path from "path";
-import { type BlockEntry, type EntityEntry, type PropertyValue, type UnitTexture } from "./Types.ts";
-import { BP_BLOB_DIR, VANILLA_RP_DIR } from "./Data.ts";
+import {
+    type BlockEntry,
+    type EntityEntry,
+    type PropertyValue,
+    type TerrainTextureEntry,
+    type UnitTexture,
+    type Variant,
+} from "./Types.ts";
 
 const UnitFaces = ["Up", "Down", "North", "South", "East", "West"] as const;
 
+interface VariantHolder {
+    variants?: Variant<object>[];
+}
+
 export default class Utils {
     /** A unit block's texture: `texture`, or the legacy `textures` key older silverpacks use */
-    static unitTexture(entry: BlockEntry): UnitTexture | undefined {
+    public static unitTexture(entry: BlockEntry): UnitTexture | undefined {
         return entry.type === "unit" ? (entry.texture ?? entry.textures) : undefined;
     }
 
@@ -16,7 +26,7 @@ export default class Utils {
      * and a single path when all six faces share one texture, e.g. `"texture": "textures/blocks/concrete_orange"`.
      * Applies to variants too.
      */
-    static normalizeUnitTextures(blocks: Record<string, BlockEntry>): void {
+    public static normalizeUnitTextures(blocks: Record<string, BlockEntry>): void {
         const normalize = (entry: BlockEntry) => {
             if (entry.type !== "unit") return;
             const texture = Utils.unitTexture(entry);
@@ -26,7 +36,9 @@ export default class Utils {
             if (typeof texture === "object") {
                 const first = texture[UnitFaces[0]];
                 const uniform =
-                    first !== undefined && Object.keys(texture).length === UnitFaces.length && UnitFaces.every((face) => texture[face] === first);
+                    first !== undefined &&
+                    Object.keys(texture).length === UnitFaces.length &&
+                    UnitFaces.every((face) => texture[face] === first);
                 entry.texture = uniform ? first : texture;
             } else {
                 entry.texture = texture;
@@ -56,33 +68,27 @@ export default class Utils {
         return { ...entry, texture: Object.fromEntries(UnitFaces.map((face) => [face, texture])) };
     }
 
-    static now(): string {
+    public static now(): string {
         return new Date().toLocaleTimeString();
     }
 
-    private static deepMerge<T extends Record<string, any>>(base: T, override: T): T {
-        const result = { ...base };
-        for (const key of Object.keys(override)) {
-            const overrideValue = override[key];
+    private static deepMerge<T extends object>(base: T, override: T): T {
+        const result: Record<string, unknown> = { ...(base as Record<string, unknown>) };
+        for (const [key, overrideValue] of Object.entries(override)) {
             const baseValue = result[key];
-
-            if (overrideValue !== null && typeof overrideValue === "object" && !Array.isArray(overrideValue)) {
-                if (baseValue !== null && typeof baseValue === "object" && !Array.isArray(baseValue)) {
-                    result[key] = Utils.deepMerge(baseValue, overrideValue) as any;
-                } else {
-                    result[key] = overrideValue;
-                }
-            } else {
-                result[key] = overrideValue;
-            }
+            result[key] =
+                Utils.isPlainObject(overrideValue) && Utils.isPlainObject(baseValue)
+                    ? Utils.deepMerge(baseValue, overrideValue)
+                    : overrideValue;
         }
-        return result;
+        return result as T;
     }
 
-    static collectAllowedModels(
-        blocks: Record<string, BlockEntry>,
-        entities: Record<string, EntityEntry>,
-    ): Set<string> {
+    private static isPlainObject(value: unknown): value is Record<string, unknown> {
+        return value !== null && typeof value === "object" && !Array.isArray(value);
+    }
+
+    public static collectAllowedModels(blocks: Record<string, BlockEntry>, entities: Record<string, EntityEntry>): Set<string> {
         const stripNamespace = (id: string): string => id.replace(/^minecraft:/, "");
         const geometries = new Set<string>();
 
@@ -103,10 +109,7 @@ export default class Utils {
         return geometries;
     }
 
-    static collectTextureKeys(
-        blocks: Record<string, BlockEntry>,
-        entities: Record<string, EntityEntry>,
-    ): string[] {
+    public static collectTextureKeys(blocks: Record<string, BlockEntry>, entities: Record<string, EntityEntry>): string[] {
         const textures = new Set<string>();
 
         const addTexture = (texture: string | undefined) => {
@@ -135,8 +138,8 @@ export default class Utils {
         return Array.from(textures);
     }
 
-    static async loadSilverPacks(
-        silverPackPaths: string[],
+    public static async loadSilverPacks(
+        silverPackPaths: string[]
     ): Promise<{ blocks: Record<string, BlockEntry>; entities: Record<string, EntityEntry> }> {
         const blocks: Record<string, BlockEntry> = {};
         const entities: Record<string, EntityEntry> = {};
@@ -175,7 +178,7 @@ export default class Utils {
     }
 
     /** Moves `base[prop=value]` entries into their base entry's `variants`, most-specific match first. */
-    private static foldVariantKeys(entries: Record<string, any>, kind: string): void {
+    private static foldVariantKeys(entries: Record<string, VariantHolder>, kind: string): void {
         for (const key of Object.keys(entries)) {
             const parsed = Utils.parseVariantKey(key);
             if (!parsed) continue;
@@ -189,27 +192,26 @@ export default class Utils {
                 continue;
             }
 
-            const { variants: _baseVariants, ...baseWithoutVariants } = base;
+            const baseWithoutVariants = { ...base };
+            delete baseWithoutVariants.variants;
             const entry = Utils.mergeEntry(baseWithoutVariants, override);
             if (!entry) continue;
             (base.variants ??= []).push({ match: parsed.match, entry });
         }
 
         for (const entry of Object.values(entries)) {
-            entry.variants?.sort(
-                (a: { match: object }, b: { match: object }) => Object.keys(b.match).length - Object.keys(a.match).length,
-            );
+            entry.variants?.sort((a: { match: object }, b: { match: object }) => Object.keys(b.match).length - Object.keys(a.match).length);
         }
     }
 
-    static parsePropertyValue(raw: string): PropertyValue {
+    public static parsePropertyValue(raw: string): PropertyValue {
         if (raw === "true") return true;
         if (raw === "false") return false;
         const n = Number(raw);
         return raw.trim() !== "" && !Number.isNaN(n) ? n : raw;
     }
 
-    static parseVariantKey(key: string): { baseId: string; match: Record<string, PropertyValue> } | null {
+    public static parseVariantKey(key: string): { baseId: string; match: Record<string, PropertyValue> } | null {
         const m = key.match(/^([^[]+)\[([^\]]*)\]$/);
         if (!m) return null;
 
@@ -223,50 +225,27 @@ export default class Utils {
         return { baseId, match: properties };
     }
 
-    static mergeEntry<T extends object>(
+    public static mergeEntry<T extends object>(
         base: T | undefined,
-        override: (Partial<T> & { type?: unknown }) | false | undefined,
+        override: (Partial<T> & { type?: unknown }) | false | undefined
     ): T | undefined {
         if (override === false) return undefined;
         if (override === undefined) return base;
 
         const typedBase = base as (T & { type?: unknown }) | undefined;
-        const changesType =
-            override.type !== undefined && typedBase?.type !== undefined && override.type !== typedBase.type;
+        const changesType = override.type !== undefined && typedBase?.type !== undefined && override.type !== typedBase.type;
 
         return { ...(changesType ? undefined : typedBase), ...override } as T;
     }
 
-    static mergeWithOverrides<T extends object>(
-        generated: Record<string, T>,
-        overridesPath: string,
-    ): Record<string, T> {
-        const overrides: Record<string, (Partial<T> & { type?: unknown }) | false> = fs.existsSync(overridesPath)
-            ? JSON.parse(fs.readFileSync(overridesPath, "utf-8"))
-            : {};
-        const output: Record<string, T> = {};
-        for (const key of new Set([...Object.keys(generated), ...Object.keys(overrides)])) {
-            const merged = Utils.mergeEntry(generated[key], overrides[key]);
-            if (merged !== undefined) output[key] = merged;
-        }
-        return output;
+    /** The texture path a terrain_texture.json entry points at: its `textures`, or the first of a list */
+    public static terrainTexturePath(entry: TerrainTextureEntry): string | undefined {
+        const tex = Array.isArray(entry.textures) ? entry.textures[0] : entry.textures;
+        if (typeof tex === "string") return tex;
+        return typeof tex?.path === "string" ? tex.path : undefined;
     }
 
-    static writeBlobs(filename: string, data: unknown): void {
-        const filePath = path.join(BP_BLOB_DIR, filename);
-        fs.mkdirSync(path.dirname(filePath), { recursive: true });
-        fs.writeFileSync(filePath, `export default ${JSON.stringify(data)}\n`);
-    }
-
-    static readJsonc(filePath: string): any {
-        return JSON.parse(fs.readFileSync(filePath, "utf-8").replace(/^\s*\/\/[^\n]*/gm, ""));
-    }
-
-    static resolveRPPath(): string {
-        const args = process.argv.slice(2);
-        const rpPath = args.find((a, i) => !a.startsWith("--") && args[i - 1] !== "--only") ?? VANILLA_RP_DIR;
-        const rpDir = path.resolve(rpPath);
-        if (!fs.existsSync(rpDir)) throw new Error(`Resource pack path does not exist: ${rpDir}`);
-        return rpDir;
+    public static readJsonc<T>(filePath: string): T {
+        return JSON.parse(fs.readFileSync(filePath, "utf-8").replace(/^\s*\/\/[^\n]*/gm, "")) as T;
     }
 }

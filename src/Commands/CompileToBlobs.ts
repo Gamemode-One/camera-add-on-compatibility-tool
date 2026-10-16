@@ -7,10 +7,10 @@ import { type BlockEntry, type EntityEntry } from "../Types.ts";
 import Utils from "../Utils.ts";
 
 export default class CompileToBlobs {
-    private silverPackPaths: string[];
-    private outputDir: string;
+    private readonly silverPackPaths: string[];
+    private readonly outputDir: string;
 
-    constructor(silverPackPaths: string[], outputPath: string) {
+    public constructor(silverPackPaths: string[], outputPath: string) {
         this.silverPackPaths = silverPackPaths.map((p) => path.resolve(p));
         this.outputDir = path.resolve(outputPath);
     }
@@ -28,14 +28,14 @@ export default class CompileToBlobs {
         for (const [id, entry] of Object.entries(blocks)) {
             blocksBlob[id] = entry;
         }
-        for (const [id, { type, ...rest }] of Object.entries(entities)) {
-            entitiesBlob[id] = rest;
+        for (const [id, entry] of Object.entries(entities)) {
+            entitiesBlob[id] = Object.fromEntries(Object.entries(entry).filter(([key]) => key !== "type"));
         }
 
         return { blocksBlob, entitiesBlob };
     }
 
-    async run(): Promise<void> {
+    public async run(): Promise<void> {
         // Validate paths
         for (const silverPackDir of this.silverPackPaths) {
             if (!fs.existsSync(silverPackDir)) {
@@ -80,7 +80,7 @@ export default class CompileToBlobs {
 
             // Phase 4: images
             console.log("\n[4/4] Generating image data…");
-            const images: Record<string, any> = {};
+            const images: Record<string, unknown> = {};
             for (const silverPackDir of this.silverPackPaths) {
                 const imagesDir = path.join(silverPackDir, "images");
                 const packImages = generateImages(imagesDir);
@@ -92,19 +92,17 @@ export default class CompileToBlobs {
 
             console.log(`\nOutput: ${this.outputDir}`);
             console.log(`Done at ${Utils.now()}.`);
-        } catch (err: any) {
-            console.error(`\nError: ${err.message}`);
+        } catch (err) {
+            console.error(`\nError: ${err instanceof Error ? err.message : String(err)}`);
             process.exit(1);
         }
     }
 
-    static async main() {
+    public static async main() {
         const args = process.argv.slice(2);
 
         if (args.length < 2) {
-            console.error(
-                "Usage: npm run compile-to-blobs <silverpackPath> [silverpackPath2] ... [silverpackPathN] <outputPath>",
-            );
+            console.error("Usage: npm run compile-to-blobs <silverpackPath> [silverpackPath2] ... [silverpackPathN] <outputPath>");
             console.error("  silverpackPath:  Path to silverpack directory");
             console.error("  outputPath:      Output directory for blob files");
             console.error("\nLater paths override earlier paths for matching identifiers.");

@@ -55,6 +55,16 @@ export interface GeoEntry {
     cubes: CubeEntry[];
 }
 
+/** A texture path, or an object holding one under `path` (as in terrain_texture.json) */
+export type TerrainTexturePath = string | { path?: string };
+
+/** An entry of `texture_data` in terrain_texture.json */
+export interface TerrainTextureEntry {
+    textures?: TerrainTexturePath | TerrainTexturePath[];
+}
+
+export type TerrainData = Record<string, TerrainTextureEntry>;
+
 export type Pixel = [number, number, number, number?];
 export type Pixels = Pixel[][];
 

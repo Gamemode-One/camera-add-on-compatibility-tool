@@ -1,6 +1,6 @@
 import fs from "fs";
 import path from "path";
-import { BLOB_BUILDER_DIR } from "../Data.ts";
+import { blobBuilderDir } from "../Data.ts";
 import Utils from "../Utils.ts";
 import { type EntityEntry, type Variant, type PropertyValue } from "../Types.ts";
 
@@ -40,15 +40,13 @@ export function buildEntitiesFromResourcePack(rpDir: string): Record<string, Ent
     if (!fs.existsSync(entityDir)) throw new Error(`Not found: ${entityDir}`);
 
     const generated: Record<string, EntityEntry> = {};
-    let processed = 0,
-        skipped = 0;
+    let skipped = 0;
 
     walkJsonFiles(entityDir, (filePath) => {
         try {
             const content = fs.readFileSync(filePath, "utf-8");
             const cleanedContent = stripJsonComments(content);
-            const desc = JSON.parse(cleanedContent)?.["minecraft:client_entity"]
-                ?.description;
+            const desc = JSON.parse(cleanedContent)?.["minecraft:client_entity"]?.description;
 
             const identifier: string | undefined = desc?.identifier;
             const defaultGeo: string | undefined = desc?.geometry?.default;
@@ -70,20 +68,18 @@ export function buildEntitiesFromResourcePack(rpDir: string): Record<string, Ent
                 geometry: normalizeGeometry(defaultGeo),
                 texture: defaultTex.replace(/\.(png|tga)$/i, ""),
             };
-            processed++;
         } catch (err) {
-            console.warn(`Warning: Failed to parse entity file ${filePath}: ${(err as any).message}`);
+            console.warn(`Warning: Failed to parse entity file ${filePath}: ${err instanceof Error ? err.message : String(err)}`);
         }
     });
 
-    const overridesPath = path.join(BLOB_BUILDER_DIR, "injections/entity.json");
-    const rawOverrides: Record<string, any> = fs.existsSync(overridesPath)
+    const overridesPath = path.join(blobBuilderDir, "injections/entity.json");
+    const rawOverrides: Record<string, Partial<EntityEntry> | false> = fs.existsSync(overridesPath)
         ? JSON.parse(fs.readFileSync(overridesPath, "utf-8"))
         : {};
 
     const plainOverrides: Record<string, Partial<EntityEntry> | false> = {};
-    const variantOverrides: { baseId: string; match: Record<string, PropertyValue>; override: Partial<EntityEntry> }[] =
-        [];
+    const variantOverrides: { baseId: string; match: Record<string, PropertyValue>; override: Partial<EntityEntry> | false }[] = [];
     for (const [key, value] of Object.entries(rawOverrides)) {
         const parsed = Utils.parseVariantKey(key);
         if (parsed) variantOverrides.push({ ...parsed, override: value });
