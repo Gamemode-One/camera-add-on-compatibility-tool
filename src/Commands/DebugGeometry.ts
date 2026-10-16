@@ -2,25 +2,15 @@ import fs from "fs";
 import path from "path";
 import ConvertModels from "../Steps/ConvertModels.ts";
 import type { CubeEntry, FaceUV, GeoEntry, Vec3 } from "../Types.ts";
-
-// Inverse of faceMap in ConvertModels.ts
-const faceToBedrock: Record<keyof CubeEntry["faces"], string> = {
-    South: "north",
-    North: "south",
-    West: "west",
-    East: "east",
-    Up: "up",
-    Down: "down",
-};
+import Utils from "../Utils.ts";
+import Command from "./Command.ts";
 
 const round = (n: number): number => Math.round(n * 10000) / 10000;
 
-/** Recovers `[u0, v0]` (and mirror) if the faces are exactly what ConvertModels.boxUVFaces would produce for this size. */
 const scale = (v: Vec3): Vec3 => [round(v[0] * 16), round(v[1] * 16), round(v[2] * 16)];
 
-/** Reverses the X mirroring (flipXVolume/flipXPoint/flipXRotation) and block-unit scaling applied by the converter. */
-
-export default class DebugGeometry {
+export default class DebugGeometry extends Command {
+    /** Recovers `[u0, v0]` (and mirror) if the faces are exactly what ConvertModels.boxUVFaces would produce for this size. */
     private static detectBoxUV(faces: CubeEntry["faces"], [W, H, D]: Vec3): { u0: number; v0: number; mirror: boolean } | null {
         const up = faces.Up;
         if (!up) return null;
@@ -41,6 +31,7 @@ export default class DebugGeometry {
         return matches ? { u0, v0, mirror } : null;
     }
 
+    /** Reverses the X mirroring (flipXVolume/flipXPoint/flipXRotation) and block-unit scaling applied by the converter. */
     private static cubeToBedrock(cube: CubeEntry): Record<string, unknown> {
         const [lo, hi] = cube.volume;
         const origin = scale([-hi[0], lo[1], lo[2]]);
@@ -56,8 +47,8 @@ export default class DebugGeometry {
             const uv: Record<string, { uv: [number, number]; uv_size: [number, number]; uv_rotation?: number }> = {};
             for (const [face, rect] of Object.entries(cube.faces) as [keyof CubeEntry["faces"], FaceUV][]) {
                 const [u, v, w, h, rotation] = rect;
-                uv[faceToBedrock[face]] = { uv: [u, v], uv_size: [w, h] };
-                if (rotation) uv[faceToBedrock[face]].uv_rotation = rotation;
+                uv[Utils.directionToBedrock[face]] = { uv: [u, v], uv_size: [w, h] };
+                if (rotation) uv[Utils.directionToBedrock[face]].uv_rotation = rotation;
             }
             out.uv = uv;
         }
@@ -79,38 +70,37 @@ export default class DebugGeometry {
         };
     }
 
-    public static main() {
-        const [inputArg, outputArg] = process.argv.slice(2);
-        if (!inputArg) {
-            console.error("Usage: npm run debug-geometry <geometryFile> [outputFile]");
-            console.error("  geometryFile: Path to a .geo.json file");
-            console.error("  outputFile:   Defaults to <geometryFile name>.compiled.geo.json next to the input");
-            process.exit(1);
-        }
+    public static async main() {
+        const [inputArg, outputArg] = Command.parseArgs(
+            [
+                "Usage: npm run debug-geometry <geometryFile> [outputFile]",
+                "  geometryFile: Path to a .geo.json file",
+                "  outputFile:   Defaults to <geometryFile name>.compiled.geo.json next to the input",
+            ],
+            1
+        ).positional;
 
         const inputPath = path.resolve(inputArg);
-        if (!fs.existsSync(inputPath) || !fs.statSync(inputPath).isFile()) {
-            console.error(`Error: Geometry file does not exist: ${inputPath}`);
-            process.exit(1);
-        }
+        Command.requirePath(inputPath, "Geometry file", "file");
 
-        const outputPath = outputArg ? path.resolve(outputArg) : `${inputPath.replace(/(\.geo)?\.json$/, "")}.compiled.geo.json`;
+        await DebugGeometry.guard(async () => {
+            const outputPath = outputArg ? path.resolve(outputArg) : `${inputPath.replace(/(\.geo)?\.json$/, "")}.compiled.geo.json`;
 
-        const models = ConvertModels.generateModelsFromFiles([inputPath]);
-        const ids = Object.keys(models);
-        if (ids.length === 0) {
-            console.error("Error: No geometries found in file");
-            process.exit(1);
-        }
+            const models = ConvertModels.generateModelsFromFiles([inputPath]);
+            const ids = Object.keys(models);
+            if (ids.length === 0) {
+                DebugGeometry.fail("Error: No geometries found in file");
+            }
 
-        const output = {
-            format_version: "1.12.0",
-            "minecraft:geometry": ids.map((id) => DebugGeometry.geoToBedrock(id, models[id])),
-        };
+            const output = {
+                format_version: "1.12.0",
+                "minecraft:geometry": ids.map((id) => DebugGeometry.geoToBedrock(id, models[id])),
+            };
 
-        fs.mkdirSync(path.dirname(outputPath), { recursive: true });
-        fs.writeFileSync(outputPath, JSON.stringify(output, null, 2));
-        console.log(`Wrote ${ids.length} geometr${ids.length === 1 ? "y" : "ies"} to ${outputPath}`);
+            fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+            fs.writeFileSync(outputPath, JSON.stringify(output, null, 2));
+            console.log(`Wrote ${ids.length} geometr${ids.length === 1 ? "y" : "ies"} to ${outputPath}`);
+        });
     }
 }
 

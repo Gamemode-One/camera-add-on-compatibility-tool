@@ -25,13 +25,6 @@ interface BlockDefinition {
 }
 
 export default class BuildBlocksDefFromBehaviorPack {
-    private static stripJsonComments(content: string): string {
-        return content
-            .replace(/\/\/.*$/gm, "")
-            .replace(/\/\*[\s\S]*?\*\//g, "")
-            .trim();
-    }
-
     private static extractPerFaceTextures(
         instances: MaterialInstance[] | Record<string, MaterialInstance> | undefined
     ): Record<string, string> | null {
@@ -39,8 +32,8 @@ export default class BuildBlocksDefFromBehaviorPack {
 
         const faceMap = instances as Record<string, MaterialInstance>;
         const result: Record<string, string> = {};
-        const faceMapping: Record<string, string[]> = {
-            "*": ["Up", "Down", "North", "South", "East", "West"],
+        const faceMapping: Record<string, readonly string[]> = {
+            "*": Utils.faces,
             up: ["Up"],
             down: ["Down"],
             north: ["North"],
@@ -107,19 +100,6 @@ export default class BuildBlocksDefFromBehaviorPack {
         return result;
     }
 
-    private static walkBlockFiles(dir: string, callback: (filePath: string) => void): void {
-        for (const file of fs.readdirSync(dir)) {
-            const filePath = path.join(dir, file);
-            const stat = fs.statSync(filePath);
-
-            if (stat.isDirectory()) {
-                BuildBlocksDefFromBehaviorPack.walkBlockFiles(filePath, callback);
-            } else if (file.endsWith(".json")) {
-                callback(filePath);
-            }
-        }
-    }
-
     public static buildBlocksFromBehaviorPack(bpDir: string, rpDir: string): Record<string, BlockEntry> {
         const blocks: Record<string, BlockEntry> = {};
         const blocksPath = path.join(bpDir, "blocks");
@@ -135,10 +115,10 @@ export default class BuildBlocksDefFromBehaviorPack {
             terrainData = fullTerrainFile.texture_data ?? {};
         }
 
-        BuildBlocksDefFromBehaviorPack.walkBlockFiles(blocksPath, (filePath) => {
+        Utils.walkFiles(blocksPath, (name) => name.endsWith(".json")).forEach((filePath) => {
             try {
                 const content = fs.readFileSync(filePath, "utf-8");
-                const cleanedContent = BuildBlocksDefFromBehaviorPack.stripJsonComments(content);
+                const cleanedContent = Utils.stripJsonComments(content);
                 const blockDef: BlockDefinition = JSON.parse(cleanedContent);
                 const description = blockDef["minecraft:block"]?.description;
                 const components = blockDef["minecraft:block"]?.components;
@@ -181,7 +161,7 @@ export default class BuildBlocksDefFromBehaviorPack {
                     }
                 }
             } catch (err) {
-                console.warn(`Warning: Failed to parse block file ${filePath}: ${err instanceof Error ? err.message : String(err)}`);
+                console.warn(`Warning: Failed to parse block file ${filePath}: ${Utils.errorMessage(err)}`);
             }
         });
 

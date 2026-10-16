@@ -1,5 +1,18 @@
 export type PropertyValue = string | number | boolean;
 
+/** An item a builder left out of the output, and why */
+export interface SkipEntry {
+    id: string;
+    reason: string;
+}
+
+/** A variant override from an injections file, e.g. `minecraft:wooden_door[upper_block_bit=1]` */
+export interface VariantOverride<T> {
+    baseId: string;
+    match: Record<string, PropertyValue>;
+    override: T;
+}
+
 export interface Variant<E = BlockEntry> {
     match: Record<string, PropertyValue>;
     entry: E;
@@ -42,9 +55,12 @@ export type Vec3 = [number, number, number];
 /** `rotation` is clockwise degrees (90, 180 or 270); omitted when 0. */
 export type FaceUV = [u: number, v: number, w: number, h: number, rotation?: number];
 
+/** A cube face, named by the direction it faces */
+export type Direction = "North" | "South" | "East" | "West" | "Up" | "Down";
+
 export interface CubeEntry {
     volume: [Vec3, Vec3];
-    faces: Partial<Record<"North" | "South" | "East" | "West" | "Up" | "Down", FaceUV>>;
+    faces: Partial<Record<Direction, FaceUV>>;
     pivot?: Vec3;
     rotation?: Vec3;
 }

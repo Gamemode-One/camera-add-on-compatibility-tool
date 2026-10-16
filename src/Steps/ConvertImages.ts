@@ -1,25 +1,12 @@
 import fs from "fs";
 import path from "path";
 import { PNG } from "pngjs";
+import PixelCodec from "../PixelCodec.ts";
 
 const gridSize = 32;
 
-const base64Chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-
 export default class ConvertImages {
-    private static encodePixel(r: number, g: number, b: number, a: number, includeAlpha: boolean): string {
-        const r8 = Math.round(r * 255);
-        const g8 = Math.round(g * 255);
-        const b8 = Math.round(b * 255);
-        const rgb =
-            base64Chars[r8 >> 2] +
-            base64Chars[((r8 & 3) << 4) | (g8 >> 4)] +
-            base64Chars[((g8 & 15) << 2) | (b8 >> 6)] +
-            base64Chars[b8 & 63];
-        if (!includeAlpha) return rgb;
-        return rgb + base64Chars[Math.round(a * 63)];
-    }
-
+    /** Resamples an image to a `size` × `size` grid of nearest-neighbour samples, and encodes it */
     private static toPixelGrid(png: PNG, size: number): { size: number; pixels: string; hasAlpha: boolean } {
         const { width: srcWidth, height: srcHeight, data } = png;
         const raw: [number, number, number, number][] = [];
@@ -36,7 +23,7 @@ export default class ConvertImages {
             }
         }
 
-        return { size, pixels: raw.map(([r, g, b, a]) => ConvertImages.encodePixel(r, g, b, a, hasAlpha)).join(""), hasAlpha };
+        return { size, pixels: raw.map((pixel) => PixelCodec.encodePixel(pixel, hasAlpha)).join(""), hasAlpha };
     }
 
     public static generateImages(imagesDir: string): Record<string, { size: number; pixels: string; hasAlpha: boolean }> {

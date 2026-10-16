@@ -1,2 +1,4 @@
 node_modules/
 output/
+# local test scratch
+tmp/

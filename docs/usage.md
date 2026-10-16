@@ -93,9 +93,11 @@ If you encounter any issues, refer back to the Silverpack format guide and adjus
 
 To help with debugging, you can run the following command in-game:
 
-- `/gm1_ape:silverpack.log <type> <identifier>` — Log raw JSON of a silverpack element
+- `/gm1_ape:silverpack.log <type> <identifier>`
+    - Log raw JSON of a silverpack element
     - e.g. `/gm1_ape:silverpack.log blocks minecraft:stone`
-- `/gm1_ape:silverpack.debug <type> <identifier>` — Debug a block or entity registered in silverpack
+- `/gm1_ape:silverpack.debug <type> <identifier>`
+    - Debug a block or entity registered in silverpack
     - e.g. `/gm1_ape:silverpack.debug block minecraft:stone`
 
 ---

@@ -1,18 +1,21 @@
 import fs from "fs";
 import path from "path";
+import BuildBlocksDefFromBehaviorPack from "../Steps/BuildBlocksDefFromBehaviorPack.ts";
 import BuildBlocksDefFromResourcePack from "../Steps/BuildBlocksDefFromResourcePack.ts";
 import BuildEntitiesDefFromResourcePack from "../Steps/BuildEntitiesDefFromResourcePack.ts";
-import BuildBlocksDefFromBehaviorPack from "../Steps/BuildBlocksDefFromBehaviorPack.ts";
+import SkipLog from "../SkipLog.ts";
 import { type BlockEntry, type EntityEntry } from "../Types.ts";
 import Utils from "../Utils.ts";
+import Command from "./Command.ts";
 
-export default class ConvertMinecraftPacks {
+export default class ConvertMinecraftPacks extends Command {
     private readonly rpDir: string;
     private readonly bpDir: string | null;
     private readonly outputDir: string;
     private readonly copyAllAssets: boolean;
 
     public constructor(rpPath: string, outputPath: string, bpPath?: string, copyAllAssets = false) {
+        super();
         this.copyAllAssets = copyAllAssets;
         this.rpDir = path.resolve(rpPath);
         this.bpDir = bpPath ? path.resolve(bpPath) : null;
@@ -94,18 +97,10 @@ export default class ConvertMinecraftPacks {
         if (!fs.existsSync(srcRoot)) return 0;
 
         let copied = 0;
-        const walk = (dir: string) => {
-            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-                const srcPath = path.join(dir, entry.name);
-                if (entry.isDirectory()) {
-                    walk(srcPath);
-                } else if (pattern.test(entry.name)) {
-                    const dest = path.join(this.outputDir, path.relative(this.rpDir, srcPath));
-                    if (ConvertMinecraftPacks.copyFile(srcPath, dest)) copied++;
-                }
-            }
-        };
-        walk(srcRoot);
+        for (const srcPath of Utils.walkFiles(srcRoot, (name) => pattern.test(name))) {
+            const dest = path.join(this.outputDir, path.relative(this.rpDir, srcPath));
+            if (ConvertMinecraftPacks.copyFile(srcPath, dest)) copied++;
+        }
         return copied;
     }
 
@@ -123,25 +118,14 @@ export default class ConvertMinecraftPacks {
     }
 
     /** Writes report.md listing the blocks and entities that were skipped, if there are any */
-    private writeReport(): void {
-        const skippedBlocks = BuildBlocksDefFromResourcePack.getSkippedBlocks();
-        const skippedEntities = BuildEntitiesDefFromResourcePack.getSkippedEntities();
-        if (skippedBlocks.length === 0 && skippedEntities.length === 0) return;
+    private writeReport(skippedBlocks: SkipLog, skippedEntities: SkipLog): void {
+        if (skippedBlocks.isEmpty && skippedEntities.isEmpty) return;
 
-        let reportContent = "# Extraction Report\n\n";
-        reportContent += `Generated: ${new Date().toISOString()}\n\n`;
+        const reportContent = `# Extraction Report
 
-        if (skippedBlocks.length > 0) {
-            reportContent += `## Skipped Blocks (${skippedBlocks.length})\n\n`;
-            reportContent += skippedBlocks.map((b) => `- ${b.id}: ${b.reason}`).join("\n");
-            reportContent += "\n\n";
-        }
+Generated: ${new Date().toISOString()}
 
-        if (skippedEntities.length > 0) {
-            reportContent += `## Skipped Entities (${skippedEntities.length})\n\n`;
-            reportContent += skippedEntities.map((e) => `- ${e.id}: ${e.reason}`).join("\n");
-            reportContent += "\n\n";
-        }
+${skippedBlocks.toMarkdown("Skipped Blocks")}${skippedEntities.toMarkdown("Skipped Entities")}`;
 
         fs.writeFileSync(path.join(this.outputDir, "report.md"), reportContent);
     }
@@ -164,22 +148,15 @@ export default class ConvertMinecraftPacks {
     /** Copies the geometry files under `srcDir` that define a referenced geometry. Returns the number copied. */
     private copyReferencedGeometries(srcDir: string, destDir: string, geometryReferences: Set<string>): number {
         let copied = 0;
-        for (const file of fs.readdirSync(srcDir)) {
-            const srcPath = path.join(srcDir, file);
-            const destPath = path.join(destDir, file);
-
-            if (fs.statSync(srcPath).isDirectory()) {
-                copied += this.copyReferencedGeometries(srcPath, destPath, geometryReferences);
-            } else if (file.endsWith(".json")) {
-                try {
-                    if (ConvertMinecraftPacks.referencesGeometry(srcPath, geometryReferences)) {
-                        fs.mkdirSync(path.dirname(destPath), { recursive: true });
-                        fs.copyFileSync(srcPath, destPath);
-                        copied++;
-                    }
-                } catch {
-                    // Silently skip files that aren't valid geometry files
-                }
+        for (const srcPath of Utils.walkFiles(srcDir, (name) => name.endsWith(".json"))) {
+            try {
+                if (!ConvertMinecraftPacks.referencesGeometry(srcPath, geometryReferences)) continue;
+                const destPath = path.join(destDir, path.relative(srcDir, srcPath));
+                fs.mkdirSync(path.dirname(destPath), { recursive: true });
+                fs.copyFileSync(srcPath, destPath);
+                copied++;
+            } catch {
+                // Silently skip files that aren't valid geometry files
             }
         }
         return copied;
@@ -208,17 +185,10 @@ export default class ConvertMinecraftPacks {
     }
 
     public async run(): Promise<void> {
-        if (!fs.existsSync(this.rpDir)) {
-            console.error(`Error: Resource pack path does not exist: ${this.rpDir}`);
-            process.exit(1);
-        }
+        Command.requirePath(this.rpDir, "Resource pack path");
+        if (this.bpDir) Command.requirePath(this.bpDir, "Behavior pack path");
 
-        if (this.bpDir && !fs.existsSync(this.bpDir)) {
-            console.error(`Error: Behavior pack path does not exist: ${this.bpDir}`);
-            process.exit(1);
-        }
-
-        try {
+        await ConvertMinecraftPacks.guard(async () => {
             console.log(`\nGenerating silver pack for: ${this.rpDir}`);
             if (this.bpDir) {
                 console.log(`Using behavior pack: ${this.bpDir}`);
@@ -227,19 +197,21 @@ export default class ConvertMinecraftPacks {
             fs.mkdirSync(this.outputDir, { recursive: true });
 
             // Build blocks and entities
+            const skippedBlocks = new SkipLog();
+            const skippedEntities = new SkipLog();
             let blocks: Record<string, BlockEntry>;
             if (this.bpDir) {
                 blocks = BuildBlocksDefFromBehaviorPack.buildBlocksFromBehaviorPack(this.bpDir, this.rpDir);
                 console.log(`  Behavior pack blocks: ${Object.keys(blocks).length}`);
             } else {
-                blocks = BuildBlocksDefFromResourcePack.buildBlocksFromResourcePack(this.rpDir);
+                blocks = BuildBlocksDefFromResourcePack.buildBlocksFromResourcePack(this.rpDir, skippedBlocks);
             }
-            const entities = BuildEntitiesDefFromResourcePack.buildEntitiesFromResourcePack(this.rpDir);
+            const entities = BuildEntitiesDefFromResourcePack.buildEntitiesFromResourcePack(this.rpDir, skippedEntities);
 
             this.writeDefinitions(blocks, entities);
             console.log(`\nTotal blocks: ${Object.keys(blocks).length}`);
             console.log(`Total entities: ${Object.keys(entities).length}`);
-            this.writeReport();
+            this.writeReport(skippedBlocks, skippedEntities);
 
             // Copy referenced textures
             console.log("\nCopying textures…");
@@ -269,38 +241,28 @@ export default class ConvertMinecraftPacks {
 
             console.log(`\nOutput: ${this.outputDir}`);
             console.log(`Done at ${Utils.now()}.`);
-        } catch (err) {
-            console.error(`\nError: ${err instanceof Error ? err.message : String(err)}`);
-            process.exit(1);
-        }
+        });
     }
 
     public static async main() {
-        const rawArgs = process.argv.slice(2);
-        const copyAllAssets = rawArgs.includes("--all-assets");
-        const args = rawArgs.filter((arg) => arg !== "--all-assets");
+        const { positional, flags } = Command.parseArgs(
+            [
+                "Usage: npm run convert-minecraft-pack <resource-pack-path> [behavior-pack-path] <output-path> [--all-assets]",
+                "  resource-pack-path:  Path to the resource pack",
+                "  behavior-pack-path:  (Optional) Path to the behavior pack",
+                "  output-path:         Output directory for silverpack",
+                "  --all-assets:      Copy every texture and model in the pack, not just those referenced",
+            ],
+            2,
+            ["--all-assets"]
+        );
 
-        if (args.length < 2) {
-            console.error("Usage: npm run convert-minecraft-pack <resource-pack-path> [behavior-pack-path] <output-path> [--all-assets]");
-            console.error("  resource-pack-path:  Path to the resource pack");
-            console.error("  behavior-pack-path:  (Optional) Path to the behavior pack");
-            console.error("  output-path:         Output directory for silverpack");
-            console.error("  --all-assets:      Copy every texture and model in the pack, not just those referenced");
-            process.exit(1);
-        }
+        // With only two positional arguments the second is the output, otherwise it is the behavior pack
+        const [rpPath, ...rest] = positional;
+        const bpPath = positional.length === 2 ? undefined : rest[0];
+        const outputPath = positional.length === 2 ? rest[0] : rest[1];
 
-        const rpPath = args[0];
-        let bpPath: string | undefined;
-        let outputPath: string;
-
-        if (args.length === 2) {
-            outputPath = args[1];
-        } else {
-            bpPath = args[1];
-            outputPath = args[2];
-        }
-
-        const instance = new ConvertMinecraftPacks(rpPath, outputPath, bpPath, copyAllAssets);
+        const instance = new ConvertMinecraftPacks(rpPath, outputPath, bpPath, flags.has("--all-assets"));
         await instance.run();
     }
 }

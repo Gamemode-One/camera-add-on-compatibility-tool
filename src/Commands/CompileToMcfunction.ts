@@ -1,16 +1,18 @@
 import fs from "fs";
 import path from "path";
+import ConvertImages from "../Steps/ConvertImages.ts";
 import ConvertModels from "../Steps/ConvertModels.ts";
 import ConvertTextures from "../Steps/ConvertTextures.ts";
-import ConvertImages from "../Steps/ConvertImages.ts";
 import { type BlockEntry, type EntityEntry } from "../Types.ts";
 import Utils from "../Utils.ts";
+import Command from "./Command.ts";
 
-export default class CompileToMcfunction {
+export default class CompileToMcfunction extends Command {
     private readonly silverPackPath: string;
     private readonly outputFilePath: string;
 
     public constructor(silverPackPath: string, outputPathArg: string) {
+        super();
         this.silverPackPath = path.resolve(silverPackPath);
         const outputPath = path.resolve(outputPathArg);
         const isMcfunctionPath = outputPathArg.endsWith(".mcfunction");
@@ -80,20 +82,16 @@ export default class CompileToMcfunction {
     }
 
     public async run(): Promise<void> {
-        if (!fs.existsSync(this.silverPackPath)) {
-            console.error(`Error: Silverpack path does not exist: ${this.silverPackPath}`);
-            process.exit(1);
-        }
+        Command.requirePath(this.silverPackPath, "Silverpack path");
 
-        try {
+        await CompileToMcfunction.guard(async () => {
             console.log("\n[1/4] Loading silverpack…");
             console.log(`  ${this.silverPackPath}`);
 
             const { blocks, entities } = await Utils.loadSilverPacks([this.silverPackPath]);
 
             if (Object.keys(blocks).length === 0 && Object.keys(entities).length === 0) {
-                console.error("Error: No blocks or entities found in silverpack");
-                process.exit(1);
+                CompileToMcfunction.fail("Error: No blocks or entities found in silverpack");
             }
 
             console.log(`  blocks: ${Object.keys(blocks).length}`);
@@ -129,24 +127,18 @@ export default class CompileToMcfunction {
 
             console.log(`\nGenerated: ${this.outputFilePath}`);
             console.log(`Done at ${Utils.now()}.`);
-        } catch (err) {
-            console.error(`\nError: ${err instanceof Error ? err.message : String(err)}`);
-            process.exit(1);
-        }
+        });
     }
 
     public static async main() {
-        const args = process.argv.slice(2);
-
-        if (args.length < 2) {
-            console.error("Usage: npm run compile-to-mcfunction <silverpackPath> <outputPath>");
-            console.error("  silverpackPath:  Path to silverpack directory");
-            console.error("  outputPath:      Output file (or directory for .mcfunction file)");
-            process.exit(1);
-        }
-
-        const silverPackPath = args[0];
-        const outputPath = args[1];
+        const [silverPackPath, outputPath] = Command.parseArgs(
+            [
+                "Usage: npm run compile-to-mcfunction <silverpackPath> <outputPath>",
+                "  silverpackPath:  Path to silverpack directory",
+                "  outputPath:      Output file (or directory for .mcfunction file)",
+            ],
+            2
+        ).positional;
 
         const instance = new CompileToMcfunction(silverPackPath, outputPath);
         await instance.run();

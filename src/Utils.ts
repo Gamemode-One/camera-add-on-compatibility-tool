@@ -2,20 +2,61 @@ import fs from "fs";
 import path from "path";
 import {
     type BlockEntry,
+    type Direction,
     type EntityEntry,
     type PropertyValue,
     type TerrainTextureEntry,
     type UnitTexture,
     type Variant,
+    type VariantOverride,
 } from "./Types.ts";
-
-const UnitFaces = ["Up", "Down", "North", "South", "East", "West"] as const;
 
 interface VariantHolder {
     variants?: Variant<object>[];
 }
 
 export default class Utils {
+    /** The six faces of a unit block, in output order */
+    public static readonly faces = ["Up", "Down", "North", "South", "East", "West"] as const;
+
+    /** Order in which a unit block's faces are tried when one texture is needed to stand in for all of them */
+    public static readonly facePriority = ["Up", "North", "South", "East", "West", "Down"] as const;
+
+    /** Maps resource pack texture keys to face names; "all" and "side" expand to several faces */
+    public static readonly faceExpansion: Record<string, readonly string[]> = {
+        all: Utils.faces,
+        side: ["North", "South", "East", "West"],
+        up: ["Up"],
+        down: ["Down"],
+        north: ["North"],
+        south: ["South"],
+        east: ["East"],
+        west: ["West"],
+    };
+
+    /** Maps Bedrock geometry face names to face names */
+    public static readonly bedrockFaces: Record<string, Direction> = {
+        north: "North",
+        south: "South",
+        east: "East",
+        west: "West",
+        up: "Up",
+        down: "Down",
+    };
+
+    /**
+     * The Bedrock name written for each face by the debug output. North and South are swapped relative to `bedrockFaces`,
+     * as in the original DebugGeometry mapping.
+     */
+    public static readonly directionToBedrock: Record<Direction, string> = {
+        South: "north",
+        North: "south",
+        West: "west",
+        East: "east",
+        Up: "up",
+        Down: "down",
+    };
+
     /** A unit block's texture: `texture`, or the legacy `textures` key older silverpacks use */
     public static unitTexture(entry: BlockEntry): UnitTexture | undefined {
         return entry.type === "unit" ? (entry.texture ?? entry.textures) : undefined;
@@ -34,11 +75,11 @@ export default class Utils {
             if (texture === undefined) return;
 
             if (typeof texture === "object") {
-                const first = texture[UnitFaces[0]];
+                const first = texture[Utils.faces[0]];
                 const uniform =
                     first !== undefined &&
-                    Object.keys(texture).length === UnitFaces.length &&
-                    UnitFaces.every((face) => texture[face] === first);
+                    Object.keys(texture).length === Utils.faces.length &&
+                    Utils.faces.every((face) => texture[face] === first);
                 entry.texture = uniform ? first : texture;
             } else {
                 entry.texture = texture;
@@ -65,11 +106,25 @@ export default class Utils {
     private static expandTexture<T extends BlockEntry>(entry: T): T {
         if (entry.type !== "unit" || typeof entry.texture !== "string") return entry;
         const texture = entry.texture;
-        return { ...entry, texture: Object.fromEntries(UnitFaces.map((face) => [face, texture])) };
+        return { ...entry, texture: Object.fromEntries(Utils.faces.map((face) => [face, texture])) };
     }
 
     public static now(): string {
         return new Date().toLocaleTimeString();
+    }
+
+    /** The message of a thrown value, whether or not it is an Error */
+    public static errorMessage(err: unknown): string {
+        return err instanceof Error ? err.message : String(err);
+    }
+
+    /** Every file under `dir`, recursively, whose name passes `include` */
+    public static walkFiles(dir: string, include: (fileName: string) => boolean = () => true): string[] {
+        return fs.readdirSync(dir).flatMap((file) => {
+            const filePath = path.join(dir, file);
+            if (fs.statSync(filePath).isDirectory()) return Utils.walkFiles(filePath, include);
+            return include(file) ? [filePath] : [];
+        });
     }
 
     private static deepMerge<T extends object>(base: T, override: T): T {
@@ -178,7 +233,7 @@ export default class Utils {
     }
 
     /** Moves `base[prop=value]` entries into their base entry's `variants`, most-specific match first. */
-    private static foldVariantKeys(entries: Record<string, VariantHolder>, kind: string): void {
+    private static foldVariantKeys(entries: Record<string, VariantHolder>, kind: "block" | "entity"): void {
         for (const key of Object.keys(entries)) {
             const parsed = Utils.parseVariantKey(key);
             if (!parsed) continue;
@@ -188,7 +243,7 @@ export default class Utils {
 
             const base = entries[parsed.baseId];
             if (!base) {
-                console.warn(`  [${kind}s] Variant "${key}" has no base ${kind} "${parsed.baseId}", skipping`);
+                console.warn(`  [${Utils.plural(kind)}] Variant "${key}" has no base ${kind} "${parsed.baseId}", skipping`);
                 continue;
             }
 
@@ -199,9 +254,76 @@ export default class Utils {
             (base.variants ??= []).push({ match: parsed.match, entry });
         }
 
+        Utils.sortVariants(entries);
+    }
+
+    private static plural(kind: "block" | "entity"): string {
+        return kind === "block" ? "blocks" : "entities";
+    }
+
+    /** Sorts each entry's variants most-specific first (most matched properties), so the runtime picks the tightest match */
+    public static sortVariants(entries: Record<string, { variants?: { match: object }[] }>): void {
         for (const entry of Object.values(entries)) {
-            entry.variants?.sort((a: { match: object }, b: { match: object }) => Object.keys(b.match).length - Object.keys(a.match).length);
+            entry.variants?.sort((a, b) => Object.keys(b.match).length - Object.keys(a.match).length);
         }
+    }
+
+    /** Splits an injections file into plain overrides (keyed by id) and variant overrides (keyed by `id[property=value]`) */
+    public static splitOverrides<T>(raw: Record<string, T>): { plain: Record<string, T>; variants: VariantOverride<T>[] } {
+        const plain: Record<string, T> = {};
+        const variants: VariantOverride<T>[] = [];
+        for (const [key, value] of Object.entries(raw)) {
+            const parsed = Utils.parseVariantKey(key);
+            if (parsed) variants.push({ ...parsed, override: value });
+            else plain[key] = value;
+        }
+        return { plain, variants };
+    }
+
+    /**
+     * Merges each plain override into the generated entry with the same id, or adds it when none exists.
+     * `complete` finishes the merged entry, or returns undefined to drop it.
+     */
+    public static applyPlainOverrides<T extends object>(
+        generated: Record<string, T>,
+        plain: Record<string, (Partial<T> & { type?: unknown }) | false>,
+        complete: (base: T | undefined, merged: T, key: string) => T | undefined
+    ): Record<string, T> {
+        const output: Record<string, T> = {};
+        for (const key of new Set([...Object.keys(generated), ...Object.keys(plain)])) {
+            const merged = Utils.mergeEntry(generated[key], plain[key]);
+            if (merged === undefined) continue;
+            const completed = complete(generated[key], merged, key);
+            if (completed !== undefined) output[key] = completed;
+        }
+        return output;
+    }
+
+    /**
+     * Adds each variant override to its base entry's `variants`, and returns how many were added.
+     * `complete` finishes the merged variant entry before it is stored; a variant's own entry doesn't keep the base's variant list.
+     */
+    public static applyVariantOverrides<T extends { variants?: Variant<T>[] }>(
+        output: Record<string, T>,
+        variants: VariantOverride<(Partial<T> & { type?: unknown }) | false>[],
+        kind: "block" | "entity",
+        complete: (base: T, entry: T, label: string) => T = (_base, entry) => entry
+    ): number {
+        let added = 0;
+        for (const { baseId, match, override } of variants) {
+            const base = output[baseId];
+            if (!base) {
+                console.warn(`  [${Utils.plural(kind)}] Variant override for unknown ${kind} "${baseId}", skipping`);
+                continue;
+            }
+            const merged = Utils.mergeEntry(base, override);
+            if (!merged) continue;
+            const entry = complete(base, merged, `${baseId}[variant]`);
+            delete entry.variants;
+            (base.variants ??= []).push({ match, entry });
+            added++;
+        }
+        return added;
     }
 
     public static parsePropertyValue(raw: string): PropertyValue {
@@ -245,7 +367,15 @@ export default class Utils {
         return typeof tex?.path === "string" ? tex.path : undefined;
     }
 
+    /** Removes `//` and `/* *\/` comments, so a JSON file with comments can be parsed */
+    public static stripJsonComments(content: string): string {
+        return content
+            .replace(/\/\/.*$/gm, "")
+            .replace(/\/\*[\s\S]*?\*\//g, "")
+            .trim();
+    }
+
     public static readJsonc<T>(filePath: string): T {
-        return JSON.parse(fs.readFileSync(filePath, "utf-8").replace(/^\s*\/\/[^\n]*/gm, "")) as T;
+        return JSON.parse(Utils.stripJsonComments(fs.readFileSync(filePath, "utf-8"))) as T;
     }
 }

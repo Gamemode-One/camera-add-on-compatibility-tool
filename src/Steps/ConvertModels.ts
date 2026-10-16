@@ -1,7 +1,7 @@
 import fs from "fs";
-import path from "path";
 import * as THREE from "three";
 import type { CubeEntry, FaceUV, GeoEntry, Vec3 } from "../Types.ts";
+import Utils from "../Utils.ts";
 
 // ── rotation math (Three.js) ─────────────────────────────────────────────────
 
@@ -12,49 +12,6 @@ const quatB = new THREE.Quaternion();
 const mat3 = new THREE.Matrix3();
 const mat4 = new THREE.Matrix4();
 const vec = new THREE.Vector3();
-
-/** Minecraft Bedrock Euler angles (degrees) → THREE.Quaternion.
- *  Bedrock rotates in ZYX order, but its X and Z angles have the opposite sign to a standard right-handed rotation. */
-
-/** THREE.Quaternion → Minecraft Bedrock Euler angles (degrees). */
-
-/** Apply a quaternion rotation to a Vec3. */
-
-/**
- * Compose a bone rotation (outer) and a cube rotation (inner) into a single
- * equivalent rotation + pivot. All coordinates in the same space (geo pixels).
- *
- * Transform chain: result = R_bone(P_bone, R_cube(P_cube, v))
- * Combined: R = R_bone·R_cube, pivot P = (I−R)⁻¹·T
- * where T = P_bone + R_bone·(P_cube−P_bone) − R·P_cube
- */
-
-// Box UV layout for cube size [W, H, D] at UV offset [u0, v0]:
-//   Up:    (u0+D,       v0),     W×D
-//   Down:  (u0+D+W,     v0),     W×D
-//   East:  (u0,         v0+D),   D×H
-//   North: (u0+D,       v0+D),   W×H
-//   West:  (u0+D+W,     v0+D),   D×H
-//   South: (u0+D+W+D,   v0+D),   W×H
-
-/** Box UV layout; a mirrored box swaps its East/West rects and flips every face horizontally. */
-
-// Minecraft's model format stores origin/pivot/rotation with the X axis flipped
-// relative to how the model actually renders in-game — Blockbench compensates for
-// this in its viewport, but the raw geo JSON does not. Mirror everything on X here
-// so our output matches what Blockbench (and the game) actually display.
-
-// Mirroring the X axis preserves rotation about X but reverses the handedness
-// of rotations about Y and Z.
-
-const faceMap: Record<string, keyof CubeEntry["faces"]> = {
-    north: "North",
-    south: "South",
-    east: "East",
-    west: "West",
-    up: "Up",
-    down: "Down",
-};
 
 interface BedrockFaceUV {
     uv: [number, number];
@@ -87,12 +44,6 @@ interface BoneFrame {
     bakedBonePivot: Vec3;
     pivotDisplacement: Vec3;
 }
-
-// Get hierarchy chain from root to given bone
-
-// Accumulate all ancestor rotations (from root to the given bone)
-
-// Bake the pivot by transforming it through the parent hierarchy
 
 // ── raw geometry collection (pre-inheritance) ──────────────────────────────────
 
@@ -128,23 +79,35 @@ interface ResolvedGeo {
 /** Merge parent bones with child bones, matching by name — child wins on conflicts, order is preserved. */
 
 export default class ConvertModels {
+    /** Minecraft Bedrock Euler angles (degrees) → THREE.Quaternion.
+     *  Bedrock rotates in ZYX order, but its X and Z angles have the opposite sign to a standard right-handed rotation. */
     private static degToQuat(deg: Vec3, target: THREE.Quaternion = quat): THREE.Quaternion {
         const toRad = THREE.MathUtils.degToRad;
         euler.set(-toRad(deg[0]), toRad(deg[1]), -toRad(deg[2]), "ZYX");
         return target.setFromEuler(euler);
     }
 
+    /** THREE.Quaternion → Minecraft Bedrock Euler angles (degrees). */
     private static quatToEuler(q: THREE.Quaternion): Vec3 {
         const toDeg = THREE.MathUtils.radToDeg;
         euler.setFromQuaternion(q, "ZYX");
         return [parseFloat((-toDeg(euler.x)).toFixed(4)), parseFloat(toDeg(euler.y).toFixed(4)), parseFloat((-toDeg(euler.z)).toFixed(4))];
     }
 
+    /** Apply a quaternion rotation to a Vec3. */
     private static rotateVec3(q: THREE.Quaternion, v: Vec3): Vec3 {
         vec.set(v[0], v[1], v[2]).applyQuaternion(q);
         return [vec.x, vec.y, vec.z];
     }
 
+    /**
+     * Compose a bone rotation (outer) and a cube rotation (inner) into a single
+     * equivalent rotation + pivot. All coordinates in the same space (geo pixels).
+     *
+     * Transform chain: result = R_bone(P_bone, R_cube(P_cube, v))
+     * Combined: R = R_bone·R_cube, pivot P = (I−R)⁻¹·T
+     * where T = P_bone + R_bone·(P_cube−P_bone) − R·P_cube
+     */
     private static composeRotations(bonePivot: Vec3, boneRot: Vec3, cubePivot: Vec3, cubeRot: Vec3): { pivot: Vec3; rotation: Vec3 } {
         const qBone = ConvertModels.degToQuat(boneRot, quatA.clone());
         const qCube = ConvertModels.degToQuat(cubeRot, quatB.clone());
@@ -176,6 +139,13 @@ export default class ConvertModels {
         return { pivot, rotation: ConvertModels.quatToEuler(qCombined) };
     }
 
+    // Box UV layout for cube size [W, H, D] at UV offset [u0, v0]:
+    //   Up:    (u0+D,       v0),     W×D
+    //   Down:  (u0+D+W,     v0),     W×D
+    //   East:  (u0,         v0+D),   D×H
+    //   North: (u0+D,       v0+D),   W×H
+    //   West:  (u0+D+W,     v0+D),   D×H
+    //   South: (u0+D+W+D,   v0+D),   W×H
     private static boxUVToFaces(u0: number, v0: number, W: number, H: number, D: number): CubeEntry["faces"] {
         return {
             Up: [u0 + D, v0, W, D],
@@ -197,6 +167,7 @@ export default class ConvertModels {
         }
     }
 
+    /** Box UV layout; a mirrored box swaps its East/West rects and flips every face horizontally. */
     public static boxUVFaces(u0: number, v0: number, W: number, H: number, D: number, mirror: boolean): CubeEntry["faces"] {
         const faces = ConvertModels.boxUVToFaces(u0, v0, W, H, D);
         if (mirror) {
@@ -205,6 +176,14 @@ export default class ConvertModels {
         }
         return faces;
     }
+
+    // Minecraft's model format stores origin/pivot/rotation with the X axis flipped
+    // relative to how the model actually renders in-game — Blockbench compensates for
+    // this in its viewport, but the raw geo JSON does not. Mirror everything on X here
+    // so our output matches what Blockbench (and the game) actually display.
+
+    // Mirroring the X axis preserves rotation about X but reverses the handedness
+    // of rotations about Y and Z.
 
     private static flipXVolume(v: [Vec3, Vec3]): [Vec3, Vec3] {
         return [
@@ -225,7 +204,7 @@ export default class ConvertModels {
         uvObj: Record<string, { uv: [number, number]; uv_size?: [number, number]; uv_rotation?: number }>
     ): CubeEntry["faces"] {
         const faces: CubeEntry["faces"] = {};
-        for (const [key, label] of Object.entries(faceMap)) {
+        for (const [key, label] of Object.entries(Utils.bedrockFaces)) {
             const face = uvObj[key];
             if (!face) continue;
             const [u, v] = face.uv;
@@ -236,6 +215,7 @@ export default class ConvertModels {
         return faces;
     }
 
+    // Get hierarchy chain from root to given bone
     private static getHierarchyChain(bone: BedrockBone, boneMap: Map<string, BedrockBone>): BedrockBone[] {
         const chain: BedrockBone[] = [];
         const visited = new Set<string>();
@@ -257,6 +237,7 @@ export default class ConvertModels {
         return chain;
     }
 
+    // Accumulate all ancestor rotations (from root to the given bone)
     private static getAccumulatedBoneRotation(bone: BedrockBone, boneMap: Map<string, BedrockBone>): Vec3 {
         const chain = ConvertModels.getHierarchyChain(bone, boneMap);
         const rotations: Vec3[] = [];
@@ -277,6 +258,7 @@ export default class ConvertModels {
         return ConvertModels.quatToEuler(q);
     }
 
+    // Bake the pivot by transforming it through the parent hierarchy
     private static getBakedPivot(bone: BedrockBone, bonePivot: Vec3, boneMap: Map<string, BedrockBone>): Vec3 {
         const chain = ConvertModels.getHierarchyChain(bone, boneMap);
         let bakedPivot = bonePivot;
@@ -465,18 +447,8 @@ export default class ConvertModels {
         return resolved;
     }
 
-    private static scanGeoFiles(dir: string): string[] {
-        const files: string[] = [];
-        for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-            const full = path.join(dir, entry.name);
-            if (entry.isDirectory()) files.push(...ConvertModels.scanGeoFiles(full));
-            else if (entry.name.endsWith(".json")) files.push(full);
-        }
-        return files;
-    }
-
     public static generateModels(modelsDirs: string[], allowedModels?: Set<string>): Record<string, GeoEntry> {
-        const geoFiles = modelsDirs.filter((d) => fs.existsSync(d)).flatMap((d) => ConvertModels.scanGeoFiles(d));
+        const geoFiles = modelsDirs.filter((d) => fs.existsSync(d)).flatMap((d) => Utils.walkFiles(d, (name) => name.endsWith(".json")));
         return ConvertModels.generateModelsFromFiles(geoFiles, allowedModels);
     }
 
