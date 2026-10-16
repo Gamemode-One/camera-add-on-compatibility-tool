@@ -1,3 +1,4 @@
+import stripJsonComments from "strip-json-comments";
 import fs from "fs";
 import path from "path";
 import Data from "../Data.ts";
@@ -29,7 +30,7 @@ export default class BuildEntitiesDefFromResourcePack {
         for (const filePath of Utils.walkFiles(entityDir, (name) => name.endsWith(".json"))) {
             try {
                 const content = fs.readFileSync(filePath, "utf-8");
-                const cleanedContent = Utils.stripJsonComments(content);
+                const cleanedContent = stripJsonComments(content);
                 const desc = JSON.parse(cleanedContent)?.["minecraft:client_entity"]?.description;
 
                 const identifier: string | undefined = desc?.identifier;

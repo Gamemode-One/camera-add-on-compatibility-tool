@@ -1,9 +1,7 @@
 import fs from "fs";
 import path from "path";
-import ConvertImages from "../Steps/ConvertImages.ts";
-import ConvertModels from "../Steps/ConvertModels.ts";
-import ConvertTextures from "../Steps/ConvertTextures.ts";
-import { type BlockDefinitions, type EntityDefinitions, type ImageEntry, type RegisterSection } from "../Types.ts";
+import SilverPack from "../SilverPack.ts";
+import { type RegisterSection } from "../Types.ts";
 import Utils from "../Utils.ts";
 import Command from "./Command.ts";
 
@@ -30,37 +28,23 @@ export default class CompileToMcfunction extends Command {
     public async run(): Promise<void> {
         this.requirePath(this.silverPackPath, "Silverpack path");
 
-        const { blocks, entities } = await Utils.loadSilverPacks([this.silverPackPath]);
-        if (Object.keys(blocks).length === 0 && Object.keys(entities).length === 0) {
-            this.fail("Error: No blocks or entities found in silverpack");
-        }
+        const silverPack = await SilverPack.load([this.silverPackPath]);
+        if (silverPack.isEmpty) this.fail("Error: No blocks or entities found in silverpack");
+
+        const images = await silverPack.convertImages();
 
         const sections: RegisterSection[] = [
-            ["geometries", this.buildGeometries(blocks, entities)],
-            ["textures", this.buildTextures(blocks, entities)],
-            ["images", this.buildImages()],
-            ["blocks", blocks],
-            ["entities", Utils.withoutType(entities)],
+            ["geometries", silverPack.convertModels()],
+            ["textures", silverPack.convertTextures()],
+            ["images", images],
+            ["blocks", silverPack.blocks],
+            ["entities", Utils.withoutType(silverPack.entities)],
         ];
 
         fs.mkdirSync(path.dirname(this.outputFilePath), { recursive: true });
         fs.writeFileSync(this.outputFilePath, this.buildMcfunction(sections));
 
         console.log(`Done at ${Utils.now()}.`);
-    }
-
-    private buildGeometries(blocks: BlockDefinitions, entities: EntityDefinitions): Record<string, unknown> {
-        const modelsDir = path.join(this.silverPackPath, "models");
-        const modelsDirs = fs.existsSync(modelsDir) ? [modelsDir] : [];
-        return ConvertModels.generateModels(modelsDirs, Utils.collectAllowedModels(blocks, entities));
-    }
-
-    private buildTextures(blocks: BlockDefinitions, entities: EntityDefinitions): Record<string, unknown> {
-        return ConvertTextures.generateTextures([this.silverPackPath], Utils.collectTextureKeys(blocks, entities));
-    }
-
-    private buildImages(): Record<string, ImageEntry> {
-        return ConvertImages.generateImages(path.join(this.silverPackPath, "images"));
     }
 
     private buildMcfunction(sections: RegisterSection[]): string {

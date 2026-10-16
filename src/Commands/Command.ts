@@ -1,4 +1,5 @@
 import fs from "fs";
+import { parseArgs } from "node:util";
 import { type CommandSpec } from "../Types.ts";
 
 export default abstract class Command {
@@ -6,10 +7,16 @@ export default abstract class Command {
     protected readonly flags: Set<string>;
 
     protected constructor(spec: CommandSpec) {
-        const argv = process.argv.slice(2);
         const knownFlags = spec.flags ?? [];
-        this.flags = new Set(argv.filter((arg) => knownFlags.includes(arg)));
-        this.positional = argv.filter((arg) => !knownFlags.includes(arg));
+        const { values, positionals } = parseArgs({
+            args: process.argv.slice(2),
+            allowPositionals: true,
+            strict: false,
+            options: Object.fromEntries(knownFlags.map((flag) => [flag.slice(2), { type: "boolean" as const }])),
+        });
+
+        this.flags = new Set(knownFlags.filter((flag) => values[flag.slice(2)] === true));
+        this.positional = positionals;
 
         // If too few positional arguments were provided, print the usage and exit
         if (this.positional.length < spec.minPositional) this.fail(...spec.usage);

@@ -5,10 +5,6 @@ import type { CubeEntry, FaceUV, GeoEntry, Vec3 } from "../Types.ts";
 import Utils from "../Utils.ts";
 import Command from "./Command.ts";
 
-const round = (n: number): number => Math.round(n * 10000) / 10000;
-
-const scale = (v: Vec3): Vec3 => [round(v[0] * 16), round(v[1] * 16), round(v[2] * 16)];
-
 export default class DebugGeometry extends Command {
     private readonly inputPath: string;
     private readonly outputPath: string | undefined;
@@ -58,9 +54,13 @@ export default class DebugGeometry extends Command {
 
     private cubeToBedrock(cube: CubeEntry): Record<string, unknown> {
         const [lo, hi] = cube.volume;
-        const origin = scale([-hi[0], lo[1], lo[2]]);
-        const max = scale([-lo[0], hi[1], hi[2]]);
-        const size: Vec3 = [round(max[0] - origin[0]), round(max[1] - origin[1]), round(max[2] - origin[2])];
+        const origin = DebugGeometry.scale([-hi[0], lo[1], lo[2]]);
+        const max = DebugGeometry.scale([-lo[0], hi[1], hi[2]]);
+        const size: Vec3 = [
+            DebugGeometry.round(max[0] - origin[0]),
+            DebugGeometry.round(max[1] - origin[1]),
+            DebugGeometry.round(max[2] - origin[2]),
+        ];
 
         const out: Record<string, unknown> = { origin, size };
         const box = this.detectBoxUV(cube.faces, size);
@@ -71,8 +71,8 @@ export default class DebugGeometry extends Command {
             out.uv = this.perFaceUV(cube.faces);
         }
         if (cube.pivot && cube.rotation) {
-            out.pivot = scale([-cube.pivot[0], cube.pivot[1], cube.pivot[2]]);
-            out.rotation = [cube.rotation[0], round(-cube.rotation[1]), round(-cube.rotation[2])];
+            out.pivot = DebugGeometry.scale([-cube.pivot[0], cube.pivot[1], cube.pivot[2]]);
+            out.rotation = [cube.rotation[0], DebugGeometry.round(-cube.rotation[1]), DebugGeometry.round(-cube.rotation[2])];
         }
         return out;
     }
@@ -109,6 +109,14 @@ export default class DebugGeometry extends Command {
                 return !!a && !!b && a.every((n, i) => Math.abs((n ?? 0) - (b[i] ?? 0)) < 1e-3);
             });
         return matches ? { u0, v0, mirror } : null;
+    }
+
+    public static round(n: number): number {
+        return Math.round(n * 10000) / 10000;
+    }
+
+    public static scale(v: Vec3): Vec3 {
+        return [DebugGeometry.round(v[0] * 16), DebugGeometry.round(v[1] * 16), DebugGeometry.round(v[2] * 16)];
     }
 }
 

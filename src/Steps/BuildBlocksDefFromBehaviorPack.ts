@@ -1,3 +1,4 @@
+import stripJsonComments from "strip-json-comments";
 import fs from "fs";
 import path from "path";
 import { type BlockEntry, type TerrainData } from "../Types.ts";
@@ -118,7 +119,7 @@ export default class BuildBlocksDefFromBehaviorPack {
         Utils.walkFiles(blocksPath, (name) => name.endsWith(".json")).forEach((filePath) => {
             try {
                 const content = fs.readFileSync(filePath, "utf-8");
-                const cleanedContent = Utils.stripJsonComments(content);
+                const cleanedContent = stripJsonComments(content);
                 const blockDef: BlockDefinition = JSON.parse(cleanedContent);
                 const description = blockDef["minecraft:block"]?.description;
                 const components = blockDef["minecraft:block"]?.components;

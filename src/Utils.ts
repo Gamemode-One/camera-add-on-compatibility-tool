@@ -1,21 +1,17 @@
 import fs from "fs";
 import path from "path";
+import deepmerge from "deepmerge";
+import stripJsonComments from "strip-json-comments";
 import {
     type BlockEntry,
     type Direction,
     type EntityDefinitions,
-    type EntityEntry,
     type PropertyValue,
-    type SilverPack,
     type TerrainTextureEntry,
     type UnitTexture,
     type Variant,
     type VariantOverride,
 } from "./Types.ts";
-
-interface VariantHolder {
-    variants?: Variant<object>[];
-}
 
 export default class Utils {
     /** The six faces of a unit block, in output order */
@@ -94,23 +90,6 @@ export default class Utils {
         }
     }
 
-    /** Renames a loaded entry's legacy `textures` (and its variants') to `texture`, so packs using either key merge */
-    private static renameLegacyTextures<T extends BlockEntry>(entry: T): T {
-        if (entry.type === "unit" && entry.textures !== undefined) {
-            entry.texture ??= entry.textures;
-            delete entry.textures;
-        }
-        for (const variant of entry.variants ?? []) Utils.renameLegacyTextures(variant.entry);
-        return entry;
-    }
-
-    /** Expands a single-path unit texture to all six faces, so a per-face override merges into it rather than replacing it */
-    private static expandTexture<T extends BlockEntry>(entry: T): T {
-        if (entry.type !== "unit" || typeof entry.texture !== "string") return entry;
-        const texture = entry.texture;
-        return { ...entry, texture: Object.fromEntries(Utils.faces.map((face) => [face, texture])) };
-    }
-
     public static now(): string {
         return new Date().toLocaleTimeString();
     }
@@ -129,142 +108,13 @@ export default class Utils {
 
     /** Every file under `dir`, recursively, whose name passes `include` */
     public static walkFiles(dir: string, include: (fileName: string) => boolean = () => true): string[] {
-        return fs.readdirSync(dir).flatMap((file) => {
-            const filePath = path.join(dir, file);
-            if (fs.statSync(filePath).isDirectory()) return Utils.walkFiles(filePath, include);
-            return include(file) ? [filePath] : [];
-        });
+        return fs
+            .readdirSync(dir, { recursive: true, withFileTypes: true })
+            .filter((entry) => entry.isFile() && include(entry.name))
+            .map((entry) => path.join(entry.parentPath, entry.name));
     }
 
-    private static deepMerge<T extends object>(base: T, override: T): T {
-        const result: Record<string, unknown> = { ...(base as Record<string, unknown>) };
-        for (const [key, overrideValue] of Object.entries(override)) {
-            const baseValue = result[key];
-            result[key] =
-                Utils.isPlainObject(overrideValue) && Utils.isPlainObject(baseValue)
-                    ? Utils.deepMerge(baseValue, overrideValue)
-                    : overrideValue;
-        }
-        return result as T;
-    }
-
-    private static isPlainObject(value: unknown): value is Record<string, unknown> {
-        return value !== null && typeof value === "object" && !Array.isArray(value);
-    }
-
-    public static collectAllowedModels(blocks: Record<string, BlockEntry>, entities: Record<string, EntityEntry>): Set<string> {
-        const stripNamespace = (id: string): string => id.replace(/^minecraft:/, "");
-        const geometries = new Set<string>();
-
-        for (const block of Object.values(blocks)) {
-            if (block.type === "model" && block.geometry) geometries.add(stripNamespace(block.geometry));
-            for (const variant of block.variants ?? []) {
-                if (variant.entry.type === "model" && variant.entry.geometry) geometries.add(stripNamespace(variant.entry.geometry));
-            }
-        }
-
-        for (const entity of Object.values(entities)) {
-            if (entity.geometry) geometries.add(stripNamespace(entity.geometry));
-            for (const variant of entity.variants ?? []) {
-                if (variant.entry.geometry) geometries.add(stripNamespace(variant.entry.geometry));
-            }
-        }
-
-        return geometries;
-    }
-
-    public static collectTextureKeys(blocks: Record<string, BlockEntry>, entities: Record<string, EntityEntry>): string[] {
-        const textures = new Set<string>();
-
-        const addTexture = (texture: string | undefined) => {
-            if (texture) textures.add(texture);
-        };
-
-        const addEntry = (entry: BlockEntry) => {
-            if (entry.type === "model") return addTexture(entry.texture);
-            const texture = Utils.unitTexture(entry);
-            if (typeof texture === "string") addTexture(texture);
-            else for (const face of Object.values(texture ?? {})) addTexture(face);
-        };
-
-        for (const block of Object.values(blocks)) {
-            addEntry(block);
-            for (const variant of block.variants ?? []) addEntry(variant.entry);
-        }
-
-        for (const entity of Object.values(entities)) {
-            addTexture(entity.texture);
-            for (const variant of entity.variants ?? []) {
-                addTexture(variant.entry.texture);
-            }
-        }
-
-        return Array.from(textures);
-    }
-
-    public static async loadSilverPacks(silverPackPaths: string[]): Promise<SilverPack> {
-        const blocks: Record<string, BlockEntry> = {};
-        const entities: Record<string, EntityEntry> = {};
-
-        for (let i = 0; i < silverPackPaths.length; i++) {
-            const silverPackDir = silverPackPaths[i];
-            console.log(`  [${i + 1}/${silverPackPaths.length}] ${silverPackDir}`);
-
-            const blockDefPath = path.join(silverPackDir, "definitions", "blocks.json");
-            const entityDefPath = path.join(silverPackDir, "definitions", "entities.json");
-
-            if (fs.existsSync(blockDefPath)) {
-                const loadedBlocks: Record<string, BlockEntry> = JSON.parse(fs.readFileSync(blockDefPath, "utf-8"));
-                for (const [key, loaded] of Object.entries(loadedBlocks)) {
-                    const value = Utils.renameLegacyTextures(loaded);
-                    const base = blocks[key];
-                    const perFaceOverride = value.type === "unit" && typeof value.texture === "object";
-                    blocks[key] = base ? Utils.deepMerge(perFaceOverride ? Utils.expandTexture(base) : base, value) : value;
-                }
-            }
-
-            if (fs.existsSync(entityDefPath)) {
-                const loadedEntities: Record<string, EntityEntry> = JSON.parse(fs.readFileSync(entityDefPath, "utf-8"));
-                for (const [key, value] of Object.entries(loadedEntities)) {
-                    entities[key] = entities[key] ? Utils.deepMerge(entities[key], value) : value;
-                }
-            }
-        }
-
-        Utils.foldVariantKeys(blocks, "block");
-        Utils.foldVariantKeys(entities, "entity");
-        // Compiled output always uses `texture`, collapsed to a single path where every face matches
-        Utils.normalizeUnitTextures(blocks);
-
-        return { blocks, entities };
-    }
-
-    /** Moves `base[prop=value]` entries into their base entry's `variants`, most-specific match first. */
-    private static foldVariantKeys(entries: Record<string, VariantHolder>, kind: "block" | "entity"): void {
-        for (const key of Object.keys(entries)) {
-            const parsed = Utils.parseVariantKey(key);
-            if (!parsed) continue;
-
-            const override = entries[key];
-            delete entries[key];
-
-            const base = entries[parsed.baseId];
-            if (!base) {
-                console.warn(`  [${Utils.plural(kind)}] Variant "${key}" has no base ${kind} "${parsed.baseId}", skipping`);
-                continue;
-            }
-
-            const baseWithoutVariants = { ...base };
-            delete baseWithoutVariants.variants;
-            const entry = Utils.mergeEntry(baseWithoutVariants, override);
-            if (!entry) continue;
-            (base.variants ??= []).push({ match: parsed.match, entry });
-        }
-
-        Utils.sortVariants(entries);
-    }
-
-    private static plural(kind: "block" | "entity"): string {
+    public static plural(kind: "block" | "entity"): string {
         return kind === "block" ? "blocks" : "entities";
     }
 
@@ -374,15 +224,16 @@ export default class Utils {
         return typeof tex?.path === "string" ? tex.path : undefined;
     }
 
-    /** Removes `//` and `/* *\/` comments, so a JSON file with comments can be parsed */
-    public static stripJsonComments(content: string): string {
-        return content
-            .replace(/\/\/.*$/gm, "")
-            .replace(/\/\*[\s\S]*?\*\//g, "")
-            .trim();
+    public static readJsonc<T>(filePath: string): T {
+        return JSON.parse(stripJsonComments(fs.readFileSync(filePath, "utf-8"))) as T;
     }
 
-    public static readJsonc<T>(filePath: string): T {
-        return JSON.parse(Utils.stripJsonComments(fs.readFileSync(filePath, "utf-8"))) as T;
+    public static stripNamespace(id: string): string {
+        return id.replace(/^minecraft:/, "");
+    }
+
+    /** Merges `override` into `base`; arrays in the override replace those in the base rather than being joined */
+    public static deepMerge<T extends object>(base: T, override: T): T {
+        return deepmerge(base, override, { arrayMerge: (_target, source) => source });
     }
 }

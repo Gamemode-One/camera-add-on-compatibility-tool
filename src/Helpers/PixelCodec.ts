@@ -1,5 +1,6 @@
 import fs from "fs";
 import { PNG } from "pngjs";
+import TGA from "tga";
 import type { Pixel, Pixels } from "../Types.ts";
 
 /** Converts between image files and the pixel data that the blob files store */
@@ -81,67 +82,31 @@ export default class PixelCodec {
         return { pixels: rows, width, height };
     }
 
-    private static readTgaPixel(buf: Buffer, offset: number, bpp: number): Pixel {
-        // TGA stores BGR(A)
-        const b = buf[offset] / 255,
-            g = buf[offset + 1] / 255,
-            r = buf[offset + 2] / 255;
-        const a = bpp >= 4 ? buf[offset + 3] / 255 : 1;
-        const norm = (v: number) => Math.round(v * 100000) / 100000;
-        if (a < 1) return [norm(r), norm(g), norm(b), norm(a)];
-        return [norm(r), norm(g), norm(b)];
-    }
-
-    /** Reads an uncompressed or RLE TGA file into rows of 0–1 float pixels, top row first; null when the file isn't a supported TGA */
+    /** Reads a TGA file into rows of 0–1 float pixels, top row first; null when it can't be read */
     public static decodeTga(filePath: string): { pixels: Pixels; width: number; height: number } | null {
-        const buf = fs.readFileSync(filePath);
-        if (buf.length < 18) return null;
-
-        const idLen = buf[0];
-        const cmType = buf[1];
-        const imgType = buf[2];
-        const width = buf.readUInt16LE(12);
-        const height = buf.readUInt16LE(14);
-        const bpp = buf[16] >> 3;
-        const imgDesc = buf[17];
-
-        if ((imgType !== 2 && imgType !== 10) || bpp < 3 || bpp > 4) return null;
-
-        let offset = 18 + idLen;
-        if (cmType === 1) offset += buf.readUInt16LE(5) * Math.ceil(buf[7] / 8);
-
-        const total = width * height;
-        const flatPixels: Pixel[] = new Array(total);
-
-        if (imgType === 2) {
-            for (let i = 0; i < total; i++) {
-                flatPixels[i] = PixelCodec.readTgaPixel(buf, offset + i * bpp, bpp);
-            }
-        } else {
-            // RLE (type 10)
-            let i = 0;
-            while (i < total) {
-                const h = buf[offset++];
-                const count = (h & 0x7f) + 1;
-                if (h & 0x80) {
-                    const px = PixelCodec.readTgaPixel(buf, offset, bpp);
-                    offset += bpp;
-                    for (let j = 0; j < count && i < total; j++, i++) flatPixels[i] = px;
-                } else {
-                    for (let j = 0; j < count && i < total; j++, i++, offset += bpp) {
-                        flatPixels[i] = PixelCodec.readTgaPixel(buf, offset, bpp);
-                    }
-                }
-            }
+        let tga: TGA;
+        try {
+            tga = new TGA(fs.readFileSync(filePath), { dontFixAlpha: true });
+        } catch {
+            return null;
         }
 
-        const topToBottom = (imgDesc & 0x20) !== 0;
+        const { width, height, pixels } = tga;
         const rows: Pixels = [];
         for (let y = 0; y < height; y++) {
-            const srcY = topToBottom ? y : height - 1 - y;
-            rows.push(flatPixels.slice(srcY * width, (srcY + 1) * width));
+            const row: Pixel[] = [];
+            for (let x = 0; x < width; x++) row.push(PixelCodec.tgaPixel(pixels, (y * width + x) * 4));
+            rows.push(row);
         }
-
         return { pixels: rows, width, height };
+    }
+
+    private static tgaPixel(pixels: Uint8Array, i: number): Pixel {
+        const norm = (v: number) => Math.round(v * 100000) / 100000;
+        const r = norm(pixels[i] / 255);
+        const g = norm(pixels[i + 1] / 255);
+        const b = norm(pixels[i + 2] / 255);
+        const a = pixels[i + 3] / 255;
+        return a < 1 ? [r, g, b, norm(a)] : [r, g, b];
     }
 }

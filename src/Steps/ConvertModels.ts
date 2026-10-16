@@ -1,6 +1,7 @@
 import fs from "fs";
 import * as THREE from "three";
 import type { CubeEntry, FaceUV, GeoEntry, Vec3 } from "../Types.ts";
+import type SilverPack from "../SilverPack.ts";
 import Utils from "../Utils.ts";
 
 // ── rotation math (Three.js) ─────────────────────────────────────────────────
@@ -447,9 +448,9 @@ export default class ConvertModels {
         return resolved;
     }
 
-    public static generateModels(modelsDirs: string[], allowedModels?: Set<string>): Record<string, GeoEntry> {
-        const geoFiles = modelsDirs.filter((d) => fs.existsSync(d)).flatMap((d) => Utils.walkFiles(d, (name) => name.endsWith(".json")));
-        return ConvertModels.generateModelsFromFiles(geoFiles, allowedModels);
+    public static convert(silverPack: SilverPack): Record<string, GeoEntry> {
+        const geoFiles = silverPack.modelsDirs.flatMap((d) => Utils.walkFiles(d, (name) => name.endsWith(".json")));
+        return ConvertModels.generateModelsFromFiles(geoFiles, silverPack.getReferencedGeometries());
     }
 
     public static generateModelsFromFiles(geoFiles: string[], allowedModels?: Set<string>): Record<string, GeoEntry> {

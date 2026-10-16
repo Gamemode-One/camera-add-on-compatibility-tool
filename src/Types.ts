@@ -63,11 +63,6 @@ export type EntityEntry = ModelTypeEntry;
 export type BlockDefinitions = Record<string, BlockEntry>;
 export type EntityDefinitions = Record<string, EntityEntry>;
 
-export interface SilverPack {
-    blocks: BlockDefinitions;
-    entities: EntityDefinitions;
-}
-
 export interface ImageEntry {
     size: number;
     pixels: string;

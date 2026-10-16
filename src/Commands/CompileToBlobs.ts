@@ -1,9 +1,7 @@
 import fs from "fs";
 import path from "path";
-import ConvertImages from "../Steps/ConvertImages.ts";
-import ConvertModels from "../Steps/ConvertModels.ts";
-import ConvertTextures from "../Steps/ConvertTextures.ts";
-import { type BlockDefinitions, type EntityDefinitions, type ImageEntry } from "../Types.ts";
+import SilverPack from "../SilverPack.ts";
+import { type BlockDefinitions, type EntityDefinitions } from "../Types.ts";
 import Utils from "../Utils.ts";
 import Command from "./Command.ts";
 
@@ -29,17 +27,14 @@ export default class CompileToBlobs extends Command {
     public async run(): Promise<void> {
         for (const silverPackDir of this.silverPackPaths) this.requirePath(silverPackDir, "Silverpack path");
 
-        const { blocks, entities } = await Utils.loadSilverPacks(this.silverPackPaths);
+        const silverPack = await SilverPack.load(this.silverPackPaths);
+        if (silverPack.isEmpty) this.fail("Error: No blocks or entities found in any silverpack path");
 
-        if (Object.keys(blocks).length === 0 && Object.keys(entities).length === 0) {
-            this.fail("Error: No blocks or entities found in any silverpack path");
-        }
-
-        this.writeBlockBlob(blocks);
-        this.writeEntityBlob(entities);
-        await this.writeModelBlob(blocks, entities);
-        await this.writeTextureBlob(blocks, entities);
-        this.writeImageBlob();
+        this.writeBlockBlob(silverPack.blocks);
+        this.writeEntityBlob(silverPack.entities);
+        this.writeModelBlob(silverPack);
+        this.writeTextureBlob(silverPack);
+        await this.writeImageBlob(silverPack);
 
         console.log(`Done at ${Utils.now()}.`);
     }
@@ -47,40 +42,28 @@ export default class CompileToBlobs extends Command {
     private writeBlockBlob(blocks: BlockDefinitions): void {
         const blob: Record<string, object> = {};
         for (const [id, entry] of Object.entries(blocks)) blob[id] = entry;
-        this.writeBlob(this.outputDir, "Blocks.js", blob);
+        this.writeBlob("Blocks.js", blob);
     }
 
     private writeEntityBlob(entities: EntityDefinitions): void {
-        this.writeBlob(this.outputDir, "Entities.js", Utils.withoutType(entities));
+        this.writeBlob("Entities.js", Utils.withoutType(entities));
     }
 
-    private async writeModelBlob(blocks: BlockDefinitions, entities: EntityDefinitions): Promise<void> {
-        const modelsDirs = this.silverPackPaths.map((p) => path.join(p, "models")).filter((p) => fs.existsSync(p));
-        const allowedModels = Utils.collectAllowedModels(blocks, entities);
-        const models = await Promise.resolve(ConvertModels.generateModels(modelsDirs, allowedModels));
-        this.writeBlob(this.outputDir, "Geometries.js", models);
+    private writeModelBlob(silverPack: SilverPack): void {
+        this.writeBlob("Geometries.js", silverPack.convertModels());
     }
 
-    private async writeTextureBlob(blocks: BlockDefinitions, entities: EntityDefinitions): Promise<void> {
-        const textureKeys = Utils.collectTextureKeys(blocks, entities);
-        const textures = await Promise.resolve(ConvertTextures.generateTextures(this.silverPackPaths, textureKeys));
-        this.writeBlob(this.outputDir, "Textures.js", textures);
+    private writeTextureBlob(silverPack: SilverPack): void {
+        this.writeBlob("Textures.js", silverPack.convertTextures());
     }
 
-    private writeImageBlob(): void {
-        const images: Record<string, ImageEntry> = {};
-        for (const silverPackDir of this.silverPackPaths) {
-            const imagesDir = path.join(silverPackDir, "images");
-            const packImages = ConvertImages.generateImages(imagesDir);
-            Object.assign(images, packImages);
-        }
-        this.writeBlob(this.outputDir, "Images.js", images);
+    private async writeImageBlob(silverPack: SilverPack): Promise<void> {
+        this.writeBlob("Images.js", await silverPack.convertImages());
     }
 
-    private writeBlob(outputDir: string, filename: string, data: unknown): void {
-        fs.mkdirSync(outputDir, { recursive: true });
-        const filePath = path.join(outputDir, filename);
-        fs.writeFileSync(filePath, `export default ${JSON.stringify(data)}\n`);
+    private writeBlob(filename: string, data: unknown): void {
+        fs.mkdirSync(this.outputDir, { recursive: true });
+        fs.writeFileSync(path.join(this.outputDir, filename), `export default ${JSON.stringify(data)}\n`);
     }
 }
 

@@ -1,48 +1,54 @@
 import fs from "fs";
 import path from "path";
-import { PNG } from "pngjs";
+import sharp from "sharp";
 import PixelCodec from "../Helpers/PixelCodec.ts";
+import type SilverPack from "../SilverPack.ts";
 import { type ImageEntry } from "../Types.ts";
 
 const gridSize = 32;
 
 export default class ConvertImages {
-    private static toPixelGrid(png: PNG, size: number): ImageEntry {
-        const { width: srcWidth, height: srcHeight, data } = png;
-        const raw: [number, number, number, number][] = [];
-        let hasAlpha = false;
-
-        for (let x = 0; x < size; x++) {
-            const srcX = Math.min(Math.floor(((x + 0.5) * srcWidth) / size), srcWidth - 1);
-            for (let y = 0; y < size; y++) {
-                const srcY = Math.min(Math.floor(((y + 0.5) * srcHeight) / size), srcHeight - 1);
-                const i = (srcY * srcWidth + srcX) * 4;
-                const a = data[i + 3] / 255;
-                if (a < 1) hasAlpha = true;
-                raw.push([data[i] / 255, data[i + 1] / 255, data[i + 2] / 255, a]);
-            }
-        }
-
-        return { size, pixels: raw.map((pixel) => PixelCodec.encodePixel(pixel, hasAlpha)).join(""), hasAlpha };
+    public static async convert(silverPack: SilverPack): Promise<Record<string, ImageEntry>> {
+        const output: Record<string, ImageEntry> = {};
+        for (const dir of silverPack.paths) Object.assign(output, await ConvertImages.readImagesDir(path.join(dir, "images")));
+        return output;
     }
 
-    public static generateImages(imagesDir: string): Record<string, ImageEntry> {
+    private static async readImagesDir(imagesDir: string): Promise<Record<string, ImageEntry>> {
         const output: Record<string, ImageEntry> = {};
-
         if (!fs.existsSync(imagesDir)) return output;
 
         const files = fs.readdirSync(imagesDir, { recursive: true, encoding: "utf-8" }) as string[];
-        let count = 0;
-
         for (const rel of files) {
             if (!rel.endsWith(".png")) continue;
             const key = rel.replace(/\\/g, "/").replace(/\.png$/, "");
-            const png = PNG.sync.read(fs.readFileSync(path.join(imagesDir, rel)));
-            output[key] = ConvertImages.toPixelGrid(png, gridSize);
-            count++;
+            output[key] = await ConvertImages.toPixelGrid(path.join(imagesDir, rel));
+        }
+        return output;
+    }
+
+    /**
+     * Scales the image to a square grid with nearest-neighbour sampling, then encodes it column by column.
+     * Colour and alpha are resized separately, because sharp premultiplies alpha and can shift the colours of partly transparent pixels.
+     */
+    private static async toPixelGrid(file: string): Promise<ImageEntry> {
+        const scale = { fit: "fill", kernel: "nearest" } as const;
+        const [colour, alpha] = await Promise.all([
+            sharp(file).removeAlpha().resize(gridSize, gridSize, scale).raw().toBuffer(),
+            sharp(file).ensureAlpha().extractChannel(3).resize(gridSize, gridSize, scale).raw().toBuffer(),
+        ]);
+
+        const raw: [number, number, number, number][] = [];
+        let hasAlpha = false;
+        for (let x = 0; x < gridSize; x++) {
+            for (let y = 0; y < gridSize; y++) {
+                const a = alpha[y * gridSize + x] / 255;
+                if (a < 1) hasAlpha = true;
+                const i = (y * gridSize + x) * 3;
+                raw.push([colour[i] / 255, colour[i + 1] / 255, colour[i + 2] / 255, a]);
+            }
         }
 
-        console.log(`  [images] ${count} image(s) processed`);
-        return output;
+        return { size: gridSize, pixels: raw.map((pixel) => PixelCodec.encodePixel(pixel, hasAlpha)).join(""), hasAlpha };
     }
 }
