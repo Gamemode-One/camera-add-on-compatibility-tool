@@ -57,7 +57,7 @@ export default abstract class Command {
     protected abstract run(): Promise<void>;
 
     /** Writes a file, creating its folder if needed */
-    protected writeFile(filePath: string, contents: string): void {
+    protected writeFile(filePath: string, contents: string | Uint8Array): void {
         fs.mkdirSync(path.dirname(filePath), { recursive: true });
         fs.writeFileSync(filePath, contents);
     }
