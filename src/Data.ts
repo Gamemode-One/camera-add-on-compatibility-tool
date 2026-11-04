@@ -70,6 +70,8 @@ export default class Data {
     public static readonly PaletteSingleCharColors = 64;
     /** Most colours a palette can index at all (two characters) */
     public static readonly PaletteMaxColors = 4096;
+    /** Most colors ColorReducer compares one by one; images with more are grouped into coarser colors first */
+    public static readonly ColorReducerMaxClusters = 2048;
 
     //#endregion
 

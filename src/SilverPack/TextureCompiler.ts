@@ -2,6 +2,7 @@ import fs from "fs";
 import Data from "../Data.ts";
 import path from "path";
 import Utils from "../Utils.ts";
+import ColorReducer from "./ColorReducer.ts";
 import PixelCodec, { type DecodedImage } from "./PixelCodec.ts";
 import type SilverPack from "./SilverPack.ts";
 import type { TextureDefinitions, TextureEntry, TextureFormat } from "./Types.ts";
@@ -39,11 +40,21 @@ export default class TextureCompiler {
         for (const key of missing) console.warn(`  Warning: texture "${key}" is referenced but not found`);
 
         const output: TextureDefinitions = {};
-        for (const [key, texture] of Object.entries(optimized)) output[key] = this.encodeTexture(texture.image, texture.format);
+        let reducedCount = 0;
+        const encode = (key: string, image: DecodedImage, format: InputFormat): void => {
+            // In a TGA, alpha is a tint mask rather than transparency
+            const reduced = ColorReducer.reduce(image, format !== "tga");
+            if (reduced !== image) reducedCount++;
+            output[key] = this.encodeTexture(reduced, format);
+        };
+
+        for (const [key, texture] of Object.entries(optimized)) encode(key, texture.image, texture.format);
         for (const [key, texture] of found) {
             const image = this.readTexture(texture);
-            if (image) output[key] = this.encodeTexture(image, texture.format);
+            if (image) encode(key, image, texture.format);
         }
+
+        console.log(`Reduced colors: ${reducedCount.toLocaleString()} textures to ${Data.PaletteSingleCharColors} or fewer`);
         return output;
     }
 
