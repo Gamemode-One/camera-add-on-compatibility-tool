@@ -7,6 +7,7 @@ import {
     type BlockDefinitions,
     type BlockEntry,
     type EntityDefinitions,
+    type EntityEntry,
     type PropertyValue,
     type UnitBlockEntry,
     type Variant,
@@ -72,46 +73,33 @@ export default class Definitions {
 
     /** Every geometry the blocks and entities (and their variants) use, without namespace */
     public referencedGeometries(): Set<string> {
-        const geometries = new Set<string>();
-
-        for (const block of Object.values(this.blocks)) {
-            if (block.type === "model" && block.geometry) geometries.add(Utils.stripNamespace(block.geometry));
-            for (const variant of block.variants ?? []) {
-                if (variant.entry.type === "model" && variant.entry.geometry) geometries.add(Utils.stripNamespace(variant.entry.geometry));
-            }
-        }
-
-        for (const entity of Object.values(this.entities)) {
-            if (entity.geometry) geometries.add(Utils.stripNamespace(entity.geometry));
-            for (const variant of entity.variants ?? []) {
-                if (variant.entry.geometry) geometries.add(Utils.stripNamespace(variant.entry.geometry));
-            }
-        }
-
-        return geometries;
+        return new Set(this.allEntries().flatMap((entry) => Definitions.geometryOf(entry) ?? []));
     }
 
     /** Every texture path the blocks and entities (and their variants) use */
     public referencedTextures(): Set<string> {
-        const textures = new Set<string>();
+        return new Set(this.allEntries().flatMap((entry) => Definitions.texturesOf(entry)));
+    }
 
-        const addEntry = (entry: BlockEntry) => {
-            const texture = entry.texture;
-            if (typeof texture === "string") textures.add(texture);
-            else for (const face of Object.values(texture ?? {})) textures.add(face);
-        };
+    /** Every block and entity entry, each followed by its variants' entries */
+    public allEntries(): (BlockEntry | EntityEntry)[] {
+        const entries: (BlockEntry | EntityEntry)[] = [];
+        for (const block of Object.values(this.blocks)) entries.push(block, ...(block.variants ?? []).map((variant) => variant.entry));
+        for (const entity of Object.values(this.entities)) entries.push(entity, ...(entity.variants ?? []).map((variant) => variant.entry));
+        return entries;
+    }
 
-        for (const block of Object.values(this.blocks)) {
-            addEntry(block);
-            for (const variant of block.variants ?? []) addEntry(variant.entry);
-        }
+    /** The geometry a model entry uses, without namespace; undefined for a unit block */
+    public static geometryOf(entry: BlockEntry | EntityEntry): string | undefined {
+        if (entry.type === "unit" || !entry.geometry) return undefined;
+        return Utils.stripNamespace(entry.geometry);
+    }
 
-        for (const entity of Object.values(this.entities)) {
-            textures.add(entity.texture);
-            for (const variant of entity.variants ?? []) textures.add(variant.entry.texture);
-        }
-
-        return textures;
+    /** The texture paths an entry uses: its one texture, or one per face */
+    public static texturesOf(entry: BlockEntry | EntityEntry): string[] {
+        const texture = entry.texture;
+        if (typeof texture === "string") return [texture];
+        return Object.values(texture ?? {});
     }
 
     /** Entity definitions without `type`, which the compiled output leaves out */

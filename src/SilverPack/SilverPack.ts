@@ -8,6 +8,7 @@ import { type CompiledPack } from "./Types.ts";
 import GeometryCompiler from "./GeometryCompiler.ts";
 import TextureCompiler from "./TextureCompiler.ts";
 import ImageCompiler from "./ImageCompiler.ts";
+import UvOptimizer from "./UvOptimizer.ts";
 
 export default class SilverPack {
     public readonly paths: string[];
@@ -39,10 +40,13 @@ export default class SilverPack {
     }
 
     public async compile(): Promise<CompiledPack> {
+        const raw = GeometryCompiler.parse(this);
+        const optimized = UvOptimizer.optimizeSilverPack(this, raw);
+
         // In registration order: assets before the blocks and entities that use them
         return {
-            geometries: GeometryCompiler.convert(this),
-            textures: TextureCompiler.convert(this),
+            geometries: GeometryCompiler.convert(this, { ...raw, ...optimized.geometries }),
+            textures: TextureCompiler.convert(this, optimized.textures),
             images: await ImageCompiler.convert(this),
             blocks: this.definitions.blocks,
             entities: this.definitions.entitiesWithoutType(),

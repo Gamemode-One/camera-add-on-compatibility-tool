@@ -65,14 +65,7 @@ export default class Cube {
     }
 
     private faces(): CubeEntry["faces"] {
-        const uv = this.data.uv;
-        const [sx, sy, sz] = this.data.size;
-
-        if (Array.isArray(uv)) return GeometryUtils.boxUVFaces(uv[0], uv[1], sx, sy, sz, this.mirror);
-
-        const faces = uv && typeof uv === "object" ? GeometryUtils.perFaceUVToFaces(uv) : {};
-        if (this.mirror) GeometryUtils.flipFacesHorizontally(faces);
-        return faces;
+        return GeometryUtils.cubeFaces(this.data, this.mirror);
     }
 
     private applyRotation(entry: CubeEntry): void {

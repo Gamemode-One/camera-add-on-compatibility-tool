@@ -7,11 +7,15 @@ import { type CubeEntry, type GeoDefinitions } from "./Types.ts";
 import Bone from "../Geometry/Bone.ts";
 
 export default class GeometryCompiler {
-    /** Bakes the geometries the silverpack's definitions reference, warning about any that no model file declares */
-    public static convert(silverPack: SilverPack): GeoDefinitions {
-        const referenced = silverPack.definitions.referencedGeometries();
+    /** Every geometry declared in the silverpack's model files, before inheritance is resolved */
+    public static parse(silverPack: SilverPack): RawGeoDefinitions {
         const geoFiles = silverPack.modelsDirs.flatMap((d) => Utils.walkFiles(d, (name) => name.endsWith(Data.JsonExtension)));
-        const raw = this.parseFiles(geoFiles);
+        return this.parseFiles(geoFiles);
+    }
+
+    /** Bakes the geometries the silverpack's definitions reference, warning about any that no model file declares */
+    public static convert(silverPack: SilverPack, raw: RawGeoDefinitions): GeoDefinitions {
+        const referenced = silverPack.definitions.referencedGeometries();
 
         const missing = [...referenced].filter((id) => !Object.hasOwn(raw, id));
         const foundCount = referenced.size - missing.length;

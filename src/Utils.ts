@@ -29,8 +29,12 @@ export default class Utils {
 
     /** Warns that a pack file was left out because it could not be read */
     public static warnSkipped(kind: string, filePath: string, err: unknown): void {
-        const msg = err instanceof Error ? err.message : String(err);
-        console.warn(`  Warning: skipping unreadable ${kind} file ${Utils.displayPath(filePath)}: ${msg}`);
+        console.warn(`  Warning: skipping unreadable ${kind} file ${Utils.displayPath(filePath)}: ${Utils.errorMessage(err)}`);
+    }
+
+    /** The message of a caught error, which may not be an `Error` */
+    public static errorMessage(err: unknown): string {
+        return err instanceof Error ? err.message : String(err);
     }
 
     /** A path relative to the working directory, for logs */

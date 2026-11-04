@@ -54,6 +54,8 @@ export default class Data {
     public static readonly PixelsPerBlock = 16;
     public static readonly DefaultTextureSize = 64;
     public static readonly ImageGridSize = 32;
+    /** Widest atlas UvOptimizer packs a geometry's faces into */
+    public static readonly AtlasMaxSize = 2048;
 
     //#endregion
 

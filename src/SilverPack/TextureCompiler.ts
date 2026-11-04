@@ -5,21 +5,28 @@ import Utils from "../Utils.ts";
 import PixelCodec, { type DecodedImage } from "./PixelCodec.ts";
 import type SilverPack from "./SilverPack.ts";
 import type { TextureDefinitions, TextureEntry, TextureFormat } from "./Types.ts";
+import type { OptimizedTexture } from "./UvOptimizer.ts";
 
-type InputFormat = "png" | "tga";
+/** The file formats a silverpack texture can be read from */
+export type InputFormat = "png" | "tga";
 
-interface FoundTexture {
+export interface FoundTexture {
     path: string;
     format: InputFormat;
 }
 
 export default class TextureCompiler {
-    /** Encodes the textures the silverpack's definitions reference, warning about any that no silverpack has */
-    public static convert(silverPack: SilverPack): TextureDefinitions {
+    /**
+     * Encodes the textures the silverpack's definitions reference, warning about any that no silverpack has.
+     * `optimized` textures are encoded in place of the files on disk.
+     */
+    public static convert(silverPack: SilverPack, optimized: Record<string, OptimizedTexture> = {}): TextureDefinitions {
         const referenced = silverPack.definitions.referencedTextures();
         const found = new Map<string, FoundTexture>();
         const missing: string[] = [];
         for (const key of referenced) {
+            if (Object.hasOwn(optimized, key)) continue;
+
             const texture = this.findTexture(silverPack.paths, key);
             if (texture) found.set(key, texture);
             else missing.push(key);
@@ -27,29 +34,33 @@ export default class TextureCompiler {
 
         const pngCount = [...found.values()].filter((texture) => texture.format === "png").length;
         const formats = found.size > 0 ? ` (${pngCount.toLocaleString()} png, ${(found.size - pngCount).toLocaleString()} tga)` : "";
-        console.log(`Compiling textures: ${found.size.toLocaleString()} of ${referenced.size.toLocaleString()} referenced${formats}`);
+        const count = found.size + Object.keys(optimized).length;
+        console.log(`Compiling textures: ${count.toLocaleString()} of ${referenced.size.toLocaleString()} referenced${formats}`);
         for (const key of missing) console.warn(`  Warning: texture "${key}" is referenced but not found`);
 
         const output: TextureDefinitions = {};
+        for (const [key, texture] of Object.entries(optimized)) output[key] = this.encodeTexture(texture.image, texture.format);
         for (const [key, texture] of found) {
-            const encoded = this.encodeTexture(texture);
-            if (encoded) output[key] = encoded;
+            const image = this.readTexture(texture);
+            if (image) output[key] = this.encodeTexture(image, texture.format);
         }
         return output;
     }
 
-    /** Encodes a texture file; null when it can't be read */
-    private static encodeTexture(found: FoundTexture): TextureEntry | null {
-        let image: DecodedImage;
+    /** Decodes a texture file to RGBA; null when it can't be read */
+    public static readTexture(found: FoundTexture): DecodedImage | null {
         try {
-            image = found.format === "png" ? PixelCodec.decodePng(found.path) : PixelCodec.decodeTga(found.path);
+            return found.format === "png" ? PixelCodec.decodePng(found.path) : PixelCodec.decodeTga(found.path);
         } catch (err) {
             Utils.warnSkipped("texture", found.path, err);
             return null;
         }
+    }
 
+    /** Encodes decoded RGBA pixels as a texture entry, keeping the source's format */
+    private static encodeTexture(image: DecodedImage, format: InputFormat): TextureEntry {
         const { rgba, width, height } = image;
-        const hasAlpha = found.format === "tga" || PixelCodec.hasTransparency(rgba);
+        const hasAlpha = format === "tga" || PixelCodec.hasTransparency(rgba);
         const palette = PixelCodec.encodePalette(PixelCodec.encodePixels(rgba, hasAlpha));
 
         return {
@@ -57,13 +68,13 @@ export default class TextureCompiler {
             ...(palette.palette === undefined ? {} : { palette: palette.palette }),
             width,
             height,
-            format: this.outputFormat(found.format, hasAlpha),
+            format: this.outputFormat(format, hasAlpha),
             uvScale: 1.0,
         };
     }
 
     /** The texture file for `key` in the last silverpack that has one, preferring PNG over TGA */
-    private static findTexture(silverPackDirs: string[], key: string): FoundTexture | null {
+    public static findTexture(silverPackDirs: string[], key: string): FoundTexture | null {
         for (const dir of [...silverPackDirs].reverse()) {
             const pngPath = path.join(dir, `${key}${Data.PngExtension}`);
             if (fs.existsSync(pngPath)) return { path: pngPath, format: "png" };
