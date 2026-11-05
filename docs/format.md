@@ -6,6 +6,7 @@ A silverpack is a standardized intermediate format used by Gamemode One's Camera
 
 ```
 silverpack/
+├── config.json         # Optional compile settings
 ├── definitions/
 │   ├── blocks.json     # Block definitions (Custom JSON format)
 │   └── entities.json   # Entity definitions (Custom JSON format)
@@ -13,6 +14,24 @@ silverpack/
 ├── textures/           # Texture files (PNG or TGA)
 └── images/             # Image assets (PNG)
 ```
+
+## config.json
+
+An optional file that turns on extra steps when the silverpack is compiled. The source files are never changed.
+
+```json
+{
+    "optimizeUVs": true,
+    "reduceColors": true
+}
+```
+
+| Property       | Type    | Default | Description                                                |
+| -------------- | ------- | ------- | ---------------------------------------------------------- |
+| `optimizeUVs`  | boolean | `false` | Packs each geometry's textures down to the pixels it uses  |
+| `reduceColors` | boolean | `false` | Limits each texture to 64 colors, chosen from that texture |
+
+An option that is left out uses its default. When compiling several silverpacks together, each option takes its value from the last silverpack that sets it.
 
 ## definitions/blocks.json
 
@@ -34,12 +53,8 @@ The blocks definition file contains all block entries with their rendering prope
 
 ```json
 {
-    "block_identifier": {
-        /* block entry */
-    },
-    "block_identifier[properties]": {
-        /* block variant */
-    }
+    "block_identifier": {/* block entry */},
+    "block_identifier[properties]": {/* block variant */}
 }
 ```
 
@@ -52,11 +67,11 @@ Block identifiers follow the Minecraft format:
 
 #### Common
 
-| Property        | Type    | Description                                    |
-| --------------- | ------- | ---------------------------------------------- |
-| `type`          | string  | Either `"unit"` or `"model"`                   |
-| `isUncentered`  | boolean | Whether block is not centered (e.g., flowers)  |
-| `preserveAlpha` | boolean | Whether to preserve transparency for TGA files |
+| Property        | Type    | Description                                            |
+| --------------- | ------- | ------------------------------------------------------ |
+| `type`          | string  | Either `"unit"` or `"model"`                           |
+| `isUncentered`  | boolean | Whether block is not centered (e.g., flowers)          |
+| `preserveAlpha` | boolean | Whether to preserve transparency for TGA files         |
 | `rotation`      | object  | Overrides how the block's states rotate it (see below) |
 
 ##### Rotation override
@@ -153,12 +168,8 @@ The entities definition file contains all entity entries with their rendering pr
 
 ```json
 {
-    "entity_identifier": {
-        /* entity entry */
-    },
-    "entity_identifier[properties]": {
-        /* entity variant */
-    }
+    "entity_identifier": {/* entity entry */},
+    "entity_identifier[properties]": {/* entity variant */}
 }
 ```
 

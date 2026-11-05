@@ -3,6 +3,7 @@ import { type Direction } from "./SilverPack/Types.ts";
 export default class Data {
     //#region Silverpack layout
 
+    public static readonly SilverpackConfigFile = "config.json";
     public static readonly SilverpackDefinitionsDir = "definitions";
     public static readonly SilverpackBlocksFile = "blocks.json";
     public static readonly SilverpackEntitiesFile = "entities.json";

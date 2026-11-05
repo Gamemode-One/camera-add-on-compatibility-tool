@@ -1,5 +1,15 @@
 import type Data from "../Data.ts";
 
+//#region Config
+
+/** The optional steps a silverpack's config file turns on */
+export interface SilverPackConfig {
+    optimizeUVs: boolean;
+    reduceColors: boolean;
+}
+
+//#endregion
+
 //#region Blocks
 
 export type PropertyValue = string | number | boolean;

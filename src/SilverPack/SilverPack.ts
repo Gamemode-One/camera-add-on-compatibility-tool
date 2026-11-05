@@ -4,15 +4,16 @@ import Data from "../Data.ts";
 import Utils from "../Utils.ts";
 
 import Definitions from "./Definitions.ts";
-import { type CompiledPack } from "./Types.ts";
+import { type CompiledPack, type SilverPackConfig } from "./Types.ts";
 import GeometryCompiler from "./GeometryCompiler.ts";
 import TextureCompiler from "./TextureCompiler.ts";
 import ImageCompiler from "./ImageCompiler.ts";
-import UvOptimizer from "./UvOptimizer.ts";
+import UvOptimizer, { type OptimizedAssets } from "./UvOptimizer.ts";
 
 export default class SilverPack {
     public readonly paths: string[];
     public readonly definitions: Definitions;
+    public readonly config: SilverPackConfig;
 
     public get isEmpty(): boolean {
         return this.definitions.isEmpty;
@@ -22,9 +23,10 @@ export default class SilverPack {
         return this.paths.map((p) => path.join(p, Data.SilverpackModelsDir)).filter((p) => fs.existsSync(p));
     }
 
-    private constructor(paths: string[], definitions: Definitions) {
+    private constructor(paths: string[], definitions: Definitions, config: SilverPackConfig) {
         this.paths = paths;
         this.definitions = definitions;
+        this.config = config;
     }
 
     public static load(paths: string[]): SilverPack {
@@ -36,12 +38,17 @@ export default class SilverPack {
 
         const definitions = Definitions.load(paths);
         console.log(`Definitions: ${definitions.describe()}`);
-        return new SilverPack(paths, definitions);
+
+        const config = this.loadConfig(paths);
+        console.log(`Config: optimizeUVs ${config.optimizeUVs}, reduceColors ${config.reduceColors}`);
+        return new SilverPack(paths, definitions, config);
     }
 
     public async compile(): Promise<CompiledPack> {
         const raw = GeometryCompiler.parse(this);
-        const optimized = UvOptimizer.optimizeSilverPack(this, raw);
+        const optimized: OptimizedAssets = this.config.optimizeUVs
+            ? UvOptimizer.optimizeSilverPack(this, raw)
+            : { geometries: {}, textures: {} };
 
         // In registration order: assets before the blocks and entities that use them
         return {
@@ -51,5 +58,25 @@ export default class SilverPack {
             blocks: this.definitions.blocks,
             entities: this.definitions.entitiesWithoutType(),
         };
+    }
+
+    /** Merges each silverpack's optional config file over the defaults; later paths override earlier ones. Like definitions, a file that can't be parsed is an error */
+    private static loadConfig(paths: string[]): SilverPackConfig {
+        const config: SilverPackConfig = { optimizeUVs: false, reduceColors: false };
+        for (const dir of paths) {
+            const configPath = path.join(dir, Data.SilverpackConfigFile);
+            if (!fs.existsSync(configPath)) continue;
+
+            for (const [key, value] of Object.entries(Utils.readJsonc<Record<string, unknown>>(configPath))) {
+                if (!Object.hasOwn(config, key)) {
+                    console.warn(`  Warning: unknown option "${key}" in ${Utils.displayPath(configPath)}`);
+                    continue;
+                }
+                if (typeof value !== "boolean")
+                    throw new Error(`Option "${key}" in ${Utils.displayPath(configPath)} must be true or false`);
+                config[key as keyof SilverPackConfig] = value;
+            }
+        }
+        return config;
     }
 }

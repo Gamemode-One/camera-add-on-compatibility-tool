@@ -43,7 +43,7 @@ export default class TextureCompiler {
         let reducedCount = 0;
         const encode = (key: string, image: DecodedImage, format: InputFormat): void => {
             // In a TGA, alpha is a tint mask rather than transparency
-            const reduced = ColorReducer.reduce(image, format !== "tga");
+            const reduced = silverPack.config.reduceColors ? ColorReducer.reduce(image, format !== "tga") : image;
             if (reduced !== image) reducedCount++;
             output[key] = this.encodeTexture(reduced, format);
         };
@@ -54,7 +54,9 @@ export default class TextureCompiler {
             if (image) encode(key, image, texture.format);
         }
 
-        console.log(`Reduced colors: ${reducedCount.toLocaleString()} textures to ${Data.PaletteSingleCharColors} or fewer`);
+        if (silverPack.config.reduceColors) {
+            console.log(`Reduced colors: ${reducedCount.toLocaleString()} textures to ${Data.PaletteSingleCharColors} or fewer`);
+        }
         return output;
     }
 
