@@ -2,10 +2,17 @@ import type Data from "../Data.ts";
 
 //#region Config
 
+/** Shrinks textures of `minHeight` pixels or taller by `factor` */
+export interface DownscaleRule {
+    minHeight: number;
+    factor: number;
+}
+
 /** The optional steps a silverpack's config file turns on */
 export interface SilverPackConfig {
     optimizeUVs: boolean;
     reduceColors: boolean;
+    downscale: DownscaleRule[];
 }
 
 //#endregion

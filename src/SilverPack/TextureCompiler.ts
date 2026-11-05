@@ -45,19 +45,29 @@ export default class TextureCompiler {
             // In a TGA, alpha is a tint mask rather than transparency
             const reduced = silverPack.config.reduceColors ? ColorReducer.reduce(image, format !== "tga") : image;
             if (reduced !== image) reducedCount++;
-            output[key] = this.encodeTexture(reduced, format);
+            output[key] = this.encodeTexture(reduced, format, silverPack.downscaler.uvScale(key));
         };
 
         for (const [key, texture] of Object.entries(optimized)) encode(key, texture.image, texture.format);
         for (const [key, texture] of found) {
-            const image = this.readTexture(texture);
+            const image = this.loadTexture(silverPack, key, texture);
             if (image) encode(key, image, texture.format);
         }
 
+        if (silverPack.config.downscale.length > 0) {
+            console.log(`Downscaled: ${silverPack.downscaler.downscaledCount.toLocaleString()} textures`);
+        }
         if (silverPack.config.reduceColors) {
             console.log(`Reduced colors: ${reducedCount.toLocaleString()} textures to ${Data.PaletteSingleCharColors} or fewer`);
         }
         return output;
+    }
+
+    /** Decodes a texture file to RGBA, downscaled as the silverpack's config says; null when it can't be read */
+    public static loadTexture(silverPack: SilverPack, key: string, found: FoundTexture): DecodedImage | null {
+        const image = this.readTexture(found);
+        // In a TGA, alpha is a tint mask rather than transparency
+        return image && silverPack.downscaler.apply(key, image, found.format !== "tga");
     }
 
     /** Decodes a texture file to RGBA; null when it can't be read */
@@ -71,7 +81,7 @@ export default class TextureCompiler {
     }
 
     /** Encodes decoded RGBA pixels as a texture entry, keeping the source's format */
-    private static encodeTexture(image: DecodedImage, format: InputFormat): TextureEntry {
+    private static encodeTexture(image: DecodedImage, format: InputFormat, uvScale: number): TextureEntry {
         const { rgba, width, height } = image;
         const hasAlpha = format === "tga" || PixelCodec.hasTransparency(rgba);
         const palette = PixelCodec.encodePalette(PixelCodec.encodePixels(rgba, hasAlpha));
@@ -82,7 +92,7 @@ export default class TextureCompiler {
             width,
             height,
             format: this.outputFormat(format, hasAlpha),
-            uvScale: 1.0,
+            uvScale,
         };
     }
 

@@ -7,6 +7,7 @@ import Definitions from "./Definitions.ts";
 import { type DecodedImage } from "./PixelCodec.ts";
 import type SilverPack from "./SilverPack.ts";
 import TextureCompiler, { type InputFormat } from "./TextureCompiler.ts";
+import TextureDownscaler from "./TextureDownscaler.ts";
 import { type CubeEntry, type Direction, type FaceUV } from "./Types.ts";
 
 /** A rectangle in texture pixels with a positive size, possibly fractional */
@@ -23,15 +24,22 @@ interface CubeTarget {
     mirrored: boolean;
 }
 
-/** Where a slot (a whole-pixel rect of the source texture) sits in the atlas */
+/** A whole-pixel rect of the source texture, and the size it is shrunk to in the atlas */
+interface Slot {
+    source: Rect;
+    w: number;
+    h: number;
+}
+
+/** Where a slot sits in the atlas */
 interface Placement {
     x: number;
     y: number;
-    slot: Rect;
+    slot: Slot;
 }
 
 interface Layout {
-    /** Keyed by the slot's `key` */
+    /** Keyed by the `key` of the slot's source rect */
     placements: Map<string, Placement>;
     width: number;
     height: number;
@@ -48,10 +56,11 @@ interface Usage {
     otherTextures: Set<string>;
 }
 
-/** A geometry's textures, read from disk, and the factor that scales its declared UVs to their pixels */
+/** A geometry's textures read from disk, the factor that scales its declared UVs to their pixels, and the factor to shrink its faces by */
 interface LoadedTextures {
     textures: Map<string, OptimizedTexture>;
     scale: number;
+    downscale: number;
 }
 
 /** A texture UvOptimizer repacked, encoded in place of the file on disk; `format` is the file's format */
@@ -104,11 +113,11 @@ export default class UvOptimizer {
                 if (cubes.size === 0) continue;
 
                 // One layout, from the faces alone, packs every texture the geometry uses
-                const layout = this.planAtlas(cubes);
+                const layout = this.planAtlas(cubes, loaded.downscale);
                 this.rewriteCubes(cubes, layout);
                 geometries[geoId] = { textureWidth: layout.width, textureHeight: layout.height, bones };
                 for (const [textureKey, texture] of loaded.textures) {
-                    textures[textureKey] = { image: this.packTexture(texture.image, layout), format: texture.format };
+                    textures[textureKey] = { image: this.packTexture(texture, layout), format: texture.format };
                 }
             } catch (err) {
                 errors.push(`can't optimize geometry "${geoId}": ${Utils.errorMessage(err)}`);
@@ -193,7 +202,10 @@ export default class UvOptimizer {
         if (height / declaredHeight !== scale) {
             return `its textures are ${width}x${height} but it declares ${declaredWidth}x${declaredHeight}, which is not a uniform scale`;
         }
-        return { textures, scale };
+
+        // The textures share a height, so they share a factor
+        const factors = [...textures.keys()].map((textureKey) => silverPack.downscaler.factorFor(textureKey, height));
+        return { textures, scale, downscale: factors[0] };
     }
 
     //#endregion
@@ -258,40 +270,52 @@ export default class UvOptimizer {
     }
 
     /**
-     * A face moved with its slot to `placement`. It keeps its size and its offset within the slot, so it samples the
-     * same texels; a negative size mirrors it, so the mirror is kept.
+     * A face moved with its slot to `placement`. Its size and its offset within the slot shrink with the slot, so it
+     * still spans the same part of it; a negative size mirrors it, so the mirror is kept.
      */
-    private static moveFace(face: FaceUV, placement: Placement): FaceUV {
+    private static moveFace(face: FaceUV, { x, y, slot }: Placement): FaceUV {
         const [, , w, h, rotation] = face;
         const start = this.normalize(face);
-        const u = this.clean(placement.x + (start.x - placement.slot.x) + (w < 0 ? start.w : 0));
-        const v = this.clean(placement.y + (start.y - placement.slot.y) + (h < 0 ? start.h : 0));
-        return rotation ? [u, v, w, h, rotation] : [u, v, w, h];
+        const scaleX = slot.w / slot.source.w;
+        const scaleY = slot.h / slot.source.h;
+        const u = this.clean(x + (start.x - slot.source.x + (w < 0 ? start.w : 0)) * scaleX);
+        const v = this.clean(y + (start.y - slot.source.y + (h < 0 ? start.h : 0)) * scaleY);
+        const size = [this.clean(w * scaleX), this.clean(h * scaleY)] as const;
+        return rotation ? [u, v, ...size, rotation] : [u, v, ...size];
     }
 
     //#endregion
 
     //#region Packing
 
-    /** Plans an atlas holding every face's slot; throws when there are none, or one is too wide */
-    private static planAtlas(cubes: Map<VanillaCube, CubeTarget>): Layout {
+    /**
+     * Plans an atlas holding every face's slot, each shrunk by `downscale` but never below one pixel. Shrinking a face on
+     * its own means it can't lose its pixels to its neighbors. Throws when there are no faces, or one is too wide.
+     */
+    private static planAtlas(cubes: Map<VanillaCube, CubeTarget>, downscale: number): Layout {
         // A face with no area (e.g. on a cube with zero height) has no pixels to copy, so it is left out of the atlas
-        const slots = [...cubes.values()]
+        const sources = [...cubes.values()]
             .flatMap((cube) => Object.values(cube.faces))
             .map((face) => this.normalize(face))
             .filter((rect) => rect.w > 0 && rect.h > 0)
             .map((rect) => this.cover(rect));
-        if (slots.length === 0) throw new Error("no UV faces found");
+        if (sources.length === 0) throw new Error("no UV faces found");
 
         // Identical slots can share one place in the atlas
-        const unique = [...new Map(slots.map((slot) => [this.key(slot), slot])).values()];
-        const layout = this.findBestLayout(unique);
+        const unique = [...new Map(sources.map((source) => [this.key(source), source])).values()];
+        const layout = this.findBestLayout(
+            unique.map((source) => ({
+                source,
+                w: Math.max(1, Math.round(source.w / downscale)),
+                h: Math.max(1, Math.round(source.h / downscale)),
+            }))
+        );
         if (!layout) throw new Error(`a face is wider than the ${Data.AtlasMaxSize}px atlas limit`);
         return layout;
     }
 
     /** Tries each strip width from the widest slot up and keeps the layout with the smallest area; null if a slot exceeds the atlas limit */
-    private static findBestLayout(slots: Rect[]): Layout | null {
+    private static findBestLayout(slots: Slot[]): Layout | null {
         // Sort tallest first, then widest, so shelves waste less space
         const sorted = [...slots].sort((a, b) => b.h - a.h || b.w - a.w);
         const totalArea = sorted.reduce((sum, r) => sum + r.w * r.h, 0);
@@ -307,7 +331,7 @@ export default class UvOptimizer {
     }
 
     /** Shelf packing: places slots left to right, starting a new row when full. No slot may be wider than the strip */
-    private static packShelf(slots: Rect[], stripWidth: number): Layout {
+    private static packShelf(slots: Slot[], stripWidth: number): Layout {
         let x = 0;
         let y = 0;
         let rowHeight = 0;
@@ -320,7 +344,7 @@ export default class UvOptimizer {
                 x = 0;
                 rowHeight = 0;
             }
-            placements.set(this.key(slot), { x, y, slot });
+            placements.set(this.key(slot.source), { x, y, slot });
             x += slot.w;
             rowHeight = Math.max(rowHeight, slot.h);
             usedWidth = Math.max(usedWidth, x);
@@ -331,28 +355,21 @@ export default class UvOptimizer {
     }
 
     /**
-     * Copies each slot of `texture` into the atlas `layout` describes, pixel for pixel. Source coordinates wrap around the
-     * texture, so a face that crosses an edge gets the tiled pixels it shows in Blockbench. Rotation and mirroring stay
-     * on the face.
+     * Copies each slot of `texture` into the atlas `layout` describes, resized to the slot's size. A face that crosses an
+     * edge of the texture gets the tiled pixels the renderer shows. Rotation and mirroring stay on the face.
      */
-    private static packTexture(texture: DecodedImage, layout: Layout): DecodedImage {
+    private static packTexture({ image, format }: OptimizedTexture, layout: Layout): DecodedImage {
         const channels = Data.ChannelCount;
         const rgba = new Uint8Array(layout.width * layout.height * channels);
         for (const { x, y, slot } of layout.placements.values()) {
+            // In a TGA, alpha is a tint mask rather than transparency
+            const pixels = TextureDownscaler.resampleRegion(image, slot.source, slot.w, slot.h, format !== "tga");
             for (let row = 0; row < slot.h; row++) {
-                const sourceRow = this.wrap(slot.y + row, texture.height);
-                for (let col = 0; col < slot.w; col++) {
-                    const from = (sourceRow * texture.width + this.wrap(slot.x + col, texture.width)) * channels;
-                    rgba.set(texture.rgba.subarray(from, from + channels), ((y + row) * layout.width + x + col) * channels);
-                }
+                const line = pixels.subarray(row * slot.w * channels, (row + 1) * slot.w * channels);
+                rgba.set(line, ((y + row) * layout.width + x) * channels);
             }
         }
         return { rgba, width: layout.width, height: layout.height };
-    }
-
-    /** `value` folded into `[0, size)`, so coordinates past either edge wrap around */
-    private static wrap(value: number, size: number): number {
-        return ((value % size) + size) % size;
     }
 
     //#endregion
