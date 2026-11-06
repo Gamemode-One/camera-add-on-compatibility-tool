@@ -14,7 +14,11 @@ export default class Utils {
 
     /** Parses a JSON file that may contain comments */
     public static readJsonc<T>(filePath: string): T {
-        return JSON.parse(stripJsonComments(fs.readFileSync(filePath, "utf-8"))) as T;
+        // Strip a UTF-8 BOM if present
+        const text = fs.readFileSync(filePath, "utf-8");
+        const bom = String.fromCharCode(0xfeff);
+        const textWithoutBom = text.startsWith(bom) ? text.slice(1) : text;
+        return JSON.parse(stripJsonComments(textWithoutBom)) as T;
     }
 
     /** Parses a JSON file that may contain comments; warns and returns undefined when it can't be read */
