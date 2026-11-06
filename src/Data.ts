@@ -35,6 +35,10 @@ export default class Data {
     public static readonly McfunctionExtension = ".mcfunction";
     /** The `format_version` of geometry files DebugGeometry writes */
     public static readonly DebugGeometryFormatVersion = "1.12.0";
+    /** How many decimal places compiled cube UVs and rotations keep */
+    public static readonly GeometryDecimalPlaces = 3;
+    /** How many decimal places compiled cube volumes and pivots keep; they are in blocks, so 4 can hold each pixel (1/16 = 0.0625) exactly */
+    public static readonly GeometryPositionDecimalPlaces = 4;
 
     //#endregion
 
