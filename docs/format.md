@@ -6,12 +6,45 @@ A silverpack is a standardized intermediate format used by Gamemode One's Camera
 
 ```
 silverpack/
+├── config.json         # Optional compile settings
 ├── definitions/
 │   ├── blocks.json     # Block definitions (Custom JSON format)
 │   └── entities.json   # Entity definitions (Custom JSON format)
 ├── models/             # Geometry files (Minecraft JSON format)
 ├── textures/           # Texture files (PNG or TGA)
 └── images/             # Image assets (PNG)
+```
+
+## config.json
+
+An optional file that turns on extra steps when the silverpack is compiled. The source files are never changed.
+
+```json
+{
+    "optimizeUVs": true,
+    "reduceColors": true
+}
+```
+
+| Property       | Type    | Default | Description                                                |
+| -------------- | ------- | ------- | ---------------------------------------------------------- |
+| `optimizeUVs`  | boolean | `false` | Packs each geometry's textures down to the pixels it uses  |
+| `reduceColors` | boolean | `false` | Limits each texture to 64 colors, chosen from that texture |
+| `downscale`    | array   | `[]`    | Shrinks textures based on their height                     |
+
+An option that is left out uses its default. When compiling several silverpacks together, each option takes its value from the last silverpack that sets it.
+
+### downscale
+
+`downscale` is a list of rules. Each shrinks textures of `minHeight` pixels or taller by `factor`, and a texture uses the rule with the highest `minHeight` it reaches. With the rules below, textures under 32 pixels tall are unchanged, textures from 32 to 127 pixels tall are halved, and taller ones shrink to a quarter. A texture used by both models and unit blocks isn't shrunk.
+
+```json
+{
+    "downscale": [
+        { "minHeight": 32, "factor": 2 },
+        { "minHeight": 128, "factor": 4 }
+    ]
+}
 ```
 
 ## definitions/blocks.json
@@ -34,12 +67,8 @@ The blocks definition file contains all block entries with their rendering prope
 
 ```json
 {
-    "block_identifier": {
-        /* block entry */
-    },
-    "block_identifier[properties]": {
-        /* block variant */
-    }
+    "block_identifier": {/* block entry */},
+    "block_identifier[properties]": {/* block variant */}
 }
 ```
 
@@ -52,11 +81,11 @@ Block identifiers follow the Minecraft format:
 
 #### Common
 
-| Property        | Type    | Description                                    |
-| --------------- | ------- | ---------------------------------------------- |
-| `type`          | string  | Either `"unit"` or `"model"`                   |
-| `isUncentered`  | boolean | Whether block is not centered (e.g., flowers)  |
-| `preserveAlpha` | boolean | Whether to preserve transparency for TGA files |
+| Property        | Type    | Description                                            |
+| --------------- | ------- | ------------------------------------------------------ |
+| `type`          | string  | Either `"unit"` or `"model"`                           |
+| `isUncentered`  | boolean | Whether block is not centered (e.g., flowers)          |
+| `preserveAlpha` | boolean | Whether to preserve transparency for TGA files         |
 | `rotation`      | object  | Overrides how the block's states rotate it (see below) |
 
 ##### Rotation override
@@ -153,12 +182,8 @@ The entities definition file contains all entity entries with their rendering pr
 
 ```json
 {
-    "entity_identifier": {
-        /* entity entry */
-    },
-    "entity_identifier[properties]": {
-        /* entity variant */
-    }
+    "entity_identifier": {/* entity entry */},
+    "entity_identifier[properties]": {/* entity variant */}
 }
 ```
 

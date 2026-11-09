@@ -14,7 +14,11 @@ export default class Utils {
 
     /** Parses a JSON file that may contain comments */
     public static readJsonc<T>(filePath: string): T {
-        return JSON.parse(stripJsonComments(fs.readFileSync(filePath, "utf-8"))) as T;
+        // Strip a UTF-8 BOM if present
+        const text = fs.readFileSync(filePath, "utf-8");
+        const bom = String.fromCharCode(0xfeff);
+        const textWithoutBom = text.startsWith(bom) ? text.slice(1) : text;
+        return JSON.parse(stripJsonComments(textWithoutBom)) as T;
     }
 
     /** Parses a JSON file that may contain comments; warns and returns undefined when it can't be read */
@@ -29,8 +33,12 @@ export default class Utils {
 
     /** Warns that a pack file was left out because it could not be read */
     public static warnSkipped(kind: string, filePath: string, err: unknown): void {
-        const msg = err instanceof Error ? err.message : String(err);
-        console.warn(`  Warning: skipping unreadable ${kind} file ${Utils.displayPath(filePath)}: ${msg}`);
+        console.warn(`  Warning: skipping unreadable ${kind} file ${Utils.displayPath(filePath)}: ${Utils.errorMessage(err)}`);
+    }
+
+    /** The message of a caught error, which may not be an `Error` */
+    public static errorMessage(err: unknown): string {
+        return err instanceof Error ? err.message : String(err);
     }
 
     /** A path relative to the working directory, for logs */

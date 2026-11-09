@@ -3,6 +3,7 @@ import { type Direction } from "./SilverPack/Types.ts";
 export default class Data {
     //#region Silverpack layout
 
+    public static readonly SilverpackConfigFile = "config.json";
     public static readonly SilverpackDefinitionsDir = "definitions";
     public static readonly SilverpackBlocksFile = "blocks.json";
     public static readonly SilverpackEntitiesFile = "entities.json";
@@ -34,6 +35,10 @@ export default class Data {
     public static readonly McfunctionExtension = ".mcfunction";
     /** The `format_version` of geometry files DebugGeometry writes */
     public static readonly DebugGeometryFormatVersion = "1.12.0";
+    /** How many decimal places compiled cube UVs and rotations keep */
+    public static readonly GeometryDecimalPlaces = 3;
+    /** How many decimal places compiled cube volumes and pivots keep; they are in blocks, so 4 can hold each pixel (1/16 = 0.0625) exactly */
+    public static readonly GeometryPositionDecimalPlaces = 4;
 
     //#endregion
 
@@ -54,6 +59,8 @@ export default class Data {
     public static readonly PixelsPerBlock = 16;
     public static readonly DefaultTextureSize = 64;
     public static readonly ImageGridSize = 32;
+    /** Widest atlas UvOptimizer packs a geometry's faces into */
+    public static readonly AtlasMaxSize = 2048;
 
     //#endregion
 
@@ -68,6 +75,8 @@ export default class Data {
     public static readonly PaletteSingleCharColors = 64;
     /** Most colours a palette can index at all (two characters) */
     public static readonly PaletteMaxColors = 4096;
+    /** Most colors ColorReducer compares one by one; images with more are grouped into coarser colors first */
+    public static readonly ColorReducerMaxClusters = 2048;
 
     //#endregion
 

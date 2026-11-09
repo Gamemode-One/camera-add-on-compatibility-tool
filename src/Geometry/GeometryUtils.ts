@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import Data from "../Data.ts";
-import { type CubeEntry, type FaceUV, type Vec3 } from "../SilverPack/Types.ts";
-import { type VanillaFaceUV } from "../Vanilla/Types.ts";
+import { type CubeEntry, type Direction, type FaceUV, type Vec3 } from "../SilverPack/Types.ts";
+import { type VanillaCube, type VanillaFaceUV } from "../Vanilla/Types.ts";
 import VecMath from "./VecMath.ts";
 
 /** Rotation maths for Bedrock Euler angles (using Three.js), and conversion between vanilla cube UVs and per-face UV rects */
@@ -86,6 +86,31 @@ export default class GeometryUtils {
             const rotation = (((Math.round((face.uv_rotation ?? 0) / 90) * 90) % 360) + 360) % 360;
             faces[label] = (rotation ? [u, v, w, h, rotation] : [u, v, w, h]) as FaceUV;
         }
+        return faces;
+    }
+
+    /** The inverse of `perFaceUVToFaces` */
+    public static facesToPerFaceUV(faces: CubeEntry["faces"]): Partial<Record<Lowercase<Direction>, VanillaFaceUV>> {
+        const uv: Partial<Record<Lowercase<Direction>, VanillaFaceUV>> = {};
+        for (const [face, rect] of Object.entries(faces) as [Direction, FaceUV][]) {
+            const [u, v, w, h, rotation] = rect;
+            uv[face.toLowerCase() as Lowercase<Direction>] = {
+                uv: [u, v],
+                uv_size: [w, h],
+                ...(rotation ? { uv_rotation: rotation } : {}),
+            };
+        }
+        return uv;
+    }
+
+    /** A cube's per-face UV rects, from either its box UV or its per-face UV, flipped when the cube is mirrored */
+    public static cubeFaces(cube: VanillaCube, mirror: boolean): CubeEntry["faces"] {
+        const uv = cube.uv;
+        const [sx, sy, sz] = cube.size;
+        if (Array.isArray(uv)) return this.boxUVFaces(uv[0], uv[1], sx, sy, sz, mirror);
+
+        const faces = uv && typeof uv === "object" ? this.perFaceUVToFaces(uv) : {};
+        if (mirror) this.flipFacesHorizontally(faces);
         return faces;
     }
 

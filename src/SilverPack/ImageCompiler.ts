@@ -3,6 +3,7 @@ import path from "path";
 import sharp from "sharp";
 import Data from "../Data.ts";
 import Utils from "../Utils.ts";
+import ColorUtils from "./ColorUtils.ts";
 import PixelCodec from "./PixelCodec.ts";
 import type SilverPack from "./SilverPack.ts";
 import { type ImageDefinitions, type ImageEntry } from "./Types.ts";
@@ -46,7 +47,7 @@ export default class ImageCompiler {
         // Column by column, as the runtime (AssetUtils.sampleImage) indexes pixels by `col * size + row`
         let pixels = "";
         for (let x = 0; x < size; x++) {
-            for (let y = 0; y < size; y++) pixels += PixelCodec.encodePixel(PixelCodec.pixelAt(rgba, y * size + x), hasAlpha);
+            for (let y = 0; y < size; y++) pixels += PixelCodec.encodePixel(ColorUtils.pixelAt(rgba, y * size + x), hasAlpha);
         }
 
         return { size, pixels, hasAlpha };

@@ -8,6 +8,7 @@
         "compile-to-blobs": "tsx src/Commands/CompileToBlobs.ts",
         "compile-to-mcfunction": "tsx src/Commands/CompileToMcfunction.ts",
         "debug-geometry": "tsx src/Commands/DebugGeometry.ts",
+        "decompile-mcfunction": "tsx src/Commands/DecompileMcfunction.ts",
         "lint": "npx tsc --noEmit && eslint \"src/**/*.ts\" && prettier --check \"src/**/*.+(ts)\""
     },
     "dependencies": {
