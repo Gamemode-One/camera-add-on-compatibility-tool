@@ -4,6 +4,7 @@ import BehaviorBlockBuilder from "../Vanilla/BehaviorBlockBuilder.ts";
 import ResourceBlockBuilder from "../Vanilla/ResourceBlockBuilder.ts";
 import EntityBuilder from "../Vanilla/EntityBuilder.ts";
 import Definitions from "../SilverPack/Definitions.ts";
+import type { SilverPackConfig } from "../SilverPack/Types.ts";
 import Command from "./Command.ts";
 import VanillaPack from "../Vanilla/VanillaPack.ts";
 import Data from "../Data.ts";
@@ -55,7 +56,21 @@ export default class ConvertMinecraftPacks extends Command {
         const defsDir = path.join(this.outputDir, Data.SilverpackDefinitionsDir);
         console.log(`Wrote definitions to ${Utils.displayPath(defsDir)} (${Data.SilverpackBlocksFile}, ${Data.SilverpackEntitiesFile})`);
 
+        this.writeConfig();
         this.copyPackFiles(pack, definitions);
+    }
+
+    /** Writes the config a converted pack starts with, unless the output already has one, whose settings are kept */
+    private writeConfig(): void {
+        const configPath = path.join(this.outputDir, Data.SilverpackConfigFile);
+        if (fs.existsSync(configPath)) {
+            console.log(`Kept existing ${Utils.displayPath(configPath)}`);
+            return;
+        }
+
+        const config: SilverPackConfig = { optimizeUVs: true, reduceColors: true, downscale: [] };
+        this.writeFile(configPath, `${JSON.stringify(config, null, 4)}\n`);
+        console.log(`Wrote ${Utils.displayPath(configPath)}`);
     }
 
     private copyPackFiles(pack: VanillaPack, definitions: Definitions): void {

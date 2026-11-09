@@ -2,10 +2,8 @@ import fs from "fs";
 import { PNG } from "pngjs";
 import TGA from "tga";
 import Data from "../Data.ts";
+import ColorUtils, { type Pixel } from "./ColorUtils.ts";
 import type { ImageEntry, TextureEntry } from "./Types.ts";
-
-/** One pixel's RGBA channels, each a byte (0–255) */
-export type Pixel = [r: number, g: number, b: number, a: number];
 
 /** An image as RGBA bytes, top row first */
 export interface DecodedImage {
@@ -23,20 +21,14 @@ export default class PixelCodec {
             Data.Base64Chars[((g & 15) << 2) | (b >> 6)] +
             Data.Base64Chars[b & 63];
         if (!includeAlpha) return rgb;
-        return rgb + Data.Base64Chars[Math.round((a / Data.ChannelMax) * Data.AlphaMax)];
+        return rgb + Data.Base64Chars[ColorUtils.alphaLevel(a)];
     }
 
     /** Every pixel of an image, encoded in order */
     public static encodePixels(rgba: Uint8Array, includeAlpha: boolean): string[] {
         const encoded: string[] = [];
-        for (let i = 0; i < rgba.length / Data.ChannelCount; i++) encoded.push(this.encodePixel(this.pixelAt(rgba, i), includeAlpha));
+        for (let i = 0; i < rgba.length / Data.ChannelCount; i++) encoded.push(this.encodePixel(ColorUtils.pixelAt(rgba, i), includeAlpha));
         return encoded;
-    }
-
-    /** The pixel at `index` (counting pixels, not bytes) */
-    public static pixelAt(rgba: Uint8Array, index: number): Pixel {
-        const i = index * Data.ChannelCount;
-        return [rgba[i], rgba[i + 1], rgba[i + 2], rgba[i + 3]];
     }
 
     /** Whether any pixel is less than fully opaque */
@@ -81,7 +73,7 @@ export default class PixelCodec {
         const r = (c0 << 2) | (c1 >> 4);
         const g = ((c1 & 15) << 4) | (c2 >> 2);
         const b = ((c2 & 3) << 6) | c3;
-        const a = includeAlpha ? Math.round((c(4) / Data.AlphaMax) * Data.ChannelMax) : Data.ChannelMax;
+        const a = includeAlpha ? ColorUtils.alphaFromLevel(c(4)) : Data.ChannelMax;
         return [r, g, b, a];
     }
 
@@ -140,6 +132,31 @@ export default class PixelCodec {
         const png = new PNG({ width, height });
         png.data = Buffer.from(rgba);
         return PNG.sync.write(png);
+    }
+
+    /** Encodes RGBA bytes as a 32-bit TGA file's contents, top row first, keeping the RGB of fully transparent pixels */
+    public static encodeTga({ rgba, width, height }: DecodedImage): Buffer {
+        return TGA.createTgaBuffer(width, height, rgba, true);
+    }
+
+    /**
+     * `image` resized, by nearest neighbour, to the size a unit-block texture had before it was shrunk by `uvScale`, so that
+     * sampling it with ordinary 16-pixel UVs reads the same pixels as sampling the original with `uvScale`.
+     */
+    public static bakeUvScale(image: DecodedImage, uvScale: number): DecodedImage {
+        if (!(uvScale > 0) || uvScale === 1) return image;
+
+        const width = Math.max(1, Math.round(image.width / uvScale));
+        const height = Math.max(1, Math.round(image.height / uvScale));
+        const rgba = new Uint8Array(width * height * Data.ChannelCount);
+        for (let y = 0; y < height; y++) {
+            const row = Math.min(image.height - 1, Math.floor(((y + 0.5) * image.height) / height));
+            for (let x = 0; x < width; x++) {
+                const col = Math.min(image.width - 1, Math.floor(((x + 0.5) * image.width) / width));
+                rgba.set(ColorUtils.pixelAt(image.rgba, row * image.width + col), (y * width + x) * Data.ChannelCount);
+            }
+        }
+        return { rgba, width, height };
     }
 
     /** Reads a PNG file; throws when it can't be read */

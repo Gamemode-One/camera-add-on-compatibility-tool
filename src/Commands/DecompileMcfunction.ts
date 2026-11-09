@@ -27,7 +27,7 @@ export default class DecompileMcfunction extends Command {
                 "  mcfunction: Path to a .mcfunction written by compile-to-mcfunction, or pasted register line(s)",
                 "  outputDir:  Defaults to <mcfunction name>.decompiled/ next to the input (./decompiled/ for pasted lines)",
                 "",
-                "  Writes textures/ and images/ as .png, geometries to models/ as .geo.json, blocks and entities to definitions/, and other kinds as .json",
+                "  Writes textures/ as .png (or .tga for a TGA texture) and images/ as .png, geometries to models/ as .geo.json, blocks and entities to definitions/, and other kinds as .json",
             ],
             minPositional: 1,
         });
@@ -65,8 +65,8 @@ export default class DecompileMcfunction extends Command {
                 try {
                     const [ext, contents] = this.decompile(kind, id, entry);
                     // Texture keys are already paths from the silverpack root (e.g. "textures/blocks/stone")
-                    const filePath = kind === "textures" ? path.join(outputDir, id) : path.join(dir, id);
-                    this.writeFile(`${filePath}${ext}`, contents);
+                    const filePath = this.insideOutputDir(outputDir, kind === "textures" ? outputDir : dir, `${id}${ext}`);
+                    this.writeFile(filePath, contents);
                     written++;
                 } catch (err) {
                     console.warn(`  Warning: could not decompile ${kind} "${id}": ${(err as Error).message}`);
@@ -74,6 +74,16 @@ export default class DecompileMcfunction extends Command {
             }
             console.log(`Wrote ${written.toLocaleString()} of ${entries.size.toLocaleString()} ${kind} to ${Utils.displayPath(dir)}`);
         }
+    }
+
+    /** `name` inside `dir` as a full path; throws when the ids and kinds read from the input would put it outside `outputDir` */
+    private insideOutputDir(outputDir: string, dir: string, name: string): string {
+        const filePath = path.resolve(dir, name);
+        const relative = path.relative(outputDir, filePath);
+        if (relative === "" || relative.startsWith("..") || path.isAbsolute(relative)) {
+            throw new Error(`"${name}" is outside the output directory`);
+        }
+        return filePath;
     }
 
     /** The silverpack folder a kind's files go in, so the output can be compiled again */
@@ -88,7 +98,7 @@ export default class DecompileMcfunction extends Command {
     private decompile(kind: string, id: string, entry: unknown): [string, string | Uint8Array] {
         switch (kind) {
             case "textures":
-                return [Data.PngExtension, PixelCodec.encodePng(PixelCodec.decodeTexture(entry as TextureEntry))];
+                return this.decompileTexture(entry as TextureEntry);
             case "images":
                 return [Data.PngExtension, PixelCodec.encodePng(PixelCodec.decodeImage(entry as ImageEntry))];
             case "geometries":
@@ -96,6 +106,15 @@ export default class DecompileMcfunction extends Command {
             default:
                 return [".json", JSON.stringify(entry, null, 2)];
         }
+    }
+
+    /**
+     * A texture as a file that compiles back to it. A TGA stays a TGA, because its alpha is a tint mask rather than
+     * transparency, and a texture shrunk by `uvScale` is resized back up, since a PNG can't hold the scale.
+     */
+    private decompileTexture(entry: TextureEntry): [string, Uint8Array] {
+        const image = PixelCodec.bakeUvScale(PixelCodec.decodeTexture(entry), entry.uvScale);
+        return entry.format === "tga" ? [Data.TgaExtension, PixelCodec.encodeTga(image)] : [Data.PngExtension, PixelCodec.encodePng(image)];
     }
 
     private parse(text: string): Registered {

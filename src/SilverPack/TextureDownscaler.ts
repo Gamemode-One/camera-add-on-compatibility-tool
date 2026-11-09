@@ -1,5 +1,6 @@
 import Data from "../Data.ts";
 import Definitions from "./Definitions.ts";
+import ColorUtils, { type Pixel } from "./ColorUtils.ts";
 import type { DecodedImage } from "./PixelCodec.ts";
 import type { DownscaleRule } from "./Types.ts";
 
@@ -9,6 +10,8 @@ export default class TextureDownscaler {
     private readonly modelTextures = new Set<string>();
     private readonly unitTextures = new Set<string>();
     private readonly factors = new Map<string, number>();
+    /** The compiled `uvScale` of each shrunk unit-block texture: its new size over its old */
+    private readonly uvScales = new Map<string, number>();
     private readonly warned = new Set<string>();
 
     public constructor(rules: DownscaleRule[], definitions: Definitions) {
@@ -28,7 +31,19 @@ export default class TextureDownscaler {
     /** `image` shrunk by the factor for its height; the same object when it isn't shrunk */
     public apply(textureKey: string, image: DecodedImage, alphaIsTransparency: boolean): DecodedImage {
         const factor = this.factorFor(textureKey, image.height);
-        return factor === 1 ? image : TextureDownscaler.downscale(image, factor, alphaIsTransparency);
+        if (factor === 1) return image;
+
+        const { width, height } = TextureDownscaler.outputSize(image, factor);
+        if (this.unitTextures.has(textureKey)) {
+            // A unit block scales its UVs by one number, so both sides must shrink by the same ratio once rounded
+            if (width * image.height !== height * image.width) {
+                console.warn(`  Warning: not downscaling texture "${textureKey}": its width and height can't shrink by the same ratio`);
+                this.factors.delete(textureKey);
+                return image;
+            }
+            this.uvScales.set(textureKey, width / image.width);
+        }
+        return TextureDownscaler.downscale(image, factor, alphaIsTransparency);
     }
 
     /** The factor to shrink a texture of `height` by, counting it as shrunk; 1 when it isn't to be shrunk */
@@ -52,7 +67,7 @@ export default class TextureDownscaler {
      * down to match. Models don't: the renderer scales their UVs by the texture's size relative to the geometry's.
      */
     public uvScale(textureKey: string): number {
-        return this.unitTextures.has(textureKey) ? 1 / (this.factors.get(textureKey) ?? 1) : 1;
+        return this.uvScales.get(textureKey) ?? 1;
     }
 
     /** The factor of the rule with the highest `minHeight` that `height` reaches, or 1 when there is none */
@@ -62,12 +77,15 @@ export default class TextureDownscaler {
         return best.factor;
     }
 
+    /** The size `image` becomes when shrunk by `factor`: each side rounded, and never below one pixel */
+    private static outputSize({ width, height }: DecodedImage, factor: number): { width: number; height: number } {
+        return { width: Math.max(1, Math.round(width / factor)), height: Math.max(1, Math.round(height / factor)) };
+    }
+
     /** `image` shrunk by `factor`; see `resampleRegion` */
     public static downscale(image: DecodedImage, factor: number, alphaIsTransparency: boolean): DecodedImage {
-        const { width, height } = image;
-        const outWidth = Math.max(1, Math.round(width / factor));
-        const outHeight = Math.max(1, Math.round(height / factor));
-        const region = { x: 0, y: 0, w: width, h: height };
+        const { width: outWidth, height: outHeight } = this.outputSize(image, factor);
+        const region = { x: 0, y: 0, w: image.width, h: image.height };
         return { rgba: this.resampleRegion(image, region, outWidth, outHeight, alphaIsTransparency), width: outWidth, height: outHeight };
     }
 
@@ -94,7 +112,7 @@ export default class TextureDownscaler {
                 const left = region.x + x * scaleX;
                 const pixel =
                     scaleX === 1 && scaleY === 1
-                        ? this.pixelAt(image, left, top)
+                        ? ColorUtils.wrappedPixelAt(image, left, top)
                         : this.pickPixel(image, [left, top, left + scaleX, top + scaleY], alphaIsTransparency);
                 out.set(pixel, (y * outWidth + x) * channels);
             }
@@ -108,10 +126,10 @@ export default class TextureDownscaler {
      * fully transparent, and a covered block whose center is invisible takes the visible pixel closest to it, so thin
      * and cut-out details neither vanish nor grow. Otherwise alpha doesn't affect the choice, as in a TGA where it is a tint mask.
      */
-    private static pickPixel(image: DecodedImage, [left, top, right, bottom]: number[], alphaIsTransparency: boolean): number[] {
+    private static pickPixel(image: DecodedImage, [left, top, right, bottom]: number[], alphaIsTransparency: boolean): Pixel {
         const centerX = (left + right) / 2;
         const centerY = (top + bottom) / 2;
-        const center = this.pixelAt(image, Math.floor(centerX), Math.floor(centerY));
+        const center = ColorUtils.wrappedPixelAt(image, Math.floor(centerX), Math.floor(centerY));
         if (!alphaIsTransparency) return center;
 
         let visibleArea = 0;
@@ -119,7 +137,7 @@ export default class TextureDownscaler {
         let nearestDistance = Infinity;
         for (let sy = Math.floor(top); sy < Math.ceil(bottom); sy++) {
             for (let sx = Math.floor(left); sx < Math.ceil(right); sx++) {
-                const pixel = this.pixelAt(image, sx, sy);
+                const pixel = ColorUtils.wrappedPixelAt(image, sx, sy);
                 const area = (Math.min(sx + 1, right) - Math.max(sx, left)) * (Math.min(sy + 1, bottom) - Math.max(sy, top));
                 // Float noise in an edge can touch the next pixel without really covering it
                 if (pixel[3] === 0 || area < 1e-9) continue;
@@ -135,16 +153,5 @@ export default class TextureDownscaler {
 
         if (visibleArea < ((right - left) * (bottom - top)) / 2) return [0, 0, 0, 0];
         return center[3] > 0 ? center : nearest;
-    }
-
-    /** The RGBA of the pixel at `x`, `y`, wrapping around the image's edges */
-    private static pixelAt({ rgba, width, height }: DecodedImage, x: number, y: number): number[] {
-        const i = (this.wrap(y, height) * width + this.wrap(x, width)) * Data.ChannelCount;
-        return [rgba[i], rgba[i + 1], rgba[i + 2], rgba[i + 3]];
-    }
-
-    /** `value` folded into `[0, size)` */
-    private static wrap(value: number, size: number): number {
-        return ((value % size) + size) % size;
     }
 }

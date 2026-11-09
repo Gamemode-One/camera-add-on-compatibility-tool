@@ -1,22 +1,20 @@
 import Data from "../Data.ts";
+import ColorUtils, { type Oklab, type Pixel } from "./ColorUtils.ts";
 import type { DecodedImage } from "./PixelCodec.ts";
 
 /** One distinct color of an image, as compiled textures can tell colors apart */
 interface Swatch {
     key: number;
-    rgba: [number, number, number, number];
-    /** Oklab lightness, green-red and blue-yellow, then alpha */
-    position: Position;
+    rgba: Pixel;
+    position: Oklab;
     count: number;
 }
-
-type Position = [number, number, number, number];
 
 /** Swatches that will share one palette color */
 interface Cluster {
     swatches: Swatch[];
     weight: number;
-    mean: Position;
+    mean: Oklab;
     nearest: Cluster | null;
     nearestCost: number;
 }
@@ -61,7 +59,7 @@ export default class ColorReducer {
 
     /** Identifies a color by its RGB and encoded alpha level, since alphas within a level compile to the same color */
     private static keyAt(rgba: Uint8Array, i: number, alphaIsTransparency: boolean): number {
-        const level = Math.round((rgba[i + 3] / Data.ChannelMax) * Data.AlphaMax);
+        const level = ColorUtils.alphaLevel(rgba[i + 3]);
         if (alphaIsTransparency && level === 0) return this.invisibleKey;
         return ((rgba[i] << 16) | (rgba[i + 1] << 8) | rgba[i + 2]) * (Data.AlphaMax + 1) + level;
     }
@@ -76,8 +74,8 @@ export default class ColorReducer {
                 continue;
             }
 
-            const color: Swatch["rgba"] = key === this.invisibleKey ? [0, 0, 0, 0] : [rgba[i], rgba[i + 1], rgba[i + 2], rgba[i + 3]];
-            swatches.set(key, { key, rgba: color, position: this.toPosition(color), count: 1 });
+            const color: Pixel = key === this.invisibleKey ? [0, 0, 0, 0] : ColorUtils.pixelAt(rgba, i / Data.ChannelCount);
+            swatches.set(key, { key, rgba: color, position: ColorUtils.toOklab(color), count: 1 });
         }
         return swatches;
     }
@@ -135,12 +133,12 @@ export default class ColorReducer {
         const weights = swatches.map((swatch) => Math.sqrt(swatch.count));
         const weight = weights.reduce((sum, w) => sum + w, 0);
         const mean = [0, 1, 2, 3].map((axis) => swatches.reduce((sum, swatch, i) => sum + swatch.position[axis] * weights[i], 0) / weight);
-        return { swatches, weight, mean: mean as Position, nearest: null, nearestCost: Infinity };
+        return { swatches, weight, mean: mean as Oklab, nearest: null, nearestCost: Infinity };
     }
 
     private static merge(into: Cluster, from: Cluster): void {
         const weight = into.weight + from.weight;
-        into.mean = into.mean.map((n, axis) => (n * into.weight + from.mean[axis] * from.weight) / weight) as Position;
+        into.mean = into.mean.map((n, axis) => (n * into.weight + from.mean[axis] * from.weight) / weight) as Oklab;
         into.weight = weight;
         into.swatches.push(...from.swatches);
     }
@@ -162,7 +160,7 @@ export default class ColorReducer {
         return ((a.weight * b.weight) / (a.weight + b.weight)) * this.distanceSquared(a.mean, b.mean);
     }
 
-    private static distanceSquared(a: Position, b: Position): number {
+    private static distanceSquared(a: Oklab, b: Oklab): number {
         return (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2 + (a[3] - b[3]) ** 2;
     }
 
@@ -173,24 +171,5 @@ export default class ColorReducer {
             if (this.distanceSquared(swatch.position, cluster.mean) < this.distanceSquared(best.position, cluster.mean)) best = swatch;
         }
         return best;
-    }
-
-    /** A color's position in Oklab, where distance follows how different colors look, plus alpha from 0 to 1 */
-    private static toPosition([r, g, b, a]: Swatch["rgba"]): Position {
-        const [lr, lg, lb] = [r, g, b].map((channel) => this.toLinear(channel / Data.ChannelMax));
-        const l = Math.cbrt(0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb);
-        const m = Math.cbrt(0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb);
-        const s = Math.cbrt(0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb);
-        return [
-            0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
-            1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
-            0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
-            a / Data.ChannelMax,
-        ];
-    }
-
-    /** Undoes sRGB gamma on a channel from 0 to 1 */
-    private static toLinear(channel: number): number {
-        return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
     }
 }

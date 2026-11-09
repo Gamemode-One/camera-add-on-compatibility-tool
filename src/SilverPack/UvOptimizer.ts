@@ -92,6 +92,7 @@ export default class UvOptimizer {
         const geometries: RawGeoDefinitions = {};
         const textures: Record<string, OptimizedTexture> = {};
         const errors: string[] = [];
+        let keptCount = 0;
         for (const [geoId, textureKeys] of usage.geometryTextures) {
             const geo = resolved[geoId];
             if (!geo) continue;
@@ -114,6 +115,13 @@ export default class UvOptimizer {
 
                 // One layout, from the faces alone, packs every texture the geometry uses
                 const layout = this.planAtlas(cubes, loaded.downscale);
+                // Faces that overlap each get their own copy, so without shrinking an atlas can end up larger than the texture
+                const [{ image: original }] = loaded.textures.values();
+                if (loaded.downscale === 1 && layout.area >= original.width * original.height) {
+                    keptCount++;
+                    continue;
+                }
+
                 this.rewriteCubes(cubes, layout);
                 geometries[geoId] = { textureWidth: layout.width, textureHeight: layout.height, bones };
                 for (const [textureKey, texture] of loaded.textures) {
@@ -125,8 +133,9 @@ export default class UvOptimizer {
         }
 
         const optimizedCount = Object.keys(geometries).length;
+        const kept = keptCount > 0 ? ` (${keptCount.toLocaleString()} left as they were, as the atlas wasn't smaller)` : "";
         console.log(
-            `Optimizing UVs: ${optimizedCount.toLocaleString()} of ${usage.geometryTextures.size.toLocaleString()} referenced geometries`
+            `Optimizing UVs: ${optimizedCount.toLocaleString()} of ${usage.geometryTextures.size.toLocaleString()} referenced geometries${kept}`
         );
         for (const error of errors) console.error(`  Error: ${error}`);
         return { geometries, textures };
@@ -222,12 +231,21 @@ export default class UvOptimizer {
                 const cubeFaces = Object.entries(GeometryUtils.cubeFaces(cube, mirrored)) as [Direction, FaceUV][];
                 for (const [direction, [u, v, w, h, rotation]] of cubeFaces) {
                     const [su, sv, sw, sh] = [u, v, w, h].map((n) => this.clean(n * scale));
+                    // A face with no UV area and no area of its own (e.g. on a flat cube) shows nothing, so it is left out. With
+                    // one that has area, the renderer stretches one row or column of texels across it, which is kept.
+                    if ((sw === 0 || sh === 0) && this.faceArea(direction, cube.size) === 0) continue;
                     faces[direction] = rotation ? [su, sv, sw, sh, rotation] : [su, sv, sw, sh];
                 }
-                if (Object.keys(faces).length > 0) cubes.set(cube, { faces, mirrored });
+                if (cubeFaces.length > 0) cubes.set(cube, { faces, mirrored });
             }
         }
         return cubes;
+    }
+
+    /** The area of the side of a cube of `size` that a face is on */
+    private static faceArea(direction: Direction, [sx, sy, sz]: number[]): number {
+        if (direction === "Up" || direction === "Down") return sx * sz;
+        return direction === "North" || direction === "South" ? sx * sy : sz * sy;
     }
 
     /** Snaps float noise such as `1.0000000000000004` to the whole number it came from; other values are kept as they are */
@@ -242,13 +260,14 @@ export default class UvOptimizer {
     }
 
     /**
-     * The whole-pixel rect that covers a positive rect: every texel it touches, which is what gets copied. A face whose
-     * edges fall inside a texel still reads that texel, so the copy keeps the same colors.
+     * The whole-pixel rect that covers a rect: every texel it touches, which is what gets copied, and at least one in each
+     * direction. A face whose edges fall inside a texel still reads that texel, so the copy keeps the same colors, and a face
+     * with no width or height still reads the one row or column of texels it sits on.
      */
     private static cover({ x, y, w, h }: Rect): Rect {
         const left = Math.floor(x);
         const top = Math.floor(y);
-        return { x: left, y: top, w: Math.ceil(x + w) - left, h: Math.ceil(y + h) - top };
+        return { x: left, y: top, w: Math.max(1, Math.ceil(x + w) - left), h: Math.max(1, Math.ceil(y + h) - top) };
     }
 
     private static key({ x, y, w, h }: Rect): string {
@@ -293,12 +312,7 @@ export default class UvOptimizer {
      * its own means it can't lose its pixels to its neighbors. Throws when there are no faces, or one is too wide.
      */
     private static planAtlas(cubes: Map<VanillaCube, CubeTarget>, downscale: number): Layout {
-        // A face with no area (e.g. on a cube with zero height) has no pixels to copy, so it is left out of the atlas
-        const sources = [...cubes.values()]
-            .flatMap((cube) => Object.values(cube.faces))
-            .map((face) => this.normalize(face))
-            .filter((rect) => rect.w > 0 && rect.h > 0)
-            .map((rect) => this.cover(rect));
+        const sources = [...cubes.values()].flatMap((cube) => Object.values(cube.faces)).map((face) => this.cover(this.normalize(face)));
         if (sources.length === 0) throw new Error("no UV faces found");
 
         // Identical slots can share one place in the atlas

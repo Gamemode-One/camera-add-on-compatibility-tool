@@ -27,6 +27,8 @@ npm run convert-minecraft-pack <resource-pack-path> [behavior-pack-path] <output
 - `output-path`: Directory where the Silverpack will be created
 - `--all-assets`: (Optional) Copy every texture and model in the resource pack, not just the ones the definitions use
 
+The Silverpack also gets a `config.json` that turns on `optimizeUVs` and `reduceColors` to keep the compiled file small. If the output folder already has a `config.json`, it is left as it is. See [Step 5](#step-5-test-and-refine-your-silverpack) for adjusting it.
+
 **Examples:**
 
 With resource pack only:
@@ -89,6 +91,10 @@ This function must be run every time your addon loads or reloads. The recommende
 To test your Silverpack, you must add both the Camera add-on and your add-on to a Minecraft world. Once you are in-game, run `/give @s gm1_ape:camera.item.0` and `/give @s gm1_ape:camera_film_1 64` to give yourself a camera and some film. Then, add the film to the camera and use it to take pictures of your blocks and entities.
 
 If you encounter any issues, refer back to the Silverpack format guide and adjust your assets and definitions as necessary. Repeat the compilation steps until your Silverpack is complete and your entities and blocks are rendered correctly by the camera.
+
+### Adjusting the File Size
+
+You can change the size of the compiled `.mcfunction` by editing the `config.json` in your Silverpack and compiling again. It turns on `optimizeUVs` and `reduceColors` by default. Add `downscale` rules to shrink large textures further, or turn an option off if it changes how something looks. See the [Format Guide](./format.md#configjson) for what each option does.
 
 ### Debugging Commands
 

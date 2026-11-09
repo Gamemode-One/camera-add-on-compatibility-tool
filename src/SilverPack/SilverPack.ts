@@ -65,6 +65,16 @@ export default class SilverPack {
         };
     }
 
+    /** Each config option's check, and what its value must be when the check fails */
+    private static readonly configOptions: Record<keyof SilverPackConfig, { isValid(value: unknown): boolean; expected: string }> = {
+        optimizeUVs: { isValid: (value) => typeof value === "boolean", expected: "true or false" },
+        reduceColors: { isValid: (value) => typeof value === "boolean", expected: "true or false" },
+        downscale: {
+            isValid: (value) => SilverPack.isDownscaleRules(value),
+            expected: 'a list of rules with a positive minHeight and a factor of 1 or more, e.g. [{ "minHeight": 32, "factor": 2 }]',
+        },
+    };
+
     /** Merges each silverpack's optional config file over the defaults; later paths override earlier ones. Like definitions, a file that can't be parsed is an error */
     private static loadConfig(paths: string[]): SilverPackConfig {
         const config: SilverPackConfig = { optimizeUVs: false, reduceColors: false, downscale: [] };
@@ -72,24 +82,22 @@ export default class SilverPack {
             const configPath = path.join(dir, Data.SilverpackConfigFile);
             if (!fs.existsSync(configPath)) continue;
 
-            for (const [key, value] of Object.entries(Utils.readJsonc<Record<string, unknown>>(configPath))) {
-                if (key === "optimizeUVs" || key === "reduceColors") {
-                    if (typeof value !== "boolean")
-                        throw new Error(`Option "${key}" in ${Utils.displayPath(configPath)} must be true or false`);
-                    config[key] = value;
-                } else if (key === "downscale") {
-                    if (!this.isDownscaleRules(value)) {
-                        throw new Error(
-                            `Option "downscale" in ${Utils.displayPath(configPath)} must be a list of rules with a positive minHeight and a factor of 1 or more, e.g. [{ "minHeight": 32, "factor": 2 }]`
-                        );
-                    }
-                    config.downscale = value;
-                } else {
-                    console.warn(`  Warning: unknown option "${key}" in ${Utils.displayPath(configPath)}`);
-                }
-            }
+            const options = Utils.readJsonc<Record<string, unknown>>(configPath);
+            for (const [key, value] of Object.entries(options)) this.applyOption(config, key, value, configPath);
         }
         return config;
+    }
+
+    /** Sets one option from a config file, warning about an unknown option and throwing on a value it can't take */
+    private static applyOption(config: SilverPackConfig, key: string, value: unknown, configPath: string): void {
+        if (!Object.hasOwn(this.configOptions, key)) {
+            console.warn(`  Warning: unknown option "${key}" in ${Utils.displayPath(configPath)}`);
+            return;
+        }
+
+        const option = this.configOptions[key as keyof SilverPackConfig];
+        if (!option.isValid(value)) throw new Error(`Option "${key}" in ${Utils.displayPath(configPath)} must be ${option.expected}`);
+        Object.assign(config, { [key]: value });
     }
 
     private static isDownscaleRules(value: unknown): value is DownscaleRule[] {

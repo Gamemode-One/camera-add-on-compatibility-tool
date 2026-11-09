@@ -34,6 +34,8 @@ An optional file that turns on extra steps when the silverpack is compiled. The 
 
 An option that is left out uses its default. When compiling several silverpacks together, each option takes its value from the last silverpack that sets it.
 
+### downscale
+
 `downscale` is a list of rules. Each shrinks textures of `minHeight` pixels or taller by `factor`, and a texture uses the rule with the highest `minHeight` it reaches. With the rules below, textures under 32 pixels tall are unchanged, textures from 32 to 127 pixels tall are halved, and taller ones shrink to a quarter. A texture used by both models and unit blocks isn't shrunk.
 
 ```json
@@ -44,8 +46,6 @@ An option that is left out uses its default. When compiling several silverpacks 
     ]
 }
 ```
-
-Use `downscale` with `optimizeUVs` when models have thin faces. `optimizeUVs` shrinks each face on its own, so a face always keeps its own pixels. Otherwise the whole texture is shrunk at once, which can make thin faces show the wrong pixels or disappear.
 
 ## definitions/blocks.json
 
