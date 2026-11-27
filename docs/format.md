@@ -1,6 +1,6 @@
 # Silverpack Format
 
-A silverpack is a standardized intermediate format used by Gamemode One's Camera Add-on to represent blocks, entities, textures, geometries, and images from Minecraft resource packs.
+A Silverpack is a standardized intermediate format used by Gamemode One's Camera Add-on to represent blocks, entities, textures, geometries, and images from Minecraft resource packs.
 
 ## Directory Structure
 
@@ -17,7 +17,7 @@ silverpack/
 
 ## config.json
 
-An optional file that turns on extra steps when the silverpack is compiled. The source files are never changed.
+This optional file enables extra processing steps when the Silverpack is compiled. Your source files are never modified.
 
 ```json
 {
@@ -32,11 +32,11 @@ An optional file that turns on extra steps when the silverpack is compiled. The 
 | `reduceColors` | boolean | `false` | Limits each texture to 64 colors, chosen from that texture |
 | `downscale`    | array   | `[]`    | Shrinks textures based on their height                     |
 
-An option that is left out uses its default. When compiling several silverpacks together, each option takes its value from the last silverpack that sets it.
+Any option that is omitted uses its default value. When compiling several Silverpacks together, each option takes its value from the last Silverpack that sets it.
 
 ### downscale
 
-`downscale` is a list of rules. Each shrinks textures of `minHeight` pixels or taller by `factor`, and a texture uses the rule with the highest `minHeight` it reaches. With the rules below, textures under 32 pixels tall are unchanged, textures from 32 to 127 pixels tall are halved, and taller ones shrink to a quarter. A texture used by both models and unit blocks isn't shrunk.
+`downscale` is a list of rules. Each rule shrinks textures that are `minHeight` pixels or taller by `factor`, and each texture uses the rule with the highest `minHeight` it meets. With the rules below, textures under 32 pixels tall are unchanged, textures from 32 to 127 pixels tall are halved, and taller ones shrink to a quarter. A texture used by both models and unit blocks isn't shrunk.
 
 ```json
 {
@@ -84,13 +84,13 @@ Block identifiers follow the Minecraft format:
 | Property        | Type    | Description                                            |
 | --------------- | ------- | ------------------------------------------------------ |
 | `type`          | string  | Either `"unit"` or `"model"`                           |
-| `isUncentered`  | boolean | Whether block is not centered (e.g., flowers)          |
+| `isUncentered`  | boolean | Whether the block is not centered (e.g., flowers)      |
 | `preserveAlpha` | boolean | Whether to preserve transparency for TGA files         |
 | `rotation`      | object  | Overrides how the block's states rotate it (see below) |
 
 ##### Rotation override
 
-By default a block is rotated using the built-in state mapping. `rotation` replaces that mapping for this block: `key` is the block state to read, and `values` maps each state value to `[x, y, z]` degrees. If the state's value isn't listed, the block is not rotated.
+By default, a block is rotated using the built-in state mapping. `rotation` replaces that mapping for this block: `key` is the block state to read, and `values` maps each state value to `[x, y, z]` degrees. If the state's value isn't listed, the block is not rotated.
 
 ```json
 "rotation": {
@@ -106,7 +106,7 @@ Used for simple textured blocks without a specific geometry model.
 | Property   | Type             | Description                         |
 | ---------- | ---------------- | ----------------------------------- |
 | `type`     | string           | `"unit"`                            |
-| `texture`  | string           | Path to single texture              |
+| `texture`  | string           | Path to a single texture            |
 | `textures` | string \| object | Single texture or per-face textures |
 
 #### Type: "model"
@@ -170,13 +170,14 @@ The entities definition file contains all entity entries with their rendering pr
 
 - **Geometry**: Entities can have a single geometry model
 - **Texture**: Entities can have a single texture
-- **Variants**: You can change the model / texture based on the entity state
+- **Variants**: You can change the model or texture based on the entity state
 
 ### Unsupported Features
 
 - **Animations**
 - **Materials**
 - **Particles**
+- **Render Controllers**
 
 ### Structure
 
@@ -261,12 +262,11 @@ The `models/` directory contains Minecraft JSON geometry files.
 
 ## textures/
 
-The `textures/` directory contains texture files referenced in the definitions.
-These can be in PNG or TGA format.
+The `textures/` directory contains texture files referenced in the definitions. These can be in PNG or TGA format.
 
 ## images/
 
 > [!NOTE]
-> This feature is used for internal development only
+> This feature is used for internal development only.
 
 The `images/` directory contains additional image assets, typically PNG files.
