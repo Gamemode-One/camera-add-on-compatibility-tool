@@ -25,7 +25,7 @@ npm run convert-minecraft-pack <resourcePackPath> [behaviorPackPath] <outputPath
 - `outputPath`: Directory where the Silverpack will be created
 - `--all-assets`: (Optional) Copy every texture and model in the resource pack, not just the ones the definitions use
 
-The Silverpack also contains a `config.json` which enables `optimizeUVs` and `reduceColors` to optimize the compiled size. If the output folder already has a `config.json`, it is left unchanged. See [Step 5](#step-5-test-and-refine-your-silverpack) for adjusting it.
+The Silverpack also contains a `config.json` which enables `optimizeUVs` and `reduceColors` to optimize the compiled size. If the output folder already has a `config.json`, it is left unchanged. See [Tips & Tricks](./tips.md#reducing-file-size) for adjusting it.
 
 **Examples:**
 
@@ -88,20 +88,7 @@ To test your Silverpack, you must add both the Camera Add-on and your add-on to 
 
 If you encounter any issues, refer back to the [Format Guide](./format.md) and adjust your assets and definitions as necessary. Repeat Steps 2–4 until your Silverpack is complete and your entities and blocks are rendered correctly by the camera.
 
-### Adjusting the File Size
-
-You can change the size of the compiled `.mcfunction` by editing the `config.json` in your Silverpack and compiling again. See the [Format Guide](./format.md#configjson) for what each option does, or the [Tips & Tricks](./tips.md#reducing-file-size) page for practical advice.
-
-### Debugging Commands
-
-To help with debugging, you can run the following commands in-game:
-
-- `/gm1_ape:silverpack.log <type> <identifier>`
-    - Log the raw JSON of a Silverpack element
-    - e.g. `/gm1_ape:silverpack.log blocks minecraft:stone`
-- `/gm1_ape:silverpack.debug <type> <identifier>`
-    - Debug a block or entity registered in the Silverpack
-    - e.g. `/gm1_ape:silverpack.debug block minecraft:stone`
+For tips with testing and reducing file size, see the [Tips & Tricks](./tips.md) page.
 
 ## Alternative: Compile Your Silverpack to JavaScript Blob Files
 
