@@ -10,6 +10,7 @@ export default class Data {
     public static readonly SilverpackModelsDir = "models";
     public static readonly SilverpackTexturesDir = "textures";
     public static readonly SilverpackImagesDir = "images";
+    public static readonly SilverpackMasks: Record<string, string> = { clouds: "textures/environment/clouds.png" };
 
     //#endregion
 
@@ -77,6 +78,9 @@ export default class Data {
     public static readonly PaletteMaxColors = 4096;
     /** Most colors ColorReducer compares one by one; images with more are grouped into coarser colors first */
     public static readonly ColorReducerMaxClusters = 2048;
+    /** Alpha at or above which a mask pixel counts as opaque */
+    public static readonly MaskAlphaThreshold = 128;
+    public static readonly MaskBitsPerChar = 6;
 
     //#endregion
 

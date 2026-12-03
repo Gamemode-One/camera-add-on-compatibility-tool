@@ -111,6 +111,16 @@ export interface ImageEntry {
 
 export type ImageDefinitions = Record<string, ImageEntry>;
 
+/** A 1-bit opacity mask at the source image's native size */
+export interface MaskEntry {
+    width: number;
+    height: number;
+    /** Opaque pixels, row by row (top row first), packed 6 per base64 character */
+    bits: string;
+}
+
+export type MaskDefinitions = Record<string, MaskEntry>;
+
 export type TextureFormat = "rgb" | "rgba" | "tga";
 
 export interface TextureEntry {
@@ -135,6 +145,7 @@ export interface CompiledPack {
     geometries: GeoDefinitions;
     textures: TextureDefinitions;
     images: ImageDefinitions;
+    masks: MaskDefinitions;
     blocks: BlockDefinitions;
     entities: Record<string, object>;
 }

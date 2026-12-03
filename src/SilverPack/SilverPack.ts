@@ -9,6 +9,7 @@ import TextureDownscaler from "./TextureDownscaler.ts";
 import GeometryCompiler from "./GeometryCompiler.ts";
 import TextureCompiler from "./TextureCompiler.ts";
 import ImageCompiler from "./ImageCompiler.ts";
+import MaskCompiler from "./MaskCompiler.ts";
 import UvOptimizer, { type OptimizedAssets } from "./UvOptimizer.ts";
 
 export default class SilverPack {
@@ -60,6 +61,7 @@ export default class SilverPack {
             geometries: GeometryCompiler.convert(this, { ...raw, ...optimized.geometries }),
             textures: TextureCompiler.convert(this, optimized.textures),
             images: await ImageCompiler.convert(this),
+            masks: await MaskCompiler.convert(this),
             blocks: this.definitions.blocks,
             entities: this.definitions.entitiesWithoutType(),
         };
